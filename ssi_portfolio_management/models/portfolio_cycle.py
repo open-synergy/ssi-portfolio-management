@@ -248,12 +248,7 @@ Solution: Select a decision on every line or delete the lines that are not decid
         self.ensure_one()
         total = sum(self.line_ids.mapped("amount_allocated"))
         envelope = self.portfolio_id.amount_envelope
-        currency = self.currency_id
-        if currency:
-            exceeded = currency.compare_amounts(total, envelope) > 0
-        else:
-            exceeded = total > envelope
-        if exceeded:
+        if self.currency_id.compare_amounts(total, envelope) > 0:
             error_message = """
 Context: Confirm cycle
 Database ID: %s
