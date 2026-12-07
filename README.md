@@ -21,7 +21,7 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
-[ssi_portfolio_management](ssi_portfolio_management/) | 14.0.1.2.0 |  | Portfolio Management
+[ssi_portfolio_management](ssi_portfolio_management/) | 14.0.1.3.0 |  | Portfolio Management
 [ssi_portfolio_management_analytic_budget](ssi_portfolio_management_analytic_budget/) | 14.0.1.0.1 |  | Portfolio Management + Analytic Budget Integration
 
 [//]: # (end addons)
