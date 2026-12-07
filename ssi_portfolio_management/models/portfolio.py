@@ -205,13 +205,31 @@ class Portfolio(models.Model):
                     result += child.amount_envelope
             record.amount_child_envelope = result
 
-    @api.constrains("parent_id")
-    def _check_parent_recursion(self):
-        """Reject a portfolio hierarchy that contains a cycle.
+    def write(self, vals):
+        """Reject a new parent that would make a portfolio its own ancestor.
 
-        :raises ValidationError: when a portfolio is its own ancestor
+        The check runs before ``super().write()`` because ``_parent_store``
+        raises a core ``UserError`` while updating the parent path, which
+        happens before any ``@api.constrains`` method is reached.
+
+        :param vals: values to write
+        :return: result of the parent ``write``
+        :raises ValidationError: when the new parent is the portfolio
+            itself or one of its descendants
         """
-        if not self._check_recursion():
+        if vals.get("parent_id"):
+            self._check_parent_not_descendant(vals["parent_id"])
+        return super().write(vals)
+
+    def _check_parent_not_descendant(self, parent_id):
+        """Reject a parent portfolio that is inside the tree of ``self``.
+
+        :param parent_id: database ID of the new parent portfolio
+        :raises ValidationError: when a portfolio would become its own
+            ancestor
+        """
+        branch = self.sudo().search([("id", "child_of", self.ids)])
+        if parent_id in branch.ids:
             error_message = """
 Context: Set parent portfolio
 Problem: A portfolio cannot be its own ancestor.
