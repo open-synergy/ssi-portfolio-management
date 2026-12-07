@@ -1,0 +1,2147 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_portfolio_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: id\n"
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_cycle.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Load previous decisions\n"
+"Database ID: %s\n"
+"Problem: Previous decisions can only be loaded into a draft cycle.\n"
+"Solution: Restart the cycle to draft before loading previous decisions\n"
+msgstr ""
+"\n"
+"Konteks: Memuat keputusan sebelumnya\n"
+"ID Database: %s\n"
+"Masalah: Keputusan sebelumnya hanya dapat dimuat ke siklus berstatus draf.\n"
+"Solusi: Mulai ulang siklus ke draf sebelum memuat keputusan sebelumnya\n"
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set composition target\n"
+"Database ID: %s\n"
+"Problem: The Run and Improve targets must add up to 100%%.\n"
+"Solution: Change the targets so that they add up to 100%%, or leave both at "
+"0\n"
+msgstr ""
+"\n"
+"Konteks: Menetapkan sasaran komposisi\n"
+"ID Database: %s\n"
+"Masalah: Sasaran Jalan (Run) dan Perbaikan (Improve) harus berjumlah 100%%.\n"
+"Solusi: Ubah sasaran agar berjumlah 100%%, atau biarkan keduanya 0\n"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__name
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__name
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__name
+msgid "# Document"
+msgstr "No. Dokumen"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_cycle_line__envelope_position__above
+msgid "Above Envelope Line"
+msgstr "Di Atas Garis Amplop"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__envelope_position
+msgid ""
+"Above Envelope Line when the cumulative requested amount fits in the "
+"envelope of the portfolio, Below Envelope Line when it does not."
+msgstr "Di Atas Garis Amplop bila jumlah kumulatif yang diminta masih muat dalam amplop portofolio, Di Bawah Garis Amplop bila tidak."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_needaction
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_needaction
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_needaction
+msgid "Action Needed"
+msgstr "Perlu Tindakan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__active_approval_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__active_approval_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__active_approval_ids
+msgid "Active Approvals"
+msgstr "Persetujuan Aktif"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__active_approver_partner_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__active_approver_partner_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__active_approver_partner_ids
+msgid "Active Partners"
+msgstr "Mitra Aktif"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__active_approver_user_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__active_approver_user_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__active_approver_user_ids
+msgid "Active Users"
+msgstr "Pengguna Aktif"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__activity_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__activity_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__activity_ids
+msgid "Activities"
+msgstr "Aktivitas"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component_logic_line__stage__activity
+msgid "Activity"
+msgstr "Aktivitas"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Dekorasi Pengecualian Aktivitas"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__activity_state
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__activity_state
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__activity_state
+msgid "Activity State"
+msgstr "Status Aktivitas"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikon Jenis Aktivitas"
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_form
+msgid "Actual"
+msgstr "Aktual"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__actual_improve_percent
+msgid "Actual Improve (%)"
+msgstr "Perbaikan (Improve) Aktual (%)"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__actual_run_percent
+msgid "Actual Run (%)"
+msgstr "Jalan (Run) Aktual (%)"
+
+#. module: ssi_portfolio_management
+#: model:res.groups,name:ssi_portfolio_management.portfolio_all_group
+#: model:res.groups,name:ssi_portfolio_management.portfolio_component_all_group
+#: model:res.groups,name:ssi_portfolio_management.portfolio_cycle_all_group
+msgid "All"
+msgstr "Semua"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__amount_allocated
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__amount_allocated
+msgid "Allocated"
+msgstr "Dialokasikan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__allowed_policy_template_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__allowed_policy_template_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__allowed_policy_template_ids
+msgid "Allowed Policy Templates"
+msgstr "Templat Kebijakan yang Diizinkan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__amount_allocated
+msgid ""
+"Amount that is allocated to the component. The total of the cycle cannot "
+"exceed the envelope of the portfolio."
+msgstr "Jumlah yang dialokasikan untuk komponen. Total siklus tidak boleh melebihi amplop portofolio."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__amount_requested
+msgid "Amount that is requested for the component."
+msgstr "Jumlah yang diminta untuk komponen."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__approval_template_id
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__approval_template_id
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__approval_template_id
+msgid "Approval Configuration"
+msgstr "Konfigurasi Persetujuan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__approval_template_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__approval_template_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__approval_template_id
+msgid "Approval Template"
+msgstr "Templat Persetujuan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__approval_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__approval_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__approval_ids
+msgid "Approvals"
+msgstr "Persetujuan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__approve_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__approve_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__approve_ok
+msgid ""
+"Approve policy\n"
+"\n"
+"* If active user can see and execute 'Approve' button"
+msgstr ""
+"Kebijakan persetujuan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Setujui'"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__approved
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__approved
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__approved
+msgid "Approved"
+msgstr "Disetujui"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__assumption
+msgid "Assumption"
+msgstr "Asumsi"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_logic_line__assumption
+msgid "Assumption that has to hold for this stage to lead to the next one."
+msgstr "Asumsi yang harus berlaku agar tahapan ini mengarah ke tahapan berikutnya."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__health__yellow
+msgid "At Risk"
+msgstr "Berisiko"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__health_yellow_threshold
+msgid "At-Risk Threshold (%)"
+msgstr "Ambang Berisiko (%)"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_attachment_count
+msgid "Attachment Count"
+msgstr "Jumlah Lampiran"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_cycle_line__envelope_position__below
+msgid "Below Envelope Line"
+msgstr "Di Bawah Garis Amplop"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__approve_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__approve_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__approve_ok
+msgid "Can Approve"
+msgstr "Dapat Menyetujui"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__cancel_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__cancel_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__cancel_ok
+msgid "Can Cancel"
+msgstr "Dapat Membatalkan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__confirm_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__confirm_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__confirm_ok
+msgid "Can Confirm"
+msgstr "Dapat Mengonfirmasi"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__done_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__done_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__done_ok
+msgid "Can Finished"
+msgstr "Dapat Diselesaikan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__manual_number_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__manual_number_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__manual_number_ok
+msgid "Can Input Manual Document Number"
+msgstr "Dapat Memasukkan Nomor Dokumen Manual"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__reject_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__reject_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__reject_ok
+msgid "Can Reject"
+msgstr "Dapat Menolak"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__restart_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__restart_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__restart_ok
+msgid "Can Restart"
+msgstr "Dapat Memulai Ulang"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__restart_approval_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__restart_approval_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__restart_approval_ok
+msgid "Can Restart Approval"
+msgstr "Dapat Memulai Ulang Persetujuan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__open_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__open_ok
+msgid "Can Start"
+msgstr "Dapat Memulai"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__terminate_ok
+msgid "Can Terminate"
+msgstr "Dapat Menghentikan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__cancel_reason_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__cancel_reason_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__cancel_reason_id
+msgid "Cancel Reason"
+msgstr "Alasan Pembatalan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__cancel_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__cancel_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__cancel_ok
+msgid ""
+"Cancel policy\n"
+"\n"
+"* If active user can see and execute 'Cancel' button"
+msgstr ""
+"Kebijakan batal\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Batal'"
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_component_view_form
+msgid "Classification"
+msgstr "Klasifikasi"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__company_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__company_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__company_id
+#: model:res.groups,name:ssi_portfolio_management.portfolio_company_group
+#: model:res.groups,name:ssi_portfolio_management.portfolio_component_company_group
+#: model:res.groups,name:ssi_portfolio_management.portfolio_cycle_company_group
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__company_partner_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__company_partner_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__company_partner_id
+msgid "Company Partner"
+msgstr "Mitra Perusahaan"
+
+#. module: ssi_portfolio_management
+#: model:res.groups,name:ssi_portfolio_management.portfolio_company_child_group
+#: model:res.groups,name:ssi_portfolio_management.portfolio_component_company_child_group
+#: model:res.groups,name:ssi_portfolio_management.portfolio_cycle_company_child_group
+msgid "Company and All Child Companies"
+msgstr "Perusahaan dan Semua Anak Perusahaan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__company_id
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__company_id
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__company_id
+msgid ""
+"Company that own the document\n"
+"\n"
+"* Automatically filled with user's company.\n"
+"  Default company can be changed"
+msgstr ""
+"Perusahaan pemilik dokumen\n"
+"\n"
+"* Otomatis diisi dengan perusahaan pengguna.\n"
+"  Perusahaan default dapat diubah"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__component_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__component_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__component_id
+msgid "Component"
+msgstr "Komponen"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__copied_from_id
+msgid ""
+"Component of the previous portfolio that this component was copied from. A "
+"component that was already copied is skipped when the Run components are "
+"copied again."
+msgstr "Komponen portofolio sebelumnya yang menjadi sumber salinan komponen ini. Komponen yang sudah disalin dilewati ketika komponen Jalan (Run) disalin lagi."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__component_id
+msgid ""
+"Component that the decision is about. A component can be listed only once in "
+"a cycle."
+msgstr "Komponen yang menjadi pokok keputusan. Satu komponen hanya dapat tercantum satu kali dalam sebuah siklus."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_logic_line__component_id
+msgid "Component that this logic line belongs to."
+msgstr "Komponen tempat baris logika ini berada."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_milestone__component_id
+msgid "Component that this milestone belongs to."
+msgstr "Komponen tempat tonggak (milestone) ini berada."
+
+#. module: ssi_portfolio_management
+#: model:ir.actions.act_window,name:ssi_portfolio_management.portfolio_component_action
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__component_ids
+#: model:ir.ui.menu,name:ssi_portfolio_management.portfolio_component_menu
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_form
+msgid "Components"
+msgstr "Komponen"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__health_yellow_threshold
+msgid ""
+"Components of this portfolio become At Risk when they are behind schedule by "
+"more than this number of percentage points."
+msgstr "Komponen portofolio ini menjadi Berisiko bila tertinggal dari jadwal lebih dari jumlah poin persentase ini."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__health_red_threshold
+msgid ""
+"Components of this portfolio become Off Track when they are behind schedule "
+"by more than this number of percentage points."
+msgstr "Komponen portofolio ini menjadi Menyimpang dari Jadwal bila tertinggal dari jadwal lebih dari jumlah poin persentase ini."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__component_ids
+msgid "Components that belong to this portfolio."
+msgstr "Komponen yang termasuk dalam portofolio ini."
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_form
+msgid "Composition"
+msgstr "Komposisi"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__composition_deviation
+msgid "Composition Deviation (points)"
+msgstr "Deviasi Komposisi (poin)"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__composition_tolerance
+msgid "Composition Tolerance (points)"
+msgstr "Toleransi Komposisi (poin)"
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_component_view_form
+msgid "Compute Progress"
+msgstr "Hitung Kemajuan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__python_progress
+msgid "Computed Progress (%)"
+msgstr "Kemajuan Terhitung (%)"
+
+#. module: ssi_portfolio_management
+#: model:ir.ui.menu,name:ssi_portfolio_management.menu_portfolio_management_configuration
+msgid "Configuration"
+msgstr "Konfigurasi"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__confirm_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__confirm_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__confirm_ok
+msgid ""
+"Confirm policy\n"
+"\n"
+"* If active user can see and execute 'Confirm' button"
+msgstr ""
+"Kebijakan konfirmasi\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Konfirmasi'"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__copied_from_id
+msgid "Copied From"
+msgstr "Disalin Dari"
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_form
+msgid "Copy Run Components"
+msgstr "Salin Komponen Jalan (Run)"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__create_uid
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__create_uid
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__create_uid
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__create_uid
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion__create_uid
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__create_uid
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__create_uid
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__create_date
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__create_date
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__create_date
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__create_date
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion__create_date
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__create_date
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__create_date
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score__criterion_id
+msgid "Criterion"
+msgstr "Kriteria"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_score__criterion_id
+msgid ""
+"Criterion that the component is scored against. A criterion can be scored "
+"only once for a line."
+msgstr "Kriteria yang menjadi acuan penilaian komponen. Satu kriteria hanya dapat dinilai satu kali untuk sebuah baris."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__amount_cumulative
+msgid "Cumulative Requested"
+msgstr "Kumulatif yang Diminta"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__currency_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__currency_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__currency_id
+msgid "Currency"
+msgstr "Mata Uang"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__currency_id
+msgid "Currency of the company, used for the envelope amounts."
+msgstr "Mata uang perusahaan, dipakai untuk jumlah amplop."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__currency_id
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__currency_id
+msgid "Currency of the portfolio, used for the amounts."
+msgstr "Mata uang portofolio, dipakai untuk jumlah."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__cycle_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score__cycle_id
+msgid "Cycle"
+msgstr "Siklus"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__cycle_line_ids
+msgid "Cycle Decisions"
+msgstr "Keputusan Siklus"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__cycle_type
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_cycle_view_search
+msgid "Cycle Type"
+msgstr "Jenis Siklus"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__cycle_id
+msgid "Cycle that this decision belongs to."
+msgstr "Siklus tempat keputusan ini berada."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_score__cycle_id
+msgid "Cycle that this score belongs to. It follows the line."
+msgstr "Siklus tempat skor ini berada. Mengikuti baris."
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_form
+msgid "Cycles"
+msgstr "Siklus"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__date_done
+msgid "Date Done"
+msgstr "Tanggal Selesai"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__date_end
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__date_end
+msgid "Date End"
+msgstr "Tanggal Selesai"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__date_start
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__date_start
+msgid "Date Start"
+msgstr "Tanggal Mulai"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_milestone__date_deadline
+msgid "Date by which the milestone should be completed."
+msgstr "Tanggal paling lambat tonggak (milestone) harus diselesaikan."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__date_decision
+msgid ""
+"Date on which the decisions of this cycle are taken. Among the completed "
+"cycles, the one with the latest decision date gives the current decision of "
+"a component."
+msgstr "Tanggal pengambilan keputusan siklus ini. Di antara siklus yang telah selesai, siklus dengan tanggal keputusan terbaru menentukan keputusan komponen saat ini."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_milestone__date_done
+msgid ""
+"Date on which the milestone was completed. It is filled when the milestone "
+"is ticked as done and can be adjusted."
+msgstr "Tanggal tonggak (milestone) diselesaikan. Terisi saat tonggak dicentang selesai dan dapat disesuaikan."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__date_next_review
+msgid ""
+"Date on which the next periodic review falls due: the last decision date "
+"plus the review interval. Empty when there is no review interval or no "
+"completed cycle."
+msgstr "Tanggal jatuh tempo tinjauan berkala berikutnya: tanggal keputusan terakhir ditambah interval tinjauan. Kosong bila tidak ada interval tinjauan atau belum ada siklus yang selesai."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__date_proposal
+msgid "Date on which this component was proposed to the portfolio."
+msgstr "Tanggal komponen ini diusulkan ke portofolio."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__date_deadline
+msgid "Deadline"
+msgstr "Tenggat"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__decision
+msgid "Decision"
+msgstr "Keputusan"
+
+#. module: ssi_portfolio_management
+#: model:ir.actions.act_window,name:ssi_portfolio_management.portfolio_cycle_action
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__cycle_ids
+#: model:ir.ui.menu,name:ssi_portfolio_management.portfolio_cycle_menu
+msgid "Decision Cycles"
+msgstr "Siklus Keputusan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__date_decision
+msgid "Decision Date"
+msgstr "Tanggal Keputusan"
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_component_view_form
+msgid "Decision History"
+msgstr "Riwayat Keputusan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score__line_id
+msgid "Decision Line"
+msgstr "Baris Keputusan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__decision_note
+msgid "Decision Note"
+msgstr "Catatan Keputusan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__cycle_ids
+msgid "Decision cycles of this portfolio."
+msgstr "Siklus keputusan portofolio ini."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__date_last_decision
+msgid "Decision date of the latest completed cycle of this portfolio."
+msgstr "Tanggal keputusan siklus terakhir yang telah selesai pada portofolio ini."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__decision
+msgid ""
+"Decision taken on the component in this cycle. Every line needs a decision "
+"before the cycle can be confirmed."
+msgstr "Keputusan yang diambil atas komponen dalam siklus ini. Setiap baris memerlukan keputusan sebelum siklus dapat dikonfirmasi."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__portfolio_decision
+msgid ""
+"Decision taken on this component in the portfolio review. It is the decision "
+"of the latest completed cycle, by decision date. The component can start "
+"only when it is Keep or Improve."
+msgstr "Keputusan yang diambil atas komponen ini dalam tinjauan portofolio. Ini adalah keputusan siklus terakhir yang telah selesai, berdasarkan tanggal keputusan. Komponen hanya dapat dimulai bila keputusannya Pertahankan (Keep) atau Perbaikan (Improve)."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__line_ids
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_cycle_view_form
+msgid "Decisions"
+msgstr "Keputusan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__line_ids
+msgid "Decisions taken in this cycle, one line for each component."
+msgstr "Keputusan yang diambil dalam siklus ini, satu baris untuk setiap komponen."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__cycle_line_ids
+msgid ""
+"Decisions taken on this component in the cycles of its portfolio. They are "
+"the history of the decisions."
+msgstr "Keputusan yang diambil atas komponen ini dalam siklus portofolionya. Ini adalah riwayat keputusan."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__portfolio_decision__defer
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_cycle_line__decision__defer
+msgid "Defer"
+msgstr "Tunda"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__department_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__department_id
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_component_view_search
+msgid "Department"
+msgstr "Departemen"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__department_id
+msgid "Department that carries out this component."
+msgstr "Departemen yang menjalankan komponen ini."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__department_id
+msgid "Department that is responsible for this portfolio."
+msgstr "Departemen yang bertanggung jawab atas portofolio ini."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__description
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion__description
+msgid "Description"
+msgstr "Deskripsi"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__is_done
+msgid "Done"
+msgstr "Selesai"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__done_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__done_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__done_ok
+msgid ""
+"Done policy\n"
+"\n"
+"* If active user can see and execute 'Done' button"
+msgstr ""
+"Kebijakan selesai\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Selesai'"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__owner_id
+msgid "Employee who is accountable for this component."
+msgstr "Karyawan yang bertanggung jawab atas komponen ini."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__owner_id
+msgid "Employee who is accountable for this portfolio."
+msgstr "Karyawan yang bertanggung jawab atas portofolio ini."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__amount_envelope
+msgid "Envelope"
+msgstr "Amplop"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__envelope_position
+msgid "Envelope Position"
+msgstr "Posisi Amplop"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__work_type__event
+msgid "Event"
+msgstr "Acara"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__evidence
+msgid "Evidence"
+msgstr "Bukti"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_milestone__evidence
+msgid "Evidence that the milestone has been completed."
+msgstr "Bukti bahwa tonggak (milestone) telah diselesaikan."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__work_type__experiment
+msgid "Experiment"
+msgstr "Eksperimen"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_follower_ids
+msgid "Followers"
+msgstr "Pengikut"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_channel_ids
+msgid "Followers (Channels)"
+msgstr "Pengikut (Saluran)"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pengikut (Mitra)"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__activity_type_icon
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__activity_type_icon
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Ikon Font Awesome mis. fa-tasks"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__note
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__note
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr "Catatan bebas yang dilampirkan pada dokumen, dipakai untuk keterangan atau informasi tambahan terkait transaksi."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__amount_envelope
+msgid ""
+"Funding envelope of this portfolio. The total envelope of its non-cancelled "
+"sub-portfolios cannot exceed it."
+msgstr "Amplop pendanaan portofolio ini. Total amplop sub-portofolionya yang tidak dibatalkan tidak boleh melebihi nilai ini."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__health
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_component_view_search
+msgid "Health"
+msgstr "Kesehatan"
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_form
+msgid "Health Thresholds"
+msgstr "Ambang Kesehatan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__health
+msgid ""
+"Health of the component while it is in progress: the gap between the elapsed "
+"share of the period and the progress is compared with the thresholds of the "
+"portfolio."
+msgstr "Kesehatan komponen selama berjalan: selisih antara porsi waktu yang sudah berlalu dan kemajuan dibandingkan dengan ambang portofolio."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_criterion__description
+msgid "How a component is scored against this criterion."
+msgstr "Cara komponen dinilai terhadap kriteria ini."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__progress_method
+msgid ""
+"How the progress is determined: Manual = entered by hand, Milestones = "
+"weight of the completed milestones, Python Code = computed by the code below."
+msgstr "Cara kemajuan ditentukan: Manual = diisi sendiri, Tonggak = bobot tonggak yang telah selesai, Kode Python = dihitung oleh kode di bawah."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__activity_exception_icon
+msgid "Icon"
+msgstr "Ikon"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__activity_exception_icon
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__activity_exception_icon
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikon untuk menandai aktivitas pengecualian."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__message_needaction
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__message_unread
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__message_needaction
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__message_unread
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__message_needaction
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__message_unread
+msgid "If checked, new messages require your attention."
+msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__message_has_error
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__message_has_error
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Jika dicentang, beberapa pesan mengalami kesalahan pengiriman."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__portfolio_decision__improve
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__portfolio_mode__improve
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_cycle_line__decision__improve
+msgid "Improve"
+msgstr "Perbaikan (Improve)"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component_logic_line__stage__input
+msgid "Input"
+msgstr "Masukan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__intake_deadline
+msgid "Intake Deadline"
+msgstr "Batas Waktu Penerimaan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_is_follower
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_is_follower
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_is_follower
+msgid "Is Follower"
+msgstr "Adalah Pengikut"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__portfolio_decision__keep
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_cycle_line__decision__keep
+msgid "Keep"
+msgstr "Pertahankan (Keep)"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__work_type
+msgid ""
+"Kind of work that this component represents. Services and processes run in "
+"the Run mode, all other kinds in the Improve mode."
+msgstr "Jenis pekerjaan yang diwakili komponen ini. Layanan dan proses berjalan dalam mode Jalan (Run), semua jenis lainnya dalam mode Perbaikan (Improve)."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__composition_deviation
+msgid ""
+"Largest absolute difference, in percentage points, between the target and "
+"the actual composition. It is 0 when there is no target."
+msgstr "Selisih absolut terbesar, dalam poin persentase, antara komposisi sasaran dan komposisi aktual. Bernilai 0 bila tidak ada sasaran."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__date_last_decision
+msgid "Last Decision Date"
+msgstr "Tanggal Keputusan Terakhir"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score____last_update
+msgid "Last Modified on"
+msgstr "Terakhir Diubah pada"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__write_uid
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__write_uid
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__write_uid
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__write_uid
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion__write_uid
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__write_uid
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__write_uid
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__write_date
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__write_date
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__write_date
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__write_date
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion__write_date
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__write_date
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__write_date
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__intake_deadline
+msgid ""
+"Last day on which proposals are accepted into this portfolio. A proposal "
+"submitted after this date is a late proposal. Leave empty when the intake "
+"window has no end."
+msgstr "Hari terakhir usulan diterima ke dalam portofolio ini. Usulan yang diajukan setelah tanggal ini adalah usulan terlambat. Biarkan kosong bila masa penerimaan tidak berakhir."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__is_late_proposal
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__is_late_proposal
+msgid "Late Proposal"
+msgstr "Usulan Terlambat"
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_component_view_search
+msgid "Late Proposals"
+msgstr "Usulan Terlambat"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_score__line_id
+msgid "Line of the cycle that this score belongs to."
+msgstr "Baris siklus tempat skor ini berada."
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_cycle_view_form
+msgid "Load Candidates"
+msgstr "Muat Kandidat"
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_cycle_view_form
+msgid "Load Previous Decisions"
+msgstr "Muat Keputusan Sebelumnya"
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_cycle_view_form
+msgid "Load Scores"
+msgstr "Muat Skor"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__logic_line_ids
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_component_view_form
+msgid "Logic Model"
+msgstr "Model Logika"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_main_attachment_id
+msgid "Main Attachment"
+msgstr "Lampiran Utama"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__progress_method__manual
+msgid "Manual"
+msgstr "Manual"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__manual_progress
+msgid "Manual Progress (%)"
+msgstr "Kemajuan Manual (%)"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__manual_number_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__manual_number_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__manual_number_ok
+msgid ""
+"Manual number assignment policy\n"
+"\n"
+"* If active user can edit document number"
+msgstr ""
+"Kebijakan penetapan nomor manual\n"
+"\n"
+"* Jika pengguna aktif dapat mengubah nomor dokumen"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__portfolio_decision__merge
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_cycle_line__decision__merge
+msgid "Merge"
+msgstr "Gabungkan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_has_error
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_has_error
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_has_error
+msgid "Message Delivery error"
+msgstr "Kesalahan Pengiriman Pesan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_ids
+msgid "Messages"
+msgstr "Pesan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__milestone_ids
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__progress_method__milestone
+msgid "Milestones"
+msgstr "Tonggak (Milestone)"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__milestone_ids
+msgid "Milestones that make up the component."
+msgstr "Tonggak (milestone) yang menyusun komponen."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Batas Waktu Aktivitas Saya"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__name
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion__name
+msgid "Name"
+msgstr "Nama"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__need_validation
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__need_validation
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__need_validation
+msgid "Need Validation"
+msgstr "Perlu Validasi"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Batas Waktu Aktivitas Berikutnya"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__activity_summary
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__activity_summary
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__activity_summary
+msgid "Next Activity Summary"
+msgstr "Ringkasan Aktivitas Berikutnya"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__activity_type_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__activity_type_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__activity_type_id
+msgid "Next Activity Type"
+msgstr "Jenis Aktivitas Berikutnya"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__next_approval_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__next_approval_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__next_approval_ids
+msgid "Next Approvals"
+msgstr "Persetujuan Berikutnya"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__date_next_review
+msgid "Next Review Date"
+msgstr "Tanggal Tinjauan Berikutnya"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component_logic_line__stage__north_star_contribution
+msgid "North Star Contribution"
+msgstr "Kontribusi North Star"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__note
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__note
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__note
+msgid "Note"
+msgstr "Catatan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Jumlah Tindakan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__cycle_count
+msgid "Number of Cycles"
+msgstr "Jumlah Siklus"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__cycle_count
+msgid "Number of decision cycles of this portfolio."
+msgstr "Jumlah siklus keputusan portofolio ini."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_has_error_counter
+msgid "Number of errors"
+msgstr "Jumlah kesalahan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__message_needaction_counter
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__message_needaction_counter
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr "Jumlah pesan yang memerlukan tindakan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__message_has_error_counter
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__message_has_error_counter
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Jumlah pesan dengan kesalahan pengiriman"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__review_interval_months
+msgid ""
+"Number of months between two periodic reviews of the decisions. 0 means the "
+"portfolio has no review schedule."
+msgstr "Jumlah bulan antara dua tinjauan berkala atas keputusan. Nilai 0 berarti portofolio tidak memiliki jadwal tinjauan."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__composition_tolerance
+msgid ""
+"Number of percentage points that the actual composition may differ from the "
+"target before the portfolio is flagged as off its composition target."
+msgstr "Jumlah poin persentase selisih yang diperbolehkan antara komposisi aktual dan sasaran sebelum portofolio ditandai menyimpang dari sasaran komposisi."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__message_unread_counter
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__message_unread_counter
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__message_unread_counter
+msgid "Number of unread messages"
+msgstr "Jumlah pesan yang belum dibaca"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__is_composition_off
+msgid "Off Composition Target"
+msgstr "Menyimpang dari Sasaran Komposisi"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__health__red
+msgid "Off Track"
+msgstr "Menyimpang dari Jadwal"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__health_red_threshold
+msgid "Off-Track Threshold (%)"
+msgstr "Ambang Menyimpang dari Jadwal (%)"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__health__green
+msgid "On Track"
+msgstr "Sesuai Jadwal"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__portfolio_id
+msgid "Open portfolio that the decisions of this cycle are about."
+msgstr "Portofolio terbuka yang menjadi pokok keputusan siklus ini."
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_search
+msgid "Open portfolios whose next periodic review is due"
+msgstr "Portofolio terbuka yang tinjauan berkala berikutnya jatuh tempo"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_criterion__sequence
+msgid "Order of the criterion inside the portfolio."
+msgstr "Urutan kriteria di dalam portofolio."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_logic_line__sequence
+msgid "Order of the line inside the logic model of the component."
+msgstr "Urutan baris di dalam model logika komponen."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_milestone__sequence
+msgid "Order of the milestone inside the component."
+msgstr "Urutan tonggak (milestone) di dalam komponen."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component_logic_line__stage__output
+msgid "Output"
+msgstr "Keluaran"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__owner_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__owner_id
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_search
+msgid "Owner"
+msgstr "Pemilik"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__parent_path
+msgid "Parent Path"
+msgstr "Jalur Induk"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__parent_id
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_search
+msgid "Parent Portfolio"
+msgstr "Portofolio Induk"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__company_partner_id
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__company_partner_id
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr ""
+"Mitra (res.partner) yang terhubung dengan perusahaan pemilik dokumen\n"
+"\n"
+"* Otomatis mengikuti 'company_id.partner_id'.\n"
+"* Dipakai untuk pelaporan/pencetakan dokumen yang memerlukan mitra tingkat perusahaan\n"
+"  alih-alih mitra milik pengguna penanggung jawab."
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_form
+msgid "Periodic Review"
+msgstr "Tinjauan Berkala"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_cycle__cycle_type__review
+msgid "Periodic Review / Rebalancing"
+msgstr "Tinjauan Berkala / Penyeimbangan Ulang"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__policy_template_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__policy_template_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__policy_template_id
+msgid "Policy Template"
+msgstr "Templat Kebijakan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model,name:ssi_portfolio_management.model_portfolio
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__portfolio_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion__portfolio_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__portfolio_id
+#: model:ir.module.category,name:ssi_portfolio_management.portfolio_data_ownership_module_category
+#: model:ir.module.category,name:ssi_portfolio_management.portfolio_workflow_module_category
+#: model:ir.ui.menu,name:ssi_portfolio_management.menu_portfolio_management_portfolio
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_component_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_cycle_view_search
+msgid "Portfolio"
+msgstr "Portofolio"
+
+#. module: ssi_portfolio_management
+#: model:ir.model,name:ssi_portfolio_management.model_portfolio_criterion
+msgid "Portfolio - Scoring Criterion"
+msgstr "Portofolio - Kriteria Penilaian"
+
+#. module: ssi_portfolio_management
+#: model:ir.model,name:ssi_portfolio_management.model_portfolio_component
+#: model:ir.module.category,name:ssi_portfolio_management.portfolio_component_data_ownership_module_category
+#: model:ir.module.category,name:ssi_portfolio_management.portfolio_component_workflow_module_category
+msgid "Portfolio Component"
+msgstr "Komponen Portofolio"
+
+#. module: ssi_portfolio_management
+#: model:ir.model,name:ssi_portfolio_management.model_portfolio_component_logic_line
+msgid "Portfolio Component - Logic Line"
+msgstr "Komponen Portofolio - Baris Logika"
+
+#. module: ssi_portfolio_management
+#: model:ir.model,name:ssi_portfolio_management.model_portfolio_component_milestone
+msgid "Portfolio Component - Milestone"
+msgstr "Komponen Portofolio - Tonggak (Milestone)"
+
+#. module: ssi_portfolio_management
+#: model:ir.actions.server,name:ssi_portfolio_management.portfolio_component_cron_health_ir_actions_server
+#: model:ir.cron,cron_name:ssi_portfolio_management.portfolio_component_cron_health
+#: model:ir.cron,name:ssi_portfolio_management.portfolio_component_cron_health
+msgid "Portfolio Component: update health"
+msgstr "Komponen Portofolio: perbarui kesehatan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model,name:ssi_portfolio_management.model_portfolio_cycle
+#: model:ir.module.category,name:ssi_portfolio_management.portfolio_cycle_data_ownership_module_category
+#: model:ir.module.category,name:ssi_portfolio_management.portfolio_cycle_workflow_module_category
+msgid "Portfolio Cycle"
+msgstr "Siklus Portofolio"
+
+#. module: ssi_portfolio_management
+#: model:ir.model,name:ssi_portfolio_management.model_portfolio_cycle_line
+msgid "Portfolio Cycle - Decision Line"
+msgstr "Siklus Portofolio - Baris Keputusan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model,name:ssi_portfolio_management.model_portfolio_cycle_score
+msgid "Portfolio Cycle - Score"
+msgstr "Siklus Portofolio - Skor"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__portfolio_decision
+msgid "Portfolio Decision"
+msgstr "Keputusan Portofolio"
+
+#. module: ssi_portfolio_management
+#: model:ir.module.category,name:ssi_portfolio_management.portfolio_management_module_category
+#: model:ir.ui.menu,name:ssi_portfolio_management.menu_portfolio_management_root
+msgid "Portfolio Management"
+msgstr "Manajemen Portofolio"
+
+#. module: ssi_portfolio_management
+#: model:ir.module.category,name:ssi_portfolio_management.portfolio_management_configurator_module_category
+msgid "Portfolio Management - Configurator"
+msgstr "Manajemen Portofolio - Konfigurator"
+
+#. module: ssi_portfolio_management
+#: model:ir.module.category,name:ssi_portfolio_management.portfolio_management_data_ownership_module_category
+msgid "Portfolio Management - Data Ownership"
+msgstr "Manajemen Portofolio - Kepemilikan Data"
+
+#. module: ssi_portfolio_management
+#: model:ir.module.category,name:ssi_portfolio_management.portfolio_management_workflow_module_category
+msgid "Portfolio Management - Workflow"
+msgstr "Manajemen Portofolio - Alur Kerja"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__portfolio_mode
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_component_view_search
+msgid "Portfolio Mode"
+msgstr "Mode Portofolio"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__previous_portfolio_id
+msgid ""
+"Portfolio of the previous period. The components in the Run mode of that "
+"portfolio can be copied into this portfolio."
+msgstr "Portofolio periode sebelumnya. Komponen mode Jalan (Run) pada portofolio tersebut dapat disalin ke portofolio ini."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__parent_id
+msgid ""
+"Portfolio that contains this portfolio. Its period must stay within the "
+"period of the parent portfolio and its envelope counts toward the envelope "
+"of the parent portfolio."
+msgstr "Portofolio yang memuat portofolio ini. Periodenya harus tetap berada dalam periode portofolio induk dan amplopnya dihitung ke dalam amplop portofolio induk."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__portfolio_id
+msgid "Portfolio that this component belongs to."
+msgstr "Portofolio tempat komponen ini berada."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_criterion__portfolio_id
+msgid "Portfolio that this criterion belongs to."
+msgstr "Portofolio tempat kriteria ini berada."
+
+#. module: ssi_portfolio_management
+#: model:ir.actions.act_window,name:ssi_portfolio_management.portfolio_action
+#: model:ir.ui.menu,name:ssi_portfolio_management.portfolio_menu
+msgid "Portfolios"
+msgstr "Portofolio"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__child_ids
+msgid "Portfolios that are contained in this portfolio."
+msgstr "Portofolio yang termuat dalam portofolio ini."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__rank
+msgid ""
+"Position of the component in the cycle, from the highest total score. A tie "
+"goes to the smaller requested amount."
+msgstr "Posisi komponen dalam siklus, dari total skor tertinggi. Bila seri, yang jumlah permintaannya lebih kecil didahulukan."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component_logic_line__stage__practice_change
+msgid "Practice Change"
+msgstr "Perubahan Praktik"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__previous_portfolio_id
+msgid "Previous Portfolio"
+msgstr "Portofolio Sebelumnya"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__work_type__process
+msgid "Process"
+msgstr "Proses"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__work_type__program
+msgid "Program"
+msgstr "Program"
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_component_view_form
+msgid "Progress"
+msgstr "Kemajuan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__progress
+msgid "Progress (%)"
+msgstr "Kemajuan (%)"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__python_code
+msgid "Progress Code"
+msgstr "Kode Kemajuan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__progress_method
+msgid "Progress Method"
+msgstr "Metode Kemajuan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__python_progress
+msgid ""
+"Progress computed by the Compute Progress button from the progress code."
+msgstr "Kemajuan yang dihitung oleh tombol Hitung Kemajuan dari kode kemajuan."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__manual_progress
+msgid "Progress entered by hand. Used when the progress method is Manual."
+msgstr "Kemajuan yang diisi sendiri. Dipakai bila metode kemajuan adalah Manual."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__progress
+msgid ""
+"Progress of the component, from 0 to 100, according to the progress method."
+msgstr "Kemajuan komponen, dari 0 sampai 100, menurut metode kemajuan."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__work_type__project
+msgid "Project"
+msgstr "Proyek"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__date_proposal
+msgid "Proposal Date"
+msgstr "Tanggal Usulan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__progress_method__python
+msgid "Python Code"
+msgstr "Kode Python"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__python_code
+msgid ""
+"Python code that assigns the progress to ``result``. Used when the progress "
+"method is Python Code. Available variables: ``document`` (this component), "
+"``env``, ``time``, ``datetime`` and ``dateutil``."
+msgstr "Kode Python yang menetapkan kemajuan ke ``result``. Dipakai bila metode kemajuan adalah Kode Python. Variabel yang tersedia: ``document`` (komponen ini), ``env``, ``time``, ``datetime`` dan ``dateutil``."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__rank
+msgid "Rank"
+msgstr "Peringkat"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__reason
+msgid "Reason"
+msgstr "Alasan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__decision_note
+msgid "Reason behind the decision taken on this component."
+msgstr "Alasan di balik keputusan yang diambil atas komponen ini."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__reason
+msgid "Reason behind the decision."
+msgstr "Alasan di balik keputusan."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_cycle__cycle_type__regular
+msgid "Regular"
+msgstr "Reguler"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__cycle_type
+msgid ""
+"Regular = the normal decision round of the portfolio, Periodic Review / "
+"Rebalancing = a review of the decisions taken earlier, in which the "
+"allocation is rebalanced."
+msgstr "Reguler = putaran keputusan normal portofolio, Tinjauan Berkala / Penyeimbangan Ulang = tinjauan atas keputusan yang diambil sebelumnya, yang disertai penyeimbangan ulang alokasi."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__reject_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__reject_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__reject_ok
+msgid ""
+"Reject policy\n"
+"\n"
+"* If active user can see and execute 'Reject' button"
+msgstr ""
+"Kebijakan penolakan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Tolak'"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__rejected
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__rejected
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__rejected
+msgid "Rejected"
+msgstr "Ditolak"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__amount_requested
+msgid "Requested"
+msgstr "Diminta"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__user_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__user_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__user_id
+msgid "Responsible"
+msgstr "Penanggung Jawab"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__activity_user_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__activity_user_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__activity_user_id
+msgid "Responsible User"
+msgstr "Pengguna Penanggung Jawab"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__restart_approval_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__restart_approval_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__restart_approval_ok
+msgid ""
+"Restart approval policy\n"
+"\n"
+"* If active user can see and execute 'Restart Approval' button"
+msgstr ""
+"Kebijakan mulai ulang persetujuan\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang Persetujuan'"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__restart_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__restart_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__restart_ok
+msgid ""
+"Restart policy\n"
+"\n"
+"* If active user can see and execute 'Restart' button"
+msgstr ""
+"Kebijakan mulai ulang\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang'"
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_search
+msgid "Review Due"
+msgstr "Tinjauan Jatuh Tempo"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__review_interval_months
+msgid "Review Interval (months)"
+msgstr "Interval Tinjauan (bulan)"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__reviewer_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__reviewer_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__reviewer_id
+msgid "Reviewer"
+msgstr "Pemeriksa"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__portfolio_mode__run
+msgid "Run"
+msgstr "Jalan (Run)"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__portfolio_mode
+msgid ""
+"Run = keep the work going, Improve = change or build something. It is filled "
+"from the work type and can be overridden; it is filled again when the work "
+"type changes."
+msgstr "Jalan (Run) = menjaga pekerjaan tetap berjalan, Perbaikan (Improve) = mengubah atau membangun sesuatu. Terisi dari jenis pekerjaan dan dapat diganti; terisi ulang saat jenis pekerjaan berubah."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score__score
+msgid "Score"
+msgstr "Skor"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_score__score
+msgid "Score of the component for the criterion, from 0 to 100."
+msgstr "Skor komponen untuk kriteria, dari 0 sampai 100."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__score_ids
+msgid "Scores"
+msgstr "Skor"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__score_ids
+msgid "Scores of the component, one for each criterion of the portfolio."
+msgstr "Skor komponen, satu untuk setiap kriteria portofolio."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__scoring_line_ids
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_cycle_view_form
+msgid "Scoring"
+msgstr "Penilaian"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__criterion_ids
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_form
+msgid "Scoring Criteria"
+msgstr "Kriteria Penilaian"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__sequence
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__sequence
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion__sequence
+msgid "Sequence"
+msgstr "Urutan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__work_type__service
+msgid "Service"
+msgstr "Layanan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__actual_improve_percent
+msgid ""
+"Share of the allocation of the latest completed cycle that goes to Improve "
+"components. Only the lines decided Keep or Improve count. It is 0 when "
+"nothing is allocated."
+msgstr "Porsi alokasi siklus terakhir yang telah selesai yang menuju komponen Perbaikan (Improve). Hanya baris berkeputusan Pertahankan (Keep) atau Perbaikan (Improve) yang dihitung. Bernilai 0 bila tidak ada yang dialokasikan."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__actual_run_percent
+msgid ""
+"Share of the allocation of the latest completed cycle that goes to Run "
+"components. Only the lines decided Keep or Improve count. It is 0 when "
+"nothing is allocated."
+msgstr "Porsi alokasi siklus terakhir yang telah selesai yang menuju komponen Jalan (Run). Hanya baris berkeputusan Pertahankan (Keep) atau Perbaikan (Improve) yang dihitung. Bernilai 0 bila tidak ada yang dialokasikan."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__target_improve_percent
+msgid ""
+"Share of the allocation that the portfolio aims to spend on the Improve "
+"mode. When a target is set, the Run and Improve targets must add up to 100%. "
+"Leave both at 0 for no target."
+msgstr "Porsi alokasi yang ditargetkan portofolio untuk mode Perbaikan (Improve). Bila sasaran ditetapkan, sasaran Jalan (Run) dan Perbaikan (Improve) harus berjumlah 100%. Biarkan keduanya 0 bila tidak ada sasaran."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__target_run_percent
+msgid ""
+"Share of the allocation that the portfolio aims to spend on the Run mode. "
+"When a target is set, the Run and Improve targets must add up to 100%. Leave "
+"both at 0 for no target."
+msgstr "Porsi alokasi yang ditargetkan portofolio untuk mode Jalan (Run). Bila sasaran ditetapkan, sasaran Jalan (Run) dan Perbaikan (Improve) harus berjumlah 100%. Biarkan keduanya 0 bila tidak ada sasaran."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_milestone__weight
+msgid ""
+"Share of the component that this milestone carries. The weights of the "
+"milestones must add up to 100% before the component starts."
+msgstr "Porsi komponen yang diemban tonggak (milestone) ini. Bobot semua tonggak harus berjumlah 100% sebelum komponen dimulai."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_criterion__weight
+msgid ""
+"Share of the total score that this criterion carries. The weights of the "
+"criteria must add up to 100% before the portfolio can be confirmed."
+msgstr "Porsi total skor yang diemban kriteria ini. Bobot semua kriteria harus berjumlah 100% sebelum portofolio dapat dikonfirmasi."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_milestone__name
+msgid "Short description of the milestone."
+msgstr "Deskripsi singkat tonggak (milestone)."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_criterion__name
+msgid "Short name of the criterion."
+msgstr "Nama singkat kriteria."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__title
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__title
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__title
+msgid ""
+"Short title that identifies this document. It is shown next to the document "
+"number in the document name."
+msgstr "Judul singkat yang mengidentifikasi dokumen ini. Ditampilkan di samping nomor dokumen pada nama dokumen."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component_logic_line__stage__short_outcome
+msgid "Short-Term Outcome"
+msgstr "Hasil Jangka Pendek"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__stage
+msgid "Stage"
+msgstr "Tahapan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_logic_line__stage
+msgid ""
+"Stage of the logic model that this line describes, from the input of the "
+"work to its contribution to the North Star."
+msgstr "Tahapan model logika yang diuraikan baris ini, dari masukan pekerjaan sampai kontribusinya ke North Star."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__logic_line_ids
+msgid ""
+"Stages of the logic model of the component, from input to North Star "
+"contribution."
+msgstr "Tahapan model logika komponen, dari masukan sampai kontribusi North Star."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__open_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__open_ok
+msgid ""
+"Start policy\n"
+"\n"
+"* If active user can see and execute 'Start' button"
+msgstr ""
+"Kebijakan mulai\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Mulai'"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__state
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__state
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__state
+msgid "State"
+msgstr "Status"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__activity_state
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__activity_state
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status berdasarkan aktivitas\n"
+"Terlambat: Tanggal jatuh tempo sudah lewat\n"
+"Hari ini: Tanggal aktivitas adalah hari ini\n"
+"Direncanakan: Aktivitas mendatang."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__portfolio_decision__stop
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_cycle_line__decision__stop
+msgid "Stop"
+msgstr "Hentikan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__amount_child_envelope
+msgid "Sub-Portfolio Envelope"
+msgstr "Amplop Sub-Portofolio"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__child_ids
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_form
+msgid "Sub-Portfolios"
+msgstr "Sub-Portofolio"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component_logic_line__stage__sustained_outcome
+msgid "Sustained Outcome"
+msgstr "Hasil Berkelanjutan"
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_form
+msgid "Target"
+msgstr "Sasaran"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__target_improve_percent
+msgid "Target Improve (%)"
+msgstr "Sasaran Perbaikan (Improve) (%)"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__target_run_percent
+msgid "Target Run (%)"
+msgstr "Sasaran Jalan (Run) (%)"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__parent_path
+msgid "Technical path of the portfolio hierarchy."
+msgstr "Jalur teknis hierarki portofolio."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__terminate_reason_id
+msgid "Terminate Reason"
+msgstr "Alasan Penghentian"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__terminate_ok
+msgid ""
+"Terminate policy\n"
+"\n"
+"* If active user can see and execute 'Terminate' button"
+msgstr ""
+"Kebijakan hentikan\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Hentikan'"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__scoring_line_ids
+msgid ""
+"The same lines as the decisions, shown in the order of their rank with the "
+"total score and the position against the envelope line. The score of each "
+"criterion is entered on the line."
+msgstr "Baris yang sama dengan keputusan, ditampilkan menurut urutan peringkat beserta total skor dan posisinya terhadap garis amplop. Skor setiap kriteria diisi pada baris."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_milestone__is_done
+msgid "Tick when the milestone has been completed."
+msgstr "Centang bila tonggak (milestone) telah diselesaikan."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__is_late_proposal
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__is_late_proposal
+msgid ""
+"Ticked when the component was proposed after the intake deadline of its "
+"portfolio."
+msgstr "Dicentang bila komponen diusulkan setelah batas waktu penerimaan portofolionya."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__is_composition_off
+msgid ""
+"Ticked when the composition deviation is above the composition tolerance."
+msgstr "Dicentang bila deviasi komposisi melebihi toleransi komposisi."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__title
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__title
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__title
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_component_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_cycle_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_form
+msgid "Title"
+msgstr "Judul"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__score_total
+msgid "Total Score"
+msgstr "Total Skor"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__amount_allocated
+msgid ""
+"Total amount allocated to the components in this cycle. It cannot exceed the "
+"envelope of the portfolio."
+msgstr "Total jumlah yang dialokasikan ke komponen dalam siklus ini. Tidak boleh melebihi amplop portofolio."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__amount_child_envelope
+msgid "Total envelope of the non-cancelled sub-portfolios."
+msgstr "Total amplop sub-portofolio yang tidak dibatalkan."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__amount_cumulative
+msgid ""
+"Total of the requested amounts of this component and of the components that "
+"rank above it."
+msgstr "Total jumlah yang diminta komponen ini dan komponen yang peringkatnya di atasnya."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__name
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__name
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__name
+msgid ""
+"Transaction/document number\n"
+"\n"
+"* Unique indentifer of transaction\n"
+"* Leave '/' to automatically generate number\n"
+"* Change '/' into any number/identifier to manually assign number.\n"
+"  Manual number assignment can be done in 'Draft' state\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign "
+"number.\n"
+"* Transaction with number other than '/' can not be deleted."
+msgstr ""
+"Nomor transaksi/dokumen\n"
+"\n"
+"* Pengenal unik transaksi\n"
+"* Biarkan '/' untuk menghasilkan nomor secara otomatis\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n"
+"  Penetapan nomor manual dapat dilakukan dalam status 'Draf'\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Manual' yang dapat menetapkan nomor secara manual.\n"
+"* Transaksi dengan nomor selain '/' tidak dapat dihapus."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Jenis aktivitas pengecualian pada catatan."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_unread
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_unread
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_unread
+msgid "Unread Messages"
+msgstr "Pesan yang Belum Dibaca"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_unread_counter
+msgid "Unread Messages Counter"
+msgstr "Penghitung Pesan yang Belum Dibaca"
+
+#. module: ssi_portfolio_management
+#: model:res.groups,name:ssi_portfolio_management.portfolio_component_user_group
+#: model:res.groups,name:ssi_portfolio_management.portfolio_cycle_user_group
+#: model:res.groups,name:ssi_portfolio_management.portfolio_user_group
+msgid "User"
+msgstr "Pengguna"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__user_id
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__user_id
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__user_id
+msgid ""
+"User that responsible for document\n"
+"\n"
+"* Create user can be different with responsible user\n"
+"* Automatically filled with user that initiate document creation.\n"
+"  Default responsible can be changed."
+msgstr ""
+"Pengguna yang bertanggung jawab atas dokumen\n"
+"\n"
+"* Pengguna pembuat dapat berbeda dengan pengguna penanggung jawab\n"
+"* Otomatis diisi dengan pengguna yang memulai pembuatan dokumen.\n"
+"  Penanggung jawab bawaan dapat diubah."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__reviewer_id
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__reviewer_id
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__reviewer_id
+msgid ""
+"User that responsible to review document\n"
+"\n"
+"* Unless it configured to approve reviewer does not equal to approver"
+msgstr ""
+"Pengguna yang bertanggung jawab memeriksa dokumen\n"
+"\n"
+"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan penyetuju"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__active_approver_user_ids
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__active_approver_user_ids
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__active_approver_user_ids
+msgid "Users that can approve/reject document"
+msgstr "Pengguna yang dapat menyetujui/menolak dokumen"
+
+#. module: ssi_portfolio_management
+#: model:res.groups,name:ssi_portfolio_management.portfolio_component_validator_group
+#: model:res.groups,name:ssi_portfolio_management.portfolio_cycle_validator_group
+#: model:res.groups,name:ssi_portfolio_management.portfolio_validator_group
+msgid "Validator"
+msgstr "Validator"
+
+#. module: ssi_portfolio_management
+#: model:res.groups,name:ssi_portfolio_management.portfolio_component_viewer_group
+#: model:res.groups,name:ssi_portfolio_management.portfolio_cycle_viewer_group
+#: model:res.groups,name:ssi_portfolio_management.portfolio_viewer_group
+msgid "Viewer"
+msgstr "Penampil"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__website_message_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__website_message_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__website_message_ids
+msgid "Website Messages"
+msgstr "Pesan Situs Web"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__website_message_ids
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__website_message_ids
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__website_message_ids
+msgid "Website communication history"
+msgstr "Riwayat komunikasi situs web"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__weight
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion__weight
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score__weight
+msgid "Weight (%)"
+msgstr "Bobot (%)"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_score__weight
+msgid "Weight of the criterion in the total score."
+msgstr "Bobot kriteria dalam total skor."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__criterion_ids
+msgid ""
+"Weighted criteria that the components are scored against in the decision "
+"cycles. They can be changed only while the portfolio is a draft, and when "
+"there are any their weights must add up to 100% before the portfolio is "
+"confirmed."
+msgstr "Kriteria berbobot yang menjadi acuan penilaian komponen dalam siklus keputusan. Hanya dapat diubah selama portofolio berstatus draf, dan bila ada, bobotnya harus berjumlah 100% sebelum portofolio dikonfirmasi."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__score_total
+msgid ""
+"Weighted score of the component: the total of every score multiplied by the "
+"weight of its criterion."
+msgstr "Skor tertimbang komponen: jumlah setiap skor dikalikan bobot kriterianya."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_logic_line__description
+msgid "What happens at this stage of the logic model."
+msgstr "Yang terjadi pada tahapan model logika ini."
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__work_type
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_component_view_search
+msgid "Work Type"
+msgstr "Jenis Pekerjaan"
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__state
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__state
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
+msgstr ""
+"Status alur kerja dokumen\n"
+"\n"
+"* 'draft' adalah satu-satunya status dasar yang disediakan mixin ini.\n"
+"* Status lain (mis. dikonfirmasi, selesai, batal) ditambahkan oleh modul mixin turunan\n"
+"  (seperti mixin konfirmasi/selesai/batal) melalui 'selection_add'."
