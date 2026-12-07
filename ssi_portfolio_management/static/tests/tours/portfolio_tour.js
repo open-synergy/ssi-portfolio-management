@@ -365,4 +365,48 @@ odoo.define("ssi_portfolio_management.portfolio_tour", function (require) {
             ]
         )
     );
+
+    // IK: docs/portfolio/15-reload-policy-template.md
+    tour.register(
+        "ssi_portfolio_management_portfolio_reload_policy_template",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(
+            // Flow 1-2 -- Open the menu, then open the portfolio.
+            openPortfolioList(),
+            openPortfolioByTitle("Tour Portfolio PolicyReload"),
+            [
+                // Flow 3 -- On the Policies tab, click Reload Template
+                // Policy.
+                {
+                    content: "Open the Policies tab",
+                    trigger: ".o_notebook .nav-link:contains(Policies)",
+                    extra_trigger: ".o_form_view",
+                },
+                {
+                    content: "Click the Reload Template Policy button",
+                    trigger: "button[name='action_reload_policy_template']",
+                    extra_trigger: ".o_notebook .nav-link.active:contains(Policies)",
+                },
+
+                // Post-Condition -- the Policy Template is re-assigned to
+                // the highest-sequence template that matches. The button
+                // lives inside the sheet, so it is never disabled and a
+                // ":enabled" gate would match at once; the gate is the
+                // data delta instead: the fixture portfolio starts on the
+                // Standard template and only the reload can bring in the
+                // template named below.
+                {
+                    content: "Policy Template is re-assigned",
+                    trigger:
+                        ".o_field_widget[name='policy_template_id']:contains(Tour Policy Reloaded)",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+            ]
+        )
+    );
 });

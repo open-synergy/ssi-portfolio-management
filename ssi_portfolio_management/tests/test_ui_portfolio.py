@@ -80,6 +80,24 @@ class TestUiPortfolio(HttpSavepointCase):
         cls.pf_restart_approval.invalidate_cache()
         cls.pf_restart_approval.sudo().write({"approval_template_id": False})
 
+        # Pre-Condition 15-reload-policy-template.md: Draft, assigned to
+        # the standard policy template. The fixture portfolio is created
+        # BEFORE the extra template, so only the reload can bring the
+        # extra template in -- that is the data delta the tour waits for.
+        # The extra template is created last so that it cannot change the
+        # template of the fixtures above.
+        cls.pf_reload_policy = cls._create_portfolio("PolicyReload")
+        standard = cls.env.ref("ssi_portfolio_management.portfolio_policy_template")
+        cls.env["policy.template"].sudo().create(
+            {
+                "name": "Tour Policy Reloaded",
+                "model_id": standard.model_id.id,
+                "state_field_id": standard.state_field_id.id,
+                "sequence": 900,
+                "python_code": "result=True",
+            }
+        )
+
     @classmethod
     def _create_portfolio(cls, label):
         """Create one Draft portfolio dedicated to a single tour.
@@ -205,5 +223,16 @@ class TestUiPortfolio(HttpSavepointCase):
         self.start_tour(
             "/web",
             "ssi_portfolio_management_portfolio_restart_approval",
+            login="admin",
+        )
+
+    def test_reload_policy_template(self):
+        """Run the reload policy template tour for ``portfolio``.
+
+        IK: docs/portfolio/15-reload-policy-template.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_portfolio_management_portfolio_reload_policy_template",
             login="admin",
         )
