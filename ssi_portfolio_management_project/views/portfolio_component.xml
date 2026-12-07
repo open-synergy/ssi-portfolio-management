@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="portfolio_component_view_form" model="ir.ui.view">
+    <field name="name">portfolio_component - form (project)</field>
+    <field name="model">portfolio_component</field>
+    <field
+            name="inherit_id"
+            ref="ssi_portfolio_management.portfolio_component_view_form"
+        />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                        name="action_view_project"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-tasks"
+                        groups="ssi_portfolio_management.portfolio_component_viewer_group"
+                    >
+                    <field name="project_count" widget="statinfo" string="Projects" />
+                </button>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button
+                        name="action_create_project"
+                        type="object"
+                        string="Create Project"
+                        class="oe_highlight"
+                        groups="ssi_portfolio_management.portfolio_component_user_group"
+                        attrs="{'invisible': ['|', ('state', '!=', 'open'), ('project_count', '!=', 0)]}"
+                    />
+            </xpath>
+        </data>
+    </field>
+</record>
+</odoo>
