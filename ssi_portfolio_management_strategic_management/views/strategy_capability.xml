@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="strategy_capability_view_form" model="ir.ui.view">
+    <field name="name">strategy_capability - form (portfolio management)</field>
+    <field name="model">strategy_capability</field>
+    <field
+            name="inherit_id"
+            ref="ssi_strategic_management.strategy_capability_view_form"
+        />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//page[@name='assessment']" position="after">
+                <page name="portfolio_component" string="Portfolio Components">
+                    <field name="component_ids" colspan="4" nolabel="1">
+                        <tree>
+                            <field name="name" />
+                            <field name="title" />
+                            <field name="plan_id" />
+                            <field name="state" />
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+</odoo>

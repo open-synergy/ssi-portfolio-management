@@ -1,0 +1,746 @@
+setup:
+  steps:
+    - step: "Create validator user"
+      action: "create"
+      model: "res.users"
+      save_as: "validator"
+      values:
+        name: "Portfolio Strategy Validator"
+        login: "EVAL: 'psv%s' % datetime.now().strftime('%H%M%S%f')"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_portfolio_management.portfolio_validator_group",
+                "REF: ssi_portfolio_management.portfolio_component_validator_group",
+                "REF: ssi_portfolio_management.portfolio_cycle_validator_group",
+                "REF: ssi_strategic_management.strategy_plan_validator_group",
+                "REF: ssi_strategic_management.strategy_objective_validator_group",
+                "REF: ssi_strategic_management.strategy_review_validator_group",
+                "REF: ssi_strategic_management.strategy_measure_group",
+              ],
+            ]
+    - step: "Create department A"
+      action: "create"
+      model: "hr.department"
+      save_as: "dept_a"
+      values:
+        name: "Strategy Link Department A"
+    - step: "Create department B"
+      action: "create"
+      model: "hr.department"
+      save_as: "dept_b"
+      values:
+        name: "Strategy Link Department B"
+    - step: "Create plan type"
+      action: "create"
+      model: "strategy_plan_type"
+      save_as: "plan_type"
+      as_user: "base.user_admin"
+      values:
+        name: "Strategy link plan type"
+        code: "EVAL: 'SL%s' % datetime.now().strftime('%H%M%S%f')"
+        methodology: "bsc"
+        cascade_level: "department"
+    - step: "Create plan P"
+      action: "create"
+      model: "strategy_plan"
+      save_as: "plan_p"
+      as_user: "validator"
+      values:
+        title: "Plan P"
+        type_id: "REC: plan_type.id"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Create second plan of the same year"
+      action: "create"
+      model: "strategy_plan"
+      save_as: "plan_p2"
+      as_user: "validator"
+      values:
+        title: "Plan P2"
+        type_id: "REC: plan_type.id"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Create plan Q of the next year"
+      action: "create"
+      model: "strategy_plan"
+      save_as: "plan_q"
+      as_user: "validator"
+      values:
+        title: "Plan Q"
+        type_id: "REC: plan_type.id"
+        date_start: 2027-01-01
+        date_end: 2027-12-31
+    - step: "Create measure"
+      action: "create"
+      model: "strategy_measure"
+      save_as: "measure"
+      as_user: "validator"
+      values:
+        name: "Strategy link measure"
+        code: "EVAL: 'SM%s' % datetime.now().strftime('%H%M%S%f')"
+        polarity: "higher"
+        aggregation: "sum"
+    - step: "Create objective of plan P"
+      action: "create"
+      model: "strategy_objective"
+      save_as: "objective_p"
+      as_user: "validator"
+      values:
+        title: "Objective P"
+        plan_id: "REC: plan_p.id"
+        department_id: "REC: dept_a.id"
+        perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+    - step: "Create KPI of plan P"
+      action: "create"
+      model: "strategy_kpi"
+      save_as: "kpi_p"
+      as_user: "validator"
+      values:
+        objective_id: "REC: objective_p.id"
+        measure_id: "REC: measure.id"
+        name: "KPI P"
+        weight: 100.0
+    - step: "Create objective of plan Q"
+      action: "create"
+      model: "strategy_objective"
+      save_as: "objective_q"
+      as_user: "validator"
+      values:
+        title: "Objective Q"
+        plan_id: "REC: plan_q.id"
+        perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+    - step: "Create KPI of plan Q"
+      action: "create"
+      model: "strategy_kpi"
+      save_as: "kpi_q"
+      as_user: "validator"
+      values:
+        objective_id: "REC: objective_q.id"
+        measure_id: "REC: measure.id"
+        name: "KPI Q"
+        weight: 100.0
+    - step: "Create portfolio of plan P"
+      action: "create"
+      model: "portfolio"
+      save_as: "portfolio_p"
+      as_user: "validator"
+      values:
+        title: "Portfolio of plan P"
+        plan_id: "REC: plan_p.id"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Start the portfolio of plan P"
+      action: "call"
+      target: "portfolio_p"
+      method: "action_open"
+      as_user: "validator"
+      context:
+        bypass_policy_check: true
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+
+scenarios:
+  - name: "A component takes the plan of its portfolio and starts when the plan is open"
+    steps:
+      - step: "Create Linked component"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "comp"
+        as_user: "validator"
+        values:
+          title: "Linked component"
+          portfolio_id: "REC: portfolio_p.id"
+          department_id: "REC: dept_a.id"
+          work_type: "project"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          objective_ids:
+            - [6, 0, ["REC: objective_p.id"]]
+          kpi_ids:
+            - [6, 0, ["REC: kpi_p.id"]]
+      - step: "The component follows the plan of its portfolio"
+        action: "assert"
+        target: "comp"
+        asserts:
+          plan_id:
+            type: "m2o"
+            expected: "REC: plan_p"
+          contribution_status:
+            type: "value"
+            expected: "hypothesis"
+          objective_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 1
+      - step: "Confirm component"
+        action: "call"
+        target: "comp"
+        method: "action_confirm"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve component"
+        action: "call"
+        target: "comp"
+        method: "action_approve_approval"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          approved:
+            type: "value"
+            expected: true
+      - step: "Decide Keep in a cycle of the portfolio"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc"
+        as_user: "validator"
+        values:
+          title: "Decision cycle"
+          portfolio_id: "REC: portfolio_p.id"
+          date_decision: 2026-06-01
+          line_ids:
+            - - 0
+              - 0
+              - component_id: "REC: comp.id"
+                decision: "keep"
+      - step: "Complete the cycle"
+        action: "call"
+        target: "cyc"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Start while the plan is a draft"
+        action: "call"
+        target: "comp"
+        method: "action_open"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "The plan must be in progress before starting initiatives."
+      - step: "Start the plan"
+        action: "call"
+        target: "plan_p"
+        method: "action_open"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Start the component"
+        action: "call"
+        target: "comp"
+        method: "action_open"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "The plan lists the component and the portfolio"
+        action: "assert"
+        target: "plan_p"
+        refresh: true
+        asserts:
+          component_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+          portfolio_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+
+  - name: "Selecting the portfolio on the form fills the plan"
+    steps:
+      - step: "Select the portfolio on the component form"
+        action: "form"
+        model: "portfolio_component"
+        as_user: "validator"
+        save: false
+        values:
+          portfolio_id: "REC: portfolio_p"
+        asserts:
+          plan_id:
+            type: "m2o"
+            expected: "REC: plan_p"
+
+  - name: "A component of another plan than its portfolio is rejected"
+    steps:
+      - step: "Create a component of plan Q in the portfolio of plan P"
+        action: "create"
+        model: "portfolio_component"
+        as_user: "validator"
+        values:
+          title: "Wrong plan component"
+          portfolio_id: "REC: portfolio_p.id"
+          plan_id: "REC: plan_q.id"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+        expect_error:
+          type: "ValidationError"
+          message_contains:
+            "The plan of the component must be the plan of its portfolio."
+
+  - name: "The period of a portfolio stays within the period of its plan"
+    steps:
+      - step: "Create a portfolio that leaves the period of the plan"
+        action: "create"
+        model: "portfolio"
+        as_user: "validator"
+        values:
+          title: "Too long portfolio"
+          plan_id: "REC: plan_p.id"
+          date_start: 2026-01-01
+          date_end: 2027-06-30
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Portfolio period must be within its plan period."
+
+  - name: "A sub-portfolio serves the plan of its parent"
+    steps:
+      - step: "Create a sub-portfolio of the same plan"
+        action: "create"
+        model: "portfolio"
+        save_as: "child_same"
+        as_user: "validator"
+        values:
+          title: "Sub-portfolio of plan P"
+          plan_id: "REC: plan_p.id"
+          parent_id: "REC: portfolio_p.id"
+          date_start: 2026-02-01
+          date_end: 2026-06-30
+      - step: "The sub-portfolio is created"
+        action: "assert"
+        target: "child_same"
+        asserts:
+          parent_id:
+            type: "m2o"
+            expected: "REC: portfolio_p"
+      - step: "Create a sub-portfolio of another plan"
+        action: "create"
+        model: "portfolio"
+        as_user: "validator"
+        values:
+          title: "Sub-portfolio of plan P2"
+          plan_id: "REC: plan_p2.id"
+          parent_id: "REC: portfolio_p.id"
+          date_start: 2026-02-01
+          date_end: 2026-06-30
+        expect_error:
+          type: "ValidationError"
+          message_contains:
+            "A sub-portfolio must serve the same plan as its parent portfolio."
+
+  - name: "The logic line stays inside the scope of the component"
+    steps:
+      - step: "Create Scoped component"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "comp"
+        as_user: "validator"
+        values:
+          title: "Scoped component"
+          portfolio_id: "REC: portfolio_p.id"
+          department_id: "REC: dept_a.id"
+          work_type: "project"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          objective_ids:
+            - [6, 0, ["REC: objective_p.id"]]
+          kpi_ids:
+            - [6, 0, ["REC: kpi_p.id"]]
+      - step: "Add a logic line with a KPI of the component"
+        action: "create"
+        model: "portfolio_component.logic_line"
+        save_as: "logic_ok"
+        as_user: "validator"
+        values:
+          component_id: "REC: comp.id"
+          stage: "output"
+          description: "Output measured by the KPI"
+          kpi_id: "REC: kpi_p.id"
+      - step: "The logic line keeps its KPI"
+        action: "assert"
+        target: "logic_ok"
+        asserts:
+          kpi_id:
+            type: "m2o"
+            expected: "REC: kpi_p"
+      - step: "Add a logic line with a KPI outside the component"
+        action: "create"
+        model: "portfolio_component.logic_line"
+        as_user: "validator"
+        values:
+          component_id: "REC: comp.id"
+          stage: "output"
+          description: "Output measured by another KPI"
+          kpi_id: "REC: kpi_q.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "The KPI must be one of the KPIs of the component."
+      - step: "Create an outcome of the plan Q"
+        action: "create"
+        model: "strategy_outcome"
+        save_as: "outcome_q"
+        as_user: "validator"
+        values:
+          objective_id: "REC: objective_q.id"
+          name: "Outcome Q"
+      - step: "Create an outcome of the plan P"
+        action: "create"
+        model: "strategy_outcome"
+        save_as: "outcome_p"
+        as_user: "validator"
+        values:
+          objective_id: "REC: objective_p.id"
+          name: "Outcome P"
+      - step: "Add a logic line with an outcome of the component"
+        action: "create"
+        model: "portfolio_component.logic_line"
+        save_as: "logic_outcome"
+        as_user: "validator"
+        values:
+          component_id: "REC: comp.id"
+          stage: "short_outcome"
+          description: "Outcome of the objective of the component"
+          outcome_id: "REC: outcome_p.id"
+      - step: "The logic line keeps its outcome"
+        action: "assert"
+        target: "logic_outcome"
+        asserts:
+          outcome_id:
+            type: "m2o"
+            expected: "REC: outcome_p"
+      - step: "Add a logic line with an outcome outside the component"
+        action: "create"
+        model: "portfolio_component.logic_line"
+        as_user: "validator"
+        values:
+          component_id: "REC: comp.id"
+          stage: "short_outcome"
+          description: "Outcome of another objective"
+          outcome_id: "REC: outcome_q.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains:
+            "The outcome must belong to one of the objectives of the component."
+
+  - name: "Copying a Run component into the portfolio of another plan clears its scope"
+    steps:
+      - step: "Create Run service"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "svc"
+        as_user: "validator"
+        values:
+          title: "Run service"
+          portfolio_id: "REC: portfolio_p.id"
+          department_id: "REC: dept_a.id"
+          work_type: "service"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          objective_ids:
+            - [6, 0, ["REC: objective_p.id"]]
+          kpi_ids:
+            - [6, 0, ["REC: kpi_p.id"]]
+      - step: "Create the portfolio of plan Q"
+        action: "create"
+        model: "portfolio"
+        save_as: "portfolio_q"
+        as_user: "validator"
+        values:
+          title: "Portfolio of plan Q"
+          plan_id: "REC: plan_q.id"
+          previous_portfolio_id: "REC: portfolio_p.id"
+          date_start: 2027-01-01
+          date_end: 2027-12-31
+      - step: "Copy the Run components"
+        action: "call"
+        target: "portfolio_q"
+        method: "action_copy_run_component"
+        as_user: "validator"
+      - step: "Find the copy of the service"
+        action: "search"
+        model: "portfolio_component"
+        domain:
+          - ["copied_from_id", "=", "REC: svc.id"]
+        save_as: "svc_copy"
+        expect_count: 1
+        as_user: "validator"
+      - step: "The copy serves the plan of the next portfolio without objectives"
+        action: "assert"
+        target: "svc_copy"
+        asserts:
+          plan_id:
+            type: "m2o"
+            expected: "REC: plan_q"
+          objective_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 0
+          kpi_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 0
+      - step: "Create the next portfolio of the same plan"
+        action: "create"
+        model: "portfolio"
+        save_as: "portfolio_same"
+        as_user: "validator"
+        values:
+          title: "Next portfolio of plan P"
+          plan_id: "REC: plan_p.id"
+          previous_portfolio_id: "REC: portfolio_p.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Copy the Run components again"
+        action: "call"
+        target: "portfolio_same"
+        method: "action_copy_run_component"
+        as_user: "validator"
+      - step: "Find the copy of the service in the same plan"
+        action: "search"
+        model: "portfolio_component"
+        domain:
+          - ["copied_from_id", "=", "REC: svc.id"]
+          - ["portfolio_id", "=", "REC: portfolio_same.id"]
+        save_as: "svc_same"
+        expect_count: 1
+        as_user: "validator"
+      - step: "The copy of the same plan keeps its objectives"
+        action: "assert"
+        target: "svc_same"
+        asserts:
+          objective_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 1
+
+  - name: "The review snapshot lists the components with progress and health"
+    steps:
+      - step: "Create Component of department A"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "comp_a"
+        as_user: "validator"
+        values:
+          title: "Component of department A"
+          portfolio_id: "REC: portfolio_p.id"
+          department_id: "REC: dept_a.id"
+          work_type: "project"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          manual_progress: 30.0
+      - step: "Create Component of department B"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "comp_b"
+        as_user: "validator"
+        values:
+          title: "Component of department B"
+          portfolio_id: "REC: portfolio_p.id"
+          department_id: "REC: dept_b.id"
+          work_type: "project"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          manual_progress: 10.0
+      - step: "Create the review of department A"
+        action: "create"
+        model: "strategy_review"
+        save_as: "review_a"
+        as_user: "validator"
+        values:
+          title: "Review of department A"
+          plan_id: "REC: plan_p.id"
+          department_id: "REC: dept_a.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+      - step: "Take the snapshot"
+        action: "call"
+        target: "review_a"
+        method: "action_take_snapshot"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+      - step: "Find the component line"
+        action: "search"
+        model: "strategy_review.line"
+        domain:
+          - ["review_id", "=", "REC: review_a.id"]
+          - ["line_type", "=", "initiative"]
+        save_as: "line_comp"
+        expect_count: 1
+        as_user: "validator"
+      - step: "The line copies the progress and the health"
+        action: "assert"
+        target: "line_comp"
+        asserts:
+          component_id:
+            type: "m2o"
+            expected: "REC: comp_a"
+          progress:
+            type: "value"
+            expected: 30.0
+          health:
+            type: "value"
+            operator: "is_falsy"
+          name:
+            type: "value"
+            operator: "contains"
+            expected: "Portfolio Component: "
+      - step: "Open the corrective actions of the component line"
+        action: "call"
+        target: "line_comp"
+        method: "action_open_corrective_actions"
+        as_user: "validator"
+      - step: "Change the progress after the snapshot"
+        action: "write"
+        target: "comp_a"
+        as_user: "validator"
+        values:
+          manual_progress: 80.0
+      - step: "The line keeps the progress of the snapshot"
+        action: "assert"
+        target: "line_comp"
+        refresh: true
+        asserts:
+          progress:
+            type: "value"
+            expected: 30.0
+      - step: "Create the review of the whole plan"
+        action: "create"
+        model: "strategy_review"
+        save_as: "review_all"
+        as_user: "validator"
+        values:
+          title: "Review of the whole plan"
+          plan_id: "REC: plan_p.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+      - step: "Take the snapshot of the whole plan"
+        action: "call"
+        target: "review_all"
+        method: "action_take_snapshot"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+
+  - name: "A corrective action about a component needs the component"
+    steps:
+      - step: "Create Component of department A"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "comp_a"
+        as_user: "validator"
+        values:
+          title: "Component of department A"
+          portfolio_id: "REC: portfolio_p.id"
+          department_id: "REC: dept_a.id"
+          work_type: "project"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          manual_progress: 30.0
+      - step: "Create the review"
+        action: "create"
+        model: "strategy_review"
+        save_as: "review"
+        as_user: "validator"
+        values:
+          title: "Review for actions"
+          plan_id: "REC: plan_p.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+      - step: "Take the snapshot"
+        action: "call"
+        target: "review"
+        method: "action_take_snapshot"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+      - step: "Find the component line"
+        action: "search"
+        model: "strategy_review.line"
+        domain:
+          - ["review_id", "=", "REC: review.id"]
+          - ["line_type", "=", "initiative"]
+        save_as: "line_comp"
+        expect_count: 1
+        as_user: "validator"
+      - step: "Stop a component without a component"
+        action: "create"
+        model: "strategy_review.action"
+        as_user: "validator"
+        values:
+          line_id: "REC: line_comp.id"
+          action_type: "stop_initiative"
+          description: "Stop it"
+        expect_error:
+          type: "ValidationError"
+          message_contains:
+            "The action type Stop Component requires the Component field."
+      - step: "Stop the component with the component"
+        action: "create"
+        model: "strategy_review.action"
+        save_as: "action_stop"
+        as_user: "validator"
+        values:
+          line_id: "REC: line_comp.id"
+          action_type: "stop_initiative"
+          component_id: "REC: comp_a.id"
+          description: "Stop it"
+      - step: "Start a new component needs no component"
+        action: "create"
+        model: "strategy_review.action"
+        save_as: "action_new"
+        as_user: "validator"
+        values:
+          line_id: "REC: line_comp.id"
+          action_type: "new_initiative"
+          description: "Start another one"
+      - step: "Both actions are listed on the line"
+        action: "assert"
+        target: "line_comp"
+        refresh: true
+        asserts:
+          action_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2

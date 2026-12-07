@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="strategy_review_view_form" model="ir.ui.view">
+    <field name="name">strategy_review - form (portfolio management)</field>
+    <field name="model">strategy_review</field>
+    <field name="inherit_id" ref="ssi_strategic_management.strategy_review_view_form" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath
+                    expr="//field[@name='line_ids']/tree/field[@name='kpi_id']"
+                    position="after"
+                >
+                <field name="component_id" readonly="1" />
+                <field name="progress" readonly="1" />
+                <field name="health" readonly="1" />
+            </xpath>
+            <xpath
+                    expr="//group[@name='line_form_1']/field[@name='kpi_id']"
+                    position="after"
+                >
+                <field name="progress" readonly="1" />
+                <field name="health" readonly="1" />
+            </xpath>
+            <xpath
+                    expr="//field[@name='action_ids']/tree/field[@name='kpi_id']"
+                    position="after"
+                >
+                <field name="component_id" />
+            </xpath>
+            <xpath
+                    expr="//group[@name='action_form_1']/field[@name='kpi_id']"
+                    position="after"
+                >
+                <field name="component_id" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+</odoo>

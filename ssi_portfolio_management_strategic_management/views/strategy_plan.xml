@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="strategy_plan_view_form" model="ir.ui.view">
+    <field name="name">strategy_plan - form (portfolio management)</field>
+    <field name="model">strategy_plan</field>
+    <field name="inherit_id" ref="ssi_strategic_management.strategy_plan_view_form" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//page[@name='sub_plan']" position="after">
+                <page name="portfolio" string="Portfolios">
+                    <field name="portfolio_ids" colspan="4" nolabel="1">
+                        <tree>
+                            <field name="name" />
+                            <field name="title" />
+                            <field name="date_start" />
+                            <field name="date_end" />
+                            <field name="state" />
+                        </tree>
+                        <form>
+                            <group name="portfolio_form_1" colspan="4" col="2">
+                                <field name="name" />
+                                <field name="title" />
+                                <field name="date_start" />
+                                <field name="date_end" />
+                                <field name="state" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+                <page name="portfolio_component" string="Portfolio Components">
+                    <field name="component_ids" colspan="4" nolabel="1">
+                        <tree>
+                            <field name="name" />
+                            <field name="title" />
+                            <field name="portfolio_id" />
+                            <field name="progress" widget="progressbar" />
+                            <field name="health" />
+                            <field name="state" />
+                        </tree>
+                        <form>
+                            <group name="component_form_1" colspan="4" col="2">
+                                <field name="name" />
+                                <field name="title" />
+                                <field name="portfolio_id" />
+                                <field name="progress" widget="progressbar" />
+                                <field name="health" />
+                                <field name="state" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+</odoo>
