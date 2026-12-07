@@ -4,6 +4,7 @@
 
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.tools import float_compare
 
 #: Decisions that can be taken on a component in a cycle.
 DECISION_SELECTION = [
@@ -82,6 +83,124 @@ class PortfolioCycleLine(models.Model):
         help="Ticked when the component was proposed after the intake "
         "deadline of its portfolio.",
     )
+
+    score_ids = fields.One2many(
+        string="Scores",
+        comodel_name="portfolio_cycle.score",
+        inverse_name="line_id",
+        help="Scores of the component, one for each criterion of the " "portfolio.",
+    )
+    score_total = fields.Float(
+        string="Total Score",
+        compute="_compute_score_total",
+        store=True,
+        compute_sudo=True,
+        help="Weighted score of the component: the total of every score "
+        "multiplied by the weight of its criterion.",
+    )
+    rank = fields.Integer(
+        string="Rank",
+        compute="_compute_rank",
+        store=True,
+        compute_sudo=True,
+        help="Position of the component in the cycle, from the highest "
+        "total score. A tie goes to the smaller requested amount.",
+    )
+    amount_cumulative = fields.Monetary(
+        string="Cumulative Requested",
+        currency_field="currency_id",
+        compute="_compute_amount_cumulative",
+        help="Total of the requested amounts of this component and of the "
+        "components that rank above it.",
+    )
+    envelope_position = fields.Selection(
+        string="Envelope Position",
+        selection=[
+            ("above", "Above Envelope Line"),
+            ("below", "Below Envelope Line"),
+        ],
+        compute="_compute_envelope_position",
+        store=True,
+        compute_sudo=True,
+        help="Above Envelope Line when the cumulative requested amount "
+        "fits in the envelope of the portfolio, Below Envelope Line "
+        "when it does not.",
+    )
+
+    @api.depends("score_ids.score", "score_ids.weight")
+    def _compute_score_total(self):
+        """Total the scores multiplied by the weights of their criteria."""
+        for record in self:
+            result = 0.0
+            for score in record.score_ids:
+                result += score.score * score.weight / 100.0
+            record.score_total = result
+
+    def _get_ranked_lines(self):
+        """Return the lines of the cycle in the order of their rank.
+
+        The highest total score comes first, a tie goes to the smaller
+        requested amount, and a remaining tie to the older line.
+
+        :return: the sorted ``portfolio_cycle.line`` recordset
+        """
+        self.ensure_one()
+        return self.cycle_id.line_ids.sorted(
+            key=lambda r: (-r.score_total, r.amount_requested, r._origin.id)
+        )
+
+    def _get_amount_cumulative(self):
+        """Total the requested amounts down to this line in the ranking.
+
+        :return: sum of the requested amounts of this line and of the
+            lines that rank above it
+        """
+        ranked = self._get_ranked_lines()
+        position = list(ranked).index(self)
+        return sum(ranked[: position + 1].mapped("amount_requested"))
+
+    @api.depends(
+        "score_total",
+        "amount_requested",
+        "cycle_id.line_ids.score_total",
+        "cycle_id.line_ids.amount_requested",
+    )
+    def _compute_rank(self):
+        """Rank the line among the lines of its cycle."""
+        for record in self:
+            result = 0
+            for position, line in enumerate(record._get_ranked_lines(), start=1):
+                if line == record:
+                    result = position
+            record.rank = result
+
+    @api.depends(
+        "score_total",
+        "amount_requested",
+        "cycle_id.line_ids.score_total",
+        "cycle_id.line_ids.amount_requested",
+    )
+    def _compute_amount_cumulative(self):
+        """Accumulate the requested amounts down the ranking."""
+        for record in self:
+            record.amount_cumulative = record._get_amount_cumulative()
+
+    @api.depends(
+        "score_total",
+        "amount_requested",
+        "cycle_id.line_ids.score_total",
+        "cycle_id.line_ids.amount_requested",
+        "cycle_id.portfolio_id.amount_envelope",
+    )
+    def _compute_envelope_position(self):
+        """Place the line above or below the envelope line."""
+        for record in self:
+            cumulative = record._get_amount_cumulative()
+            envelope = record.cycle_id.portfolio_id.amount_envelope
+            result = "below"
+            if float_compare(cumulative, envelope, precision_digits=2) <= 0:
+                result = "above"
+            record.envelope_position = result
 
     @api.model_create_multi
     def create(self, vals_list):

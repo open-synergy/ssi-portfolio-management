@@ -1,0 +1,158 @@
+setup:
+  steps:
+    - step: "Create validator user"
+      action: "create"
+      model: "res.users"
+      save_as: "validator"
+      values:
+        name: "Portfolio Criterion Validator"
+        login: "EVAL: 'val%s' % datetime.now().strftime('%H%M%S%f')"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_portfolio_management.portfolio_validator_group",
+              ],
+            ]
+    - step: "Create the draft portfolio"
+      action: "create"
+      model: "portfolio"
+      save_as: "portfolio_draft"
+      as_user: "validator"
+      values:
+        title: "Criteria portfolio"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Create criterion A"
+      action: "create"
+      model: "portfolio.criterion"
+      save_as: "crit_a"
+      as_user: "validator"
+      values:
+        portfolio_id: "REC: portfolio_draft.id"
+        name: "Strategic fit"
+        weight: 60.0
+    - step: "Create criterion B"
+      action: "create"
+      model: "portfolio.criterion"
+      save_as: "crit_b"
+      as_user: "validator"
+      values:
+        portfolio_id: "REC: portfolio_draft.id"
+        name: "Return"
+        weight: 30.0
+
+scenarios:
+  - name: "The criteria weights must add up to 100 before the portfolio is confirmed"
+    steps:
+      - step: "Confirm the portfolio with weights of 90"
+        action: "call"
+        target: "portfolio_draft"
+        method: "action_confirm"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "Total criterion weight must be 100"
+      - step: "Raise the weight of criterion B to 40"
+        action: "write"
+        target: "crit_b"
+        as_user: "validator"
+        values:
+          weight: 40.0
+      - step: "Confirm the portfolio with weights of 100"
+        action: "call"
+        target: "portfolio_draft"
+        method: "action_confirm"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+  - name: "The criteria of a portfolio that is not a draft cannot be changed"
+    steps:
+      - step: "Raise the weight of criterion B to 40"
+        action: "write"
+        target: "crit_b"
+        as_user: "validator"
+        values:
+          weight: 40.0
+      - step: "Start the portfolio"
+        action: "call"
+        target: "portfolio_draft"
+        method: "action_open"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Change the weight of a criterion"
+        action: "write"
+        target: "crit_a"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "cannot be changed"
+        values:
+          weight: 50.0
+      - step: "Delete a criterion"
+        action: "unlink"
+        target: "crit_b"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "cannot be changed"
+      - step: "Add a criterion"
+        action: "create"
+        model: "portfolio.criterion"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "cannot be changed"
+        values:
+          portfolio_id: "REC: portfolio_draft.id"
+          name: "Risk"
+          weight: 10.0
+      - step: "The weight is untouched"
+        action: "assert"
+        target: "crit_a"
+        refresh: true
+        asserts:
+          weight:
+            type: "value"
+            expected: 60.0
+
+  - name: "The weight of a criterion must be above zero"
+    steps:
+      - step: "Create a criterion without weight"
+        action: "create"
+        model: "portfolio.criterion"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must be greater than zero"
+        values:
+          portfolio_id: "REC: portfolio_draft.id"
+          name: "Risk"
+          weight: 0.0
+
+  - name: "A criterion can be deleted while the portfolio is a draft"
+    steps:
+      - step: "Delete criterion B"
+        action: "unlink"
+        target: "crit_b"
+        as_user: "validator"
+      - step: "Only criterion A is left"
+        action: "search"
+        model: "portfolio.criterion"
+        domain:
+          - ["portfolio_id", "=", "REC: portfolio_draft.id"]
+        save_as: "left"
+        expect_count: 1
+        as_user: "validator"

@@ -127,6 +127,54 @@
                         </form>
                     </field>
                 </page>
+                <page name="scoring" string="Scoring">
+                    <div name="scoring_action">
+                        <button
+                                name="action_load_scores"
+                                type="object"
+                                string="Load Scores"
+                                class="oe_highlight"
+                                groups="ssi_portfolio_management.portfolio_cycle_user_group"
+                                attrs="{'invisible': [('state', '!=', 'draft')]}"
+                            />
+                    </div>
+                    <field name="scoring_line_ids" colspan="4" nolabel="1">
+                        <tree default_order="rank" create="false" delete="false">
+                            <field name="currency_id" invisible="1" />
+                            <field name="rank" />
+                            <field name="component_id" />
+                            <field name="score_total" />
+                            <field name="amount_requested" />
+                            <field name="amount_cumulative" />
+                            <field name="envelope_position" />
+                        </tree>
+                        <form create="false" delete="false">
+                            <group name="scoring_form_1" colspan="4" col="2">
+                                <field name="currency_id" invisible="1" />
+                                <field name="component_id" readonly="1" />
+                                <field name="rank" />
+                                <field name="score_total" />
+                                <field name="amount_requested" readonly="1" />
+                                <field name="amount_cumulative" />
+                                <field name="envelope_position" />
+                            </group>
+                            <field name="score_ids" colspan="4" nolabel="1">
+                                <tree editable="bottom" create="false" delete="false">
+                                    <field name="criterion_id" readonly="1" />
+                                    <field name="weight" />
+                                    <field name="score" />
+                                </tree>
+                                <form>
+                                    <group name="score_form_1" colspan="4" col="2">
+                                        <field name="criterion_id" />
+                                        <field name="weight" />
+                                        <field name="score" />
+                                    </group>
+                                </form>
+                            </field>
+                        </form>
+                    </field>
+                </page>
             </xpath>
         </data>
     </field>

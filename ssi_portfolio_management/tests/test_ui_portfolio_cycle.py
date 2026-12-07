@@ -71,6 +71,58 @@ class TestUiPortfolioCycle(HttpSavepointCase):
         cls.cycle_load = cls._create_cycle("Load", lines=False)
         cls.load_component = cls._create_component("Load Component")
 
+        # Pre-Condition 16-score-components.md: Draft cycle of a running
+        # portfolio that has one criterion. The two lines request 80 and
+        # 60 against an envelope of 100 and both start with a score of 0,
+        # so the tie goes to the smaller request: "Tour Cycle Score Beta" is
+        # Above the envelope line and "Tour Cycle Score Alpha" is Below it.
+        # Scoring Alpha 90 swaps them, which is the delta the tour waits
+        # for.
+        cls.score_portfolio = (
+            cls.env["portfolio"]
+            .with_user(cls.admin)
+            .create(
+                {
+                    "title": "Tour Score Portfolio",
+                    "date_start": "2026-01-01",
+                    "date_end": "2026-12-31",
+                    "amount_envelope": 100.0,
+                    "user_id": cls.admin.id,
+                    "criterion_ids": [
+                        (0, 0, {"name": "Tour Score Criterion", "weight": 100.0})
+                    ],
+                }
+            )
+        )
+        cls._run_transition(cls.score_portfolio, "action_open")
+        criterion = cls.score_portfolio.criterion_ids
+        alpha = cls._create_component("Score Alpha", cls.score_portfolio)
+        beta = cls._create_component("Score Beta", cls.score_portfolio)
+        cls.cycle_score = (
+            cls.env["portfolio_cycle"]
+            .with_user(cls.admin)
+            .create(
+                {
+                    "title": "Tour Cycle Scoring",
+                    "portfolio_id": cls.score_portfolio.id,
+                    "date_decision": "2026-03-01",
+                    "user_id": cls.admin.id,
+                    "line_ids": [
+                        (
+                            0,
+                            0,
+                            {
+                                "component_id": component.id,
+                                "amount_requested": amount,
+                                "score_ids": [(0, 0, {"criterion_id": criterion.id})],
+                            },
+                        )
+                        for component, amount in ((alpha, 80.0), (beta, 60.0))
+                    ],
+                }
+            )
+        )
+
         # Pre-Condition 04-confirm.md: Draft with a decided line.
         cls.cycle_confirm = cls._create_cycle("Confirm")
 
@@ -122,10 +174,12 @@ class TestUiPortfolioCycle(HttpSavepointCase):
         )
 
     @classmethod
-    def _create_component(cls, label):
-        """Create one Draft component of the fixture portfolio.
+    def _create_component(cls, label, portfolio=None):
+        """Create one Draft component of a fixture portfolio.
 
         :param label: short name, e.g. ``"Load Component"``
+        :param portfolio: portfolio of the component, the main fixture
+            portfolio when omitted
         :return: the new ``portfolio_component`` record, in Draft, whose
             title ``"Tour Cycle <label>"`` is the key the tour uses
         """
@@ -135,7 +189,7 @@ class TestUiPortfolioCycle(HttpSavepointCase):
             .create(
                 {
                     "title": "Tour Cycle %s" % label,
-                    "portfolio_id": cls.portfolio.id,
+                    "portfolio_id": (portfolio or cls.portfolio).id,
                     "progress_method": "manual",
                     "date_start": "2026-01-01",
                     "date_end": "2026-12-31",
@@ -213,6 +267,17 @@ class TestUiPortfolioCycle(HttpSavepointCase):
         self.start_tour(
             "/web",
             "ssi_portfolio_management_portfolio_cycle_load_candidates",
+            login="admin",
+        )
+
+    def test_score_components(self):
+        """Run the score components tour for ``portfolio_cycle``.
+
+        IK: docs/portfolio_cycle/16-score-components.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_portfolio_management_portfolio_cycle_score_components",
             login="admin",
         )
 

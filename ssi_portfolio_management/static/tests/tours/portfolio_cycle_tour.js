@@ -225,6 +225,92 @@ odoo.define("ssi_portfolio_management.portfolio_cycle_tour", function (require) 
         ])
     );
 
+    // IK: docs/portfolio_cycle/16-score-components.md
+    tour.register(
+        "ssi_portfolio_management_portfolio_cycle_score_components",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(openCycleList(), openRowByTitle("Tour Cycle Scoring"), [
+            // Flow 3 -- Click the Edit button.
+            {
+                content: "Click Edit",
+                trigger: ".o_form_button_edit",
+                extra_trigger: ".o_form_view.o_form_readonly",
+            },
+            // Flow 4 -- Open the Scoring tab.
+            {
+                content: "Open the Scoring tab",
+                trigger: ".o_notebook .nav-link:contains(Scoring)",
+                extra_trigger: ".o_form_view.o_form_editable",
+            },
+            // Flow 5 -- Load Scores is only needed for a line that was added
+            // by hand. The fixture lines come from the same shape as Load
+            // Candidates and already carry their scores, so the step is
+            // skipped here; the button itself is covered by the unit tests.
+            // Flow 6 -- Click the line of the component to score.
+            {
+                content: "Open the line of the component",
+                trigger:
+                    ".tab-pane.active .o_data_row:contains(Tour Cycle Score Alpha)",
+                extra_trigger: ".o_notebook .nav-link.active:contains(Scoring)",
+            },
+            // Flow 7 -- Click the Score of the criterion and enter it. The
+            // dialog lists the criteria of the portfolio.
+            {
+                // The score is the third column of the dialog list
+                // (Criterion, Weight, Score), counted from 0.
+                content: "Click the Score of the criterion",
+                trigger:
+                    ".o_data_row:contains(Tour Score Criterion) .o_data_cell:eq(2)",
+            },
+            {
+                content: "Type the score",
+                trigger: ".o_selected_row .o_field_widget[name='score']",
+                run: "text 90",
+            },
+            // Flow 8 -- Click Save on the dialog.
+            {
+                content: "Save the dialog",
+                trigger: ".modal-footer .btn-primary",
+                in_modal: true,
+            },
+            // Flow 10 -- Click Save.
+            {
+                content: "Save the record",
+                trigger: ".o_form_button_save",
+                extra_trigger: "body:not(:has(.modal))",
+            },
+            {
+                content: "Record is saved",
+                trigger: ".o_form_view.o_form_readonly",
+                run: function () {
+                    // Assertion only.
+                },
+            },
+            // Post-Condition -- the component that scored 90 now ranks first
+            // and fits in the envelope. Before the score it was Below the
+            // envelope line, so this row text is only reachable afterwards.
+            {
+                content: "The component is Above the envelope line",
+                trigger:
+                    ".tab-pane.active .o_data_row:contains(Tour Cycle Score Alpha):contains(Above Envelope Line)",
+                run: function () {
+                    // Assertion only.
+                },
+            },
+            {
+                content: "Status is still Draft",
+                trigger:
+                    ".o_statusbar_status .o_arrow_button[data-value='draft'].btn-primary",
+                run: function () {
+                    // Assertion only.
+                },
+            },
+        ])
+    );
+
     // IK: docs/portfolio_cycle/04-confirm.md
     tour.register(
         "ssi_portfolio_management_portfolio_cycle_confirm",

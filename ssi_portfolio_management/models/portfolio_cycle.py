@@ -137,6 +137,17 @@ class PortfolioCycle(models.Model):
         states={"draft": [("readonly", False)]},
         help="Decisions taken in this cycle, one line for each component.",
     )
+    scoring_line_ids = fields.One2many(
+        string="Scoring",
+        comodel_name="portfolio_cycle.line",
+        inverse_name="cycle_id",
+        readonly=True,
+        states={"draft": [("readonly", False)]},
+        help="The same lines as the decisions, shown in the order of "
+        "their rank with the total score and the position against the "
+        "envelope line. The score of each criterion is entered on the "
+        "line.",
+    )
     amount_allocated = fields.Monetary(
         string="Allocated",
         currency_field="currency_id",
@@ -173,9 +184,59 @@ class PortfolioCycle(models.Model):
                 lambda r, listed=listed: r.state not in ("cancel", "terminate", "done")
                 and r not in listed
             )
-            lines = [(0, 0, {"component_id": component.id}) for component in candidates]
+            criteria = record.portfolio_id.sudo().criterion_ids
+            lines = [
+                (
+                    0,
+                    0,
+                    {
+                        "component_id": component.id,
+                        "score_ids": [
+                            (0, 0, {"criterion_id": criterion.id})
+                            for criterion in criteria
+                        ],
+                    },
+                )
+                for component in candidates
+            ]
             if lines:
                 record.write({"line_ids": lines})
+
+    def action_load_scores(self):
+        """Add the scores that the lines of the cycle are still missing.
+
+        Every line that has no score for a criterion of the portfolio
+        gets a score of 0 for it. The scores that already exist are kept
+        untouched, so the button can be pressed again.
+
+        :raises UserError: when the cycle is not a draft
+        """
+        for record in self:
+            record._check_load_scores_allowed()
+            criteria = record.portfolio_id.sudo().criterion_ids
+            vals_list = []
+            for line in record.line_ids:
+                scored = line.score_ids.mapped("criterion_id")
+                for criterion in criteria - scored:
+                    vals_list.append({"line_id": line.id, "criterion_id": criterion.id})
+            self.env["portfolio_cycle.score"].create(vals_list)
+
+    def _check_load_scores_allowed(self):
+        """Reject loading scores into a cycle that is not a draft.
+
+        :raises UserError: when the cycle is not a draft
+        """
+        self.ensure_one()
+        if self.state != "draft":
+            error_message = """
+Context: Load scores
+Database ID: %s
+Problem: Scores can only be loaded into a draft cycle.
+Solution: Restart the cycle to draft before loading scores
+""" % (
+                self.id,
+            )
+            raise UserError(_(error_message))
 
     def _check_lines_editable(self):
         """Reject changing the lines of cycles that are not drafts.
@@ -254,6 +315,33 @@ Context: Confirm cycle
 Database ID: %s
 Problem: The total allocation exceeds the envelope of the portfolio.
 Solution: Lower the allocated amounts so that they fit in the envelope
+""" % (
+                self.id,
+            )
+            raise UserError(_(error_message))
+
+    @ssi_decorator.pre_confirm_check()
+    def _20_check_score_complete(self):
+        """Reject confirming a cycle with a line that is not fully scored.
+
+        Runs in the ``pre_confirm_check`` slot, so the cycle stays a
+        draft and the scores can still be completed. A cycle of a
+        portfolio without criteria passes.
+
+        :raises UserError: when a line has no score for a criterion of
+            the portfolio
+        """
+        self.ensure_one()
+        criteria = self.portfolio_id.criterion_ids
+        incomplete = self.line_ids.filtered(
+            lambda r: criteria - r.score_ids.mapped("criterion_id")
+        )
+        if incomplete:
+            error_message = """
+Context: Confirm cycle
+Database ID: %s
+Problem: Every line needs a score for every criterion of the portfolio.
+Solution: Load the scores and enter a score on every line
 """ % (
                 self.id,
             )

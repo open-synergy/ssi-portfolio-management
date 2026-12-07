@@ -1,0 +1,606 @@
+setup:
+  steps:
+    - step: "Create validator user"
+      action: "create"
+      model: "res.users"
+      save_as: "validator"
+      values:
+        name: "Portfolio Scoring Validator"
+        login: "EVAL: 'val%s' % datetime.now().strftime('%H%M%S%f')"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_portfolio_management.portfolio_validator_group",
+                "REF: ssi_portfolio_management.portfolio_component_validator_group",
+                "REF: ssi_portfolio_management.portfolio_cycle_validator_group",
+              ],
+            ]
+    - step: "Create the scored portfolio"
+      action: "create"
+      model: "portfolio"
+      save_as: "portfolio_open"
+      as_user: "validator"
+      values:
+        title: "Scored portfolio"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+        amount_envelope: 100.0
+    - step: "Create criterion A"
+      action: "create"
+      model: "portfolio.criterion"
+      save_as: "crit_a"
+      as_user: "validator"
+      values:
+        portfolio_id: "REC: portfolio_open.id"
+        name: "Strategic fit"
+        weight: 60.0
+    - step: "Create criterion B"
+      action: "create"
+      model: "portfolio.criterion"
+      save_as: "crit_b"
+      as_user: "validator"
+      values:
+        portfolio_id: "REC: portfolio_open.id"
+        name: "Return"
+        weight: 40.0
+    - step: "Start the scored portfolio"
+      action: "call"
+      target: "portfolio_open"
+      method: "action_open"
+      as_user: "validator"
+      context:
+        bypass_policy_check: true
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create component X"
+      action: "create"
+      model: "portfolio_component"
+      save_as: "comp_x"
+      as_user: "validator"
+      values:
+        title: "Component X"
+        portfolio_id: "REC: portfolio_open.id"
+        progress_method: "manual"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Create component Y"
+      action: "create"
+      model: "portfolio_component"
+      save_as: "comp_y"
+      as_user: "validator"
+      values:
+        title: "Component Y"
+        portfolio_id: "REC: portfolio_open.id"
+        progress_method: "manual"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Create component Z"
+      action: "create"
+      model: "portfolio_component"
+      save_as: "comp_z"
+      as_user: "validator"
+      values:
+        title: "Component Z"
+        portfolio_id: "REC: portfolio_open.id"
+        progress_method: "manual"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+
+scenarios:
+  - name: "Scores are weighted, ranked and placed against the envelope line"
+    steps:
+      - step: "Create the cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc"
+        as_user: "validator"
+        values:
+          title: "Scored cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Add line X"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line_x"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc.id"
+          component_id: "REC: comp_x.id"
+          amount_requested: 60.0
+          score_ids:
+            - [0, 0, {criterion_id: "REC: crit_a.id", score: 80.0}]
+            - [0, 0, {criterion_id: "REC: crit_b.id", score: 50.0}]
+      - step: "Add line Y"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line_y"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc.id"
+          component_id: "REC: comp_y.id"
+          amount_requested: 30.0
+          score_ids:
+            - [0, 0, {criterion_id: "REC: crit_a.id", score: 50.0}]
+            - [0, 0, {criterion_id: "REC: crit_b.id", score: 100.0}]
+      - step: "Add line Z"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line_z"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc.id"
+          component_id: "REC: comp_z.id"
+          amount_requested: 20.0
+          score_ids:
+            - [0, 0, {criterion_id: "REC: crit_a.id", score: 40.0}]
+            - [0, 0, {criterion_id: "REC: crit_b.id", score: 40.0}]
+      - step: "Line X is scored, ranked and placed"
+        action: "assert"
+        target: "line_x"
+        refresh: true
+        asserts:
+          score_total:
+            type: "value"
+            expected: 68.0
+          rank:
+            type: "value"
+            expected: 2
+          amount_cumulative:
+            type: "value"
+            expected: 90.0
+          envelope_position:
+            type: "value"
+            expected: "above"
+      - step: "Line Y is scored, ranked and placed"
+        action: "assert"
+        target: "line_y"
+        refresh: true
+        asserts:
+          score_total:
+            type: "value"
+            expected: 70.0
+          rank:
+            type: "value"
+            expected: 1
+          amount_cumulative:
+            type: "value"
+            expected: 30.0
+          envelope_position:
+            type: "value"
+            expected: "above"
+      - step: "Line Z is scored, ranked and placed"
+        action: "assert"
+        target: "line_z"
+        refresh: true
+        asserts:
+          score_total:
+            type: "value"
+            expected: 40.0
+          rank:
+            type: "value"
+            expected: 3
+          amount_cumulative:
+            type: "value"
+            expected: 110.0
+          envelope_position:
+            type: "value"
+            expected: "below"
+
+  - name: "A tie on the score goes to the smaller requested amount"
+    steps:
+      - step: "Create the cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc"
+        as_user: "validator"
+        values:
+          title: "Scored cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Add line X without scores"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line_x"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc.id"
+          component_id: "REC: comp_x.id"
+          amount_requested: 50.0
+      - step: "Add line Y without scores"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line_y"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc.id"
+          component_id: "REC: comp_y.id"
+          amount_requested: 20.0
+      - step: "Line Y ranks first with the smaller request"
+        action: "assert"
+        target: "line_y"
+        refresh: true
+        asserts:
+          score_total:
+            type: "value"
+            expected: 0.0
+          rank:
+            type: "value"
+            expected: 1
+          envelope_position:
+            type: "value"
+            expected: "above"
+      - step: "Line X ranks second"
+        action: "assert"
+        target: "line_x"
+        refresh: true
+        asserts:
+          rank:
+            type: "value"
+            expected: 2
+          amount_cumulative:
+            type: "value"
+            expected: 70.0
+          envelope_position:
+            type: "value"
+            expected: "above"
+
+  - name: "Load candidates creates a zero score for every criterion"
+    steps:
+      - step: "Create the cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc"
+        as_user: "validator"
+        values:
+          title: "Scored cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Load the candidates"
+        action: "call"
+        target: "cyc"
+        method: "action_load_candidates"
+        as_user: "validator"
+        refresh: true
+      - step: "Find the scores of the cycle"
+        action: "search"
+        model: "portfolio_cycle.score"
+        domain:
+          - ["cycle_id", "=", "REC: cyc.id"]
+        save_as: "scores"
+        expect_count: 6
+        as_user: "validator"
+      - step: "Find the scores of criterion A"
+        action: "search"
+        model: "portfolio_cycle.score"
+        domain:
+          - ["cycle_id", "=", "REC: cyc.id"]
+          - ["criterion_id", "=", "REC: crit_a.id"]
+        save_as: "scores_a"
+        expect_count: 3
+        as_user: "validator"
+      - step: "Delete the scores of criterion A in the draft cycle"
+        action: "unlink"
+        target: "scores_a"
+        as_user: "validator"
+      - step: "Only the scores of criterion B are left"
+        action: "search"
+        model: "portfolio_cycle.score"
+        domain:
+          - ["cycle_id", "=", "REC: cyc.id"]
+        save_as: "scores_left"
+        expect_count: 3
+        as_user: "validator"
+
+  - name: "Load scores completes the missing scores and is repeatable"
+    steps:
+      - step: "Create the cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc"
+        as_user: "validator"
+        values:
+          title: "Scored cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Add line X without scores"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line_x"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc.id"
+          component_id: "REC: comp_x.id"
+          amount_requested: 10.0
+          score_ids:
+            - [0, 0, {criterion_id: "REC: crit_a.id", score: 70.0}]
+      - step: "Load the scores"
+        action: "call"
+        target: "cyc"
+        method: "action_load_scores"
+        as_user: "validator"
+        refresh: true
+      - step: "Both criteria are scored"
+        action: "search"
+        model: "portfolio_cycle.score"
+        domain:
+          - ["line_id", "=", "REC: line_x.id"]
+        save_as: "scores"
+        expect_count: 2
+        as_user: "validator"
+      - step: "The existing score is kept"
+        action: "assert"
+        target: "line_x"
+        refresh: true
+        asserts:
+          score_total:
+            type: "value"
+            expected: 42.0
+      - step: "Load the scores again"
+        action: "call"
+        target: "cyc"
+        method: "action_load_scores"
+        as_user: "validator"
+        refresh: true
+      - step: "Nothing is duplicated"
+        action: "search"
+        model: "portfolio_cycle.score"
+        domain:
+          - ["line_id", "=", "REC: line_x.id"]
+        save_as: "scores"
+        expect_count: 2
+        as_user: "validator"
+
+  - name: "Scores cannot be loaded into a completed cycle"
+    steps:
+      - step: "Create the cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc"
+        as_user: "validator"
+        values:
+          title: "Scored cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Add line X"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line_x"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc.id"
+          component_id: "REC: comp_x.id"
+          amount_requested: 10.0
+          decision: "keep"
+      - step: "Complete the cycle"
+        action: "call"
+        target: "cyc"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Load the scores"
+        action: "call"
+        target: "cyc"
+        method: "action_load_scores"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "draft cycle"
+
+  - name: "A cycle cannot be confirmed before every line is scored"
+    steps:
+      - step: "Create the cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc"
+        as_user: "validator"
+        values:
+          title: "Scored cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Add the decided line"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line_x"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc.id"
+          component_id: "REC: comp_x.id"
+          amount_requested: 10.0
+          decision: "keep"
+      - step: "Confirm the cycle without scores"
+        action: "call"
+        target: "cyc"
+        method: "action_confirm"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "needs a score for every criterion"
+      - step: "Load the scores"
+        action: "call"
+        target: "cyc"
+        method: "action_load_scores"
+        as_user: "validator"
+        refresh: true
+      - step: "Confirm the scored cycle"
+        action: "call"
+        target: "cyc"
+        method: "action_confirm"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Find the score of the line"
+        action: "search"
+        model: "portfolio_cycle.score"
+        domain:
+          - ["line_id", "=", "REC: line_x.id"]
+          - ["criterion_id", "=", "REC: crit_a.id"]
+        save_as: "score_a"
+        expect_count: 1
+        as_user: "validator"
+      - step: "Change the score of the confirmed cycle"
+        action: "write"
+        target: "score_a"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "cannot be changed"
+        values:
+          score: 90.0
+
+  - name: "A score is within 0 to 100 and a criterion is scored once"
+    steps:
+      - step: "Create the cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc"
+        as_user: "validator"
+        values:
+          title: "Scored cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Add line X"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line_x"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc.id"
+          component_id: "REC: comp_x.id"
+          amount_requested: 10.0
+          score_ids:
+            - [0, 0, {criterion_id: "REC: crit_a.id", score: 70.0}]
+      - step: "Score above 100"
+        action: "create"
+        model: "portfolio_cycle.score"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "A score must be between 0 and 100"
+        values:
+          line_id: "REC: line_x.id"
+          criterion_id: "REC: crit_b.id"
+          score: 120.0
+      - step: "Score below 0"
+        action: "create"
+        model: "portfolio_cycle.score"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "A score must be between 0 and 100"
+        values:
+          line_id: "REC: line_x.id"
+          criterion_id: "REC: crit_b.id"
+          score: -5.0
+      - step: "Score criterion A twice"
+        action: "create"
+        model: "portfolio_cycle.score"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "A criterion can be scored only once"
+        values:
+          line_id: "REC: line_x.id"
+          criterion_id: "REC: crit_a.id"
+          score: 10.0
+
+  - name: "The scores of a completed cycle cannot be changed"
+    steps:
+      - step: "Create the cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc"
+        as_user: "validator"
+        values:
+          title: "Scored cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Add line X"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line_x"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc.id"
+          component_id: "REC: comp_x.id"
+          amount_requested: 10.0
+          decision: "keep"
+          score_ids:
+            - [0, 0, {criterion_id: "REC: crit_a.id", score: 70.0}]
+      - step: "Find the score"
+        action: "search"
+        model: "portfolio_cycle.score"
+        domain:
+          - ["line_id", "=", "REC: line_x.id"]
+        save_as: "score_a"
+        expect_count: 1
+        as_user: "validator"
+      - step: "Complete the cycle"
+        action: "call"
+        target: "cyc"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Change the score"
+        action: "write"
+        target: "score_a"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "cannot be changed"
+        values:
+          score: 90.0
+      - step: "Delete the score"
+        action: "unlink"
+        target: "score_a"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "cannot be changed"
+      - step: "Add a score"
+        action: "create"
+        model: "portfolio_cycle.score"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "cannot be changed"
+        values:
+          line_id: "REC: line_x.id"
+          criterion_id: "REC: crit_b.id"
+          score: 10.0
+      - step: "The score is untouched"
+        action: "assert"
+        target: "score_a"
+        refresh: true
+        asserts:
+          score:
+            type: "value"
+            expected: 70.0

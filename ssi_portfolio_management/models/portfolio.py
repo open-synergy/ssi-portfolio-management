@@ -5,6 +5,7 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.osv import expression
+from odoo.tools import float_compare
 
 from odoo.addons.ssi_decorator import ssi_decorator
 
@@ -201,6 +202,17 @@ class Portfolio(models.Model):
         inverse_name="portfolio_id",
         readonly=True,
         help="Components that belong to this portfolio.",
+    )
+    criterion_ids = fields.One2many(
+        string="Scoring Criteria",
+        comodel_name="portfolio.criterion",
+        inverse_name="portfolio_id",
+        readonly=True,
+        states={"draft": [("readonly", False)]},
+        help="Weighted criteria that the components are scored against "
+        "in the decision cycles. They can be changed only while the "
+        "portfolio is a draft, and when there are any their weights "
+        "must add up to 100% before the portfolio is confirmed.",
     )
     cycle_ids = fields.One2many(
         string="Decision Cycles",
@@ -446,6 +458,52 @@ Context: Copy Run components
 Database ID: %s
 Problem: The portfolio needs a previous portfolio and must be draft or open.
 Solution: Select the previous portfolio on a draft or open portfolio
+""" % (
+                self.id,
+            )
+            raise UserError(_(error_message))
+
+    def _check_criteria_editable(self):
+        """Reject changing the criteria of portfolios that are not drafts.
+
+        The criteria are the yardstick of the scores, so they are frozen
+        as soon as the portfolio leaves the draft state.
+
+        :raises UserError: when a portfolio is not a draft
+        """
+        for record in self:
+            if record.state != "draft":
+                error_message = """
+Context: Change scoring criteria
+Database ID: %s
+Problem: The criteria of a portfolio that is not a draft cannot be changed.
+Solution: Restart the portfolio to draft before changing its criteria
+""" % (
+                    record.id,
+                )
+                raise UserError(_(error_message))
+
+    @ssi_decorator.pre_confirm_check()
+    def _20_check_criterion_weight(self):
+        """Reject confirming a portfolio whose criteria weights are not 100.
+
+        Runs in the ``pre_confirm_check`` slot, so the portfolio stays a
+        draft and the criteria can still be corrected. A portfolio
+        without criteria passes.
+
+        :raises UserError: when there are criteria and their total
+            weight differs from 100%
+        """
+        self.ensure_one()
+        if not self.criterion_ids:
+            return
+        total_weight = sum(self.criterion_ids.mapped("weight"))
+        if float_compare(total_weight, 100.0, precision_digits=2) != 0:
+            error_message = """
+Context: Confirm portfolio
+Database ID: %s
+Problem: Total criterion weight must be 100%%.
+Solution: Change the weights of the criteria so that they add up to 100%%
 """ % (
                 self.id,
             )

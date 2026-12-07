@@ -44,6 +44,10 @@ class TestUiPortfolio(HttpSavepointCase):
             )
         )
 
+        # Pre-Condition 17-set-scoring-criteria.md: Draft, without any
+        # criterion, so the criterion name is a delta only the tour adds.
+        cls.pf_criteria = cls._create_portfolio("Criteria")
+
         # Pre-Condition 04-confirm.md: Draft.
         cls.pf_confirm = cls._create_portfolio("Confirm")
 
@@ -234,5 +238,16 @@ class TestUiPortfolio(HttpSavepointCase):
         self.start_tour(
             "/web",
             "ssi_portfolio_management_portfolio_reload_policy_template",
+            login="admin",
+        )
+
+    def test_set_scoring_criteria(self):
+        """Run the set scoring criteria tour for ``portfolio``.
+
+        IK: docs/portfolio/17-set-scoring-criteria.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_portfolio_management_portfolio_set_scoring_criteria",
             login="admin",
         )
