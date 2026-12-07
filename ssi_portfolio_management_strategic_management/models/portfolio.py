@@ -57,10 +57,6 @@ Solution: Change the portfolio period to fit the plan period
         plan = self.plan_id
         if not plan:
             return True
-        if not (self.date_start and self.date_end):
-            return True
-        if not (plan.date_start and plan.date_end):
-            return True
         return self.date_start >= plan.date_start and self.date_end <= plan.date_end
 
     @api.constrains("plan_id", "parent_id")

@@ -63,24 +63,19 @@ def _get_thresholds(env, plan):
     :return: tuple of the At-Risk and the Off-Track threshold
     """
     cr = env.cr
-    result = (DEFAULT_YELLOW_THRESHOLD, DEFAULT_RED_THRESHOLD)
-    if not plan.type_id:
-        return result
     if not (
         _column_exists(cr, "strategy_plan_type", LEGACY_YELLOW_COLUMN)
         and _column_exists(cr, "strategy_plan_type", LEGACY_RED_COLUMN)
     ):
-        return result
+        return (DEFAULT_YELLOW_THRESHOLD, DEFAULT_RED_THRESHOLD)
     cr.execute(
-        "SELECT {}, {} FROM strategy_plan_type WHERE id = %s".format(
+        "SELECT COALESCE({}, %s), COALESCE({}, %s) "
+        "FROM strategy_plan_type WHERE id = %s".format(
             LEGACY_YELLOW_COLUMN, LEGACY_RED_COLUMN
         ),
-        (plan.type_id.id,),
+        (DEFAULT_YELLOW_THRESHOLD, DEFAULT_RED_THRESHOLD, plan.type_id.id),
     )
-    row = cr.fetchone()
-    if row and row[0] is not None and row[1] is not None:
-        result = (row[0], row[1])
-    return result
+    return cr.fetchone()
 
 
 def _get_legacy_decisions(cr, component_ids):

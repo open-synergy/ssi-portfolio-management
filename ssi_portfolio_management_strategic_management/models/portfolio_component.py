@@ -136,18 +136,6 @@ class PortfolioComponent(models.Model):
         """Fill the plan with the one of the portfolio."""
         self.plan_id = self.portfolio_id.plan_id
 
-    @api.onchange("plan_id")
-    def onchange_plan_scope(self):
-        """Clear the objectives, KPIs and outcomes of another plan."""
-        plan = self.plan_id
-        self.objective_ids = self.objective_ids.filtered(lambda r: r.plan_id == plan)
-        self.kpi_ids = self.kpi_ids.filtered(
-            lambda r: r.objective_id in self.objective_ids
-        )
-        self.outcome_ids = self.outcome_ids.filtered(
-            lambda r: r.objective_id in self.objective_ids
-        )
-
     @api.constrains("plan_id", "portfolio_id")
     def _check_plan_portfolio(self):
         """Reject components that serve another plan than their portfolio.

@@ -7,6 +7,7 @@ from odoo_yaml_test import YamlTransactionCase
 from odoo.tests import tagged
 
 from ..hooks import post_init_hook
+from ..models.strategy_review_action import _set_action_type_other
 
 
 @tagged("post_install", "-at_install")
@@ -173,3 +174,34 @@ class TestAdoptionHook(YamlTransactionCase):
         post_init_hook(self.env.cr, self.env.registry)
         self.assertEqual(self.env["portfolio"].search_count([]), before)
         self.assertFalse(self._get_adopted())
+
+    def test_removed_action_types_become_other(self):
+        """Turn the actions of a removed type into type Other (P10, L-11).
+
+        The function of the ``ondelete`` policy is called directly,
+        because a test cannot uninstall the module.
+        """
+        review = self.env["strategy_review"].create(
+            {
+                "title": "Ondelete review",
+                "plan_id": self.plan.id,
+                "date_start": "2026-01-01",
+                "date_end": "2026-03-31",
+            }
+        )
+        line = self.env["strategy_review.line"].create(
+            {
+                "review_id": review.id,
+                "line_type": "initiative",
+                "component_id": self.components[0].id,
+            }
+        )
+        action = self.env["strategy_review.action"].create(
+            {
+                "line_id": line.id,
+                "action_type": "new_initiative",
+                "description": "Start another one",
+            }
+        )
+        _set_action_type_other(action)
+        self.assertEqual(action.action_type, "other")
