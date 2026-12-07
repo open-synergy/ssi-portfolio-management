@@ -23,6 +23,7 @@ addon | version | maintainers | summary
 --- | --- | --- | ---
 [ssi_portfolio_management](ssi_portfolio_management/) | 14.0.1.4.0 |  | Portfolio Management
 [ssi_portfolio_management_analytic_budget](ssi_portfolio_management_analytic_budget/) | 14.0.1.1.0 |  | Portfolio Management + Analytic Budget Integration
+[ssi_portfolio_management_operating_unit](ssi_portfolio_management_operating_unit/) | 14.0.1.0.1 |  | Portfolio Management + Operating Unit
 [ssi_portfolio_management_project](ssi_portfolio_management_project/) | 14.0.1.0.1 |  | Portfolio Management + Project Integration
 
 [//]: # (end addons)
