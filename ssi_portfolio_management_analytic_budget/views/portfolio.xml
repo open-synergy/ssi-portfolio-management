@@ -9,6 +9,20 @@
     <field name="inherit_id" ref="ssi_portfolio_management.portfolio_view_form" />
     <field name="arch" type="xml">
         <data>
+            <xpath expr="//group[@name='composition_1']" position="inside">
+                <group name="cost_composition_target" string="Cost Category Target">
+                    <field name="target_core_service_percent" />
+                    <field name="target_quality_improvement_percent" />
+                    <field name="target_new_development_percent" />
+                </group>
+                <group name="cost_composition_actual" string="Cost Category Actual">
+                    <field name="actual_core_service_percent" />
+                    <field name="actual_quality_improvement_percent" />
+                    <field name="actual_new_development_percent" />
+                    <field name="cost_composition_deviation" />
+                    <field name="is_cost_composition_off" />
+                </group>
+            </xpath>
             <xpath expr="//page[@name='component']" position="after">
                 <page
                         name="cost_category"

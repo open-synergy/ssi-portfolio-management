@@ -13,6 +13,10 @@
                 type="text/javascript"
                 src="/ssi_portfolio_management_analytic_budget/static/tests/tours/portfolio_component_tour.js"
             />
+            <script
+                type="text/javascript"
+                src="/ssi_portfolio_management_analytic_budget/static/tests/tours/portfolio_tour.js"
+            />
         </xpath>
     </template>
 </odoo>
