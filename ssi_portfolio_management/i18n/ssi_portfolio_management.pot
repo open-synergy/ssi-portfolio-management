@@ -16,36 +16,42 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__name
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__name
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__name
 msgid "# Document"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_needaction
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_needaction
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_needaction
 msgid "Action Needed"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__active_approval_ids
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__active_approval_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__active_approval_ids
 msgid "Active Approvals"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__active_approver_partner_ids
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__active_approver_partner_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__active_approver_partner_ids
 msgid "Active Partners"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__active_approver_user_ids
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__active_approver_user_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__active_approver_user_ids
 msgid "Active Users"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__activity_ids
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__activity_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__activity_ids
 msgid "Activities"
 msgstr ""
 
@@ -57,54 +63,81 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__activity_state
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__activity_state
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__activity_state
 msgid "Activity State"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__activity_type_icon
 msgid "Activity Type Icon"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:res.groups,name:ssi_portfolio_management.portfolio_all_group
 #: model:res.groups,name:ssi_portfolio_management.portfolio_component_all_group
+#: model:res.groups,name:ssi_portfolio_management.portfolio_cycle_all_group
 msgid "All"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__amount_allocated
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__amount_allocated
+msgid "Allocated"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__allowed_policy_template_ids
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__allowed_policy_template_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__allowed_policy_template_ids
 msgid "Allowed Policy Templates"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__amount_allocated
+msgid ""
+"Amount that is allocated to the component. The total of the cycle cannot "
+"exceed the envelope of the portfolio."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__amount_requested
+msgid "Amount that is requested for the component."
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__approval_template_id
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__approval_template_id
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__approval_template_id
 msgid "Approval Configuration"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__approval_template_id
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__approval_template_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__approval_template_id
 msgid "Approval Template"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__approval_ids
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__approval_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__approval_ids
 msgid "Approvals"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__approve_ok
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__approve_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__approve_ok
 msgid ""
 "Approve policy\n"
 "\n"
@@ -114,6 +147,7 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__approved
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__approved
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__approved
 msgid "Approved"
 msgstr ""
 
@@ -140,54 +174,63 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_attachment_count
 msgid "Attachment Count"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__approve_ok
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__approve_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__approve_ok
 msgid "Can Approve"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__cancel_ok
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__cancel_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__cancel_ok
 msgid "Can Cancel"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__confirm_ok
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__confirm_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__confirm_ok
 msgid "Can Confirm"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__done_ok
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__done_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__done_ok
 msgid "Can Finished"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__manual_number_ok
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__manual_number_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__manual_number_ok
 msgid "Can Input Manual Document Number"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__reject_ok
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__reject_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__reject_ok
 msgid "Can Reject"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__restart_ok
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__restart_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__restart_ok
 msgid "Can Restart"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__restart_approval_ok
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__restart_approval_ok
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__restart_approval_ok
 msgid "Can Restart Approval"
 msgstr ""
 
@@ -205,12 +248,14 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__cancel_reason_id
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__cancel_reason_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__cancel_reason_id
 msgid "Cancel Reason"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__cancel_ok
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__cancel_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__cancel_ok
 msgid ""
 "Cancel policy\n"
 "\n"
@@ -225,26 +270,31 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__company_id
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__company_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__company_id
 #: model:res.groups,name:ssi_portfolio_management.portfolio_company_group
 #: model:res.groups,name:ssi_portfolio_management.portfolio_component_company_group
+#: model:res.groups,name:ssi_portfolio_management.portfolio_cycle_company_group
 msgid "Company"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__company_partner_id
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__company_partner_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__company_partner_id
 msgid "Company Partner"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:res.groups,name:ssi_portfolio_management.portfolio_company_child_group
 #: model:res.groups,name:ssi_portfolio_management.portfolio_component_company_child_group
+#: model:res.groups,name:ssi_portfolio_management.portfolio_cycle_company_child_group
 msgid "Company and All Child Companies"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__company_id
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__company_id
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__company_id
 msgid ""
 "Company that own the document\n"
 "\n"
@@ -255,6 +305,7 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__component_id
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__component_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__component_id
 msgid "Component"
 msgstr ""
 
@@ -264,6 +315,13 @@ msgid ""
 "Component of the previous portfolio that this component was copied from. A "
 "component that was already copied is skipped when the Run components are "
 "copied again."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__component_id
+msgid ""
+"Component that the decision is about. A component can be listed only once in"
+" a cycle."
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -321,6 +379,7 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__confirm_ok
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__confirm_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__confirm_ok
 msgid ""
 "Confirm policy\n"
 "\n"
@@ -342,6 +401,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__create_uid
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__create_uid
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__create_uid
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__create_uid
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__create_uid
 msgid "Created by"
 msgstr ""
 
@@ -350,17 +411,53 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__create_date
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__create_date
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__create_date
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__create_date
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__create_date
 msgid "Created on"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__currency_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__currency_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__currency_id
 msgid "Currency"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__currency_id
 msgid "Currency of the company, used for the envelope amounts."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__currency_id
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__currency_id
+msgid "Currency of the portfolio, used for the amounts."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__cycle_id
+msgid "Cycle"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__cycle_line_ids
+msgid "Cycle Decisions"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__cycle_type
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_cycle_view_search
+msgid "Cycle Type"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__cycle_id
+msgid "Cycle that this decision belongs to."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_form
+msgid "Cycles"
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -386,6 +483,14 @@ msgid "Date by which the milestone should be completed."
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__date_decision
+msgid ""
+"Date on which the decisions of this cycle are taken. Among the completed "
+"cycles, the one with the latest decision date gives the current decision of "
+"a component."
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_milestone__date_done
 msgid ""
 "Date on which the milestone was completed. It is filled when the milestone "
@@ -403,8 +508,74 @@ msgid "Deadline"
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__decision
+msgid "Decision"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.actions.act_window,name:ssi_portfolio_management.portfolio_cycle_action
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__cycle_ids
+#: model:ir.ui.menu,name:ssi_portfolio_management.portfolio_cycle_menu
+msgid "Decision Cycles"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__date_decision
+msgid "Decision Date"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_component_view_form
+msgid "Decision History"
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__decision_note
 msgid "Decision Note"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__cycle_ids
+msgid "Decision cycles of this portfolio."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__decision
+msgid ""
+"Decision taken on the component in this cycle. Every line needs a decision "
+"before the cycle can be confirmed."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__portfolio_decision
+msgid ""
+"Decision taken on this component in the portfolio review. It is the decision"
+" of the latest completed cycle, by decision date. The component can start "
+"only when it is Keep or Improve."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__line_ids
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_cycle_view_form
+msgid "Decisions"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__line_ids
+msgid "Decisions taken in this cycle, one line for each component."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__cycle_line_ids
+msgid ""
+"Decisions taken on this component in the cycles of its portfolio. They are "
+"the history of the decisions."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__portfolio_decision__defer
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_cycle_line__decision__defer
+msgid "Defer"
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -434,6 +605,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__display_name
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__display_name
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -445,6 +618,7 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__done_ok
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__done_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__done_ok
 msgid ""
 "Done policy\n"
 "\n"
@@ -489,30 +663,35 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_follower_ids
 msgid "Followers"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_channel_ids
 msgid "Followers (Channels)"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_partner_ids
 msgid "Followers (Partners)"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__activity_type_icon
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__activity_type_icon
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__note
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__note
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__note
 msgid ""
 "Free-form note attached to the document, used for any additional remarks or "
 "information related to the transaction."
@@ -557,18 +736,22 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__id
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__id
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__id
 msgid "ID"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__activity_exception_icon
 msgid "Icon"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__activity_exception_icon
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__activity_exception_icon
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr ""
 
@@ -577,17 +760,22 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__message_unread
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__message_needaction
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__message_unread
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__message_needaction
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__message_unread
 msgid "If checked, new messages require your attention."
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__message_has_error
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__message_has_error
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__message_has_error
 msgid "If checked, some messages have a delivery error."
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__portfolio_decision__improve
 #: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__portfolio_mode__improve
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_cycle_line__decision__improve
 msgid "Improve"
 msgstr ""
 
@@ -604,7 +792,14 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_is_follower
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_is_follower
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_is_follower
 msgid "Is Follower"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__portfolio_decision__keep
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_cycle_line__decision__keep
+msgid "Keep"
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -619,6 +814,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component____last_update
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line____last_update
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line____last_update
 msgid "Last Modified on"
 msgstr ""
 
@@ -627,6 +824,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__write_uid
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__write_uid
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__write_uid
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__write_uid
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__write_uid
 msgid "Last Updated by"
 msgstr ""
 
@@ -635,6 +834,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__write_date
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__write_date
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__write_date
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__write_date
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__write_date
 msgid "Last Updated on"
 msgstr ""
 
@@ -648,12 +849,18 @@ msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__is_late_proposal
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__is_late_proposal
 msgid "Late Proposal"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_component_view_search
 msgid "Late Proposals"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_cycle_view_form
+msgid "Load Candidates"
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -665,6 +872,7 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_main_attachment_id
 msgid "Main Attachment"
 msgstr ""
 
@@ -681,6 +889,7 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__manual_number_ok
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__manual_number_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__manual_number_ok
 msgid ""
 "Manual number assignment policy\n"
 "\n"
@@ -688,14 +897,22 @@ msgid ""
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__portfolio_decision__merge
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_cycle_line__decision__merge
+msgid "Merge"
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_has_error
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_has_error
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_has_error
 msgid "Message Delivery error"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_ids
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_ids
 msgid "Messages"
 msgstr ""
 
@@ -713,6 +930,7 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr ""
 
@@ -724,30 +942,35 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__need_validation
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__need_validation
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__need_validation
 msgid "Need Validation"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__activity_summary
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__activity_summary
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__activity_summary
 msgid "Next Activity Summary"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__activity_type_id
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__activity_type_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__activity_type_id
 msgid "Next Activity Type"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__next_approval_ids
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__next_approval_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__next_approval_ids
 msgid "Next Approvals"
 msgstr ""
 
@@ -759,36 +982,52 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__note
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__note
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__note
 msgid "Note"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_needaction_counter
 msgid "Number of Actions"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__cycle_count
+msgid "Number of Cycles"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__cycle_count
+msgid "Number of decision cycles of this portfolio."
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_has_error_counter
 msgid "Number of errors"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__message_needaction_counter
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__message_needaction_counter
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__message_needaction_counter
 msgid "Number of messages which requires an action"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__message_has_error_counter
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__message_has_error_counter
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__message_unread_counter
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__message_unread_counter
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__message_unread_counter
 msgid "Number of unread messages"
 msgstr ""
 
@@ -805,6 +1044,11 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__health__green
 msgid "On Track"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__portfolio_id
+msgid "Open portfolio that the decisions of this cycle are about."
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -843,6 +1087,7 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__company_partner_id
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__company_partner_id
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__company_partner_id
 msgid ""
 "Partner (res.partner) linked to the document's company\n"
 "\n"
@@ -852,18 +1097,26 @@ msgid ""
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_cycle__cycle_type__review
+msgid "Periodic Review / Rebalancing"
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__policy_template_id
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__policy_template_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__policy_template_id
 msgid "Policy Template"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model,name:ssi_portfolio_management.model_portfolio
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__portfolio_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__portfolio_id
 #: model:ir.module.category,name:ssi_portfolio_management.portfolio_data_ownership_module_category
 #: model:ir.module.category,name:ssi_portfolio_management.portfolio_workflow_module_category
 #: model:ir.ui.menu,name:ssi_portfolio_management.menu_portfolio_management_portfolio
 #: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_component_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_cycle_view_search
 msgid "Portfolio"
 msgstr ""
 
@@ -889,6 +1142,23 @@ msgstr ""
 #: model:ir.cron,cron_name:ssi_portfolio_management.portfolio_component_cron_health
 #: model:ir.cron,name:ssi_portfolio_management.portfolio_component_cron_health
 msgid "Portfolio Component: update health"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model,name:ssi_portfolio_management.model_portfolio_cycle
+#: model:ir.module.category,name:ssi_portfolio_management.portfolio_cycle_data_ownership_module_category
+#: model:ir.module.category,name:ssi_portfolio_management.portfolio_cycle_workflow_module_category
+msgid "Portfolio Cycle"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model,name:ssi_portfolio_management.model_portfolio_cycle_line
+msgid "Portfolio Cycle - Decision Line"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__portfolio_decision
+msgid "Portfolio Decision"
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -1030,13 +1300,37 @@ msgid ""
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__reason
+msgid "Reason"
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__decision_note
 msgid "Reason behind the decision taken on this component."
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__reason
+msgid "Reason behind the decision."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_cycle__cycle_type__regular
+msgid "Regular"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__cycle_type
+msgid ""
+"Regular = the normal decision round of the portfolio, Periodic Review / "
+"Rebalancing = a review of the decisions taken earlier, in which the "
+"allocation is rebalanced."
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__reject_ok
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__reject_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__reject_ok
 msgid ""
 "Reject policy\n"
 "\n"
@@ -1046,24 +1340,33 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__rejected
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__rejected
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__rejected
 msgid "Rejected"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__amount_requested
+msgid "Requested"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__user_id
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__user_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__user_id
 msgid "Responsible"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__activity_user_id
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__activity_user_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__activity_user_id
 msgid "Responsible User"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__restart_approval_ok
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__restart_approval_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__restart_approval_ok
 msgid ""
 "Restart approval policy\n"
 "\n"
@@ -1073,6 +1376,7 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__restart_ok
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__restart_ok
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__restart_ok
 msgid ""
 "Restart policy\n"
 "\n"
@@ -1082,6 +1386,7 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__reviewer_id
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__reviewer_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__reviewer_id
 msgid "Reviewer"
 msgstr ""
 
@@ -1124,6 +1429,7 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__title
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__title
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__title
 msgid ""
 "Short title that identifies this document. It is shown next to the document "
 "number in the document name."
@@ -1165,17 +1471,25 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__state
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__state
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__state
 msgid "State"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__activity_state
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__activity_state
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__activity_state
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__portfolio_decision__stop
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_cycle_line__decision__stop
+msgid "Stop"
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -1219,6 +1533,7 @@ msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__is_late_proposal
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__is_late_proposal
 msgid ""
 "Ticked when the component was proposed after the intake deadline of its "
 "portfolio."
@@ -1227,9 +1542,18 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__title
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__title
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__title
 #: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_component_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_cycle_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_form
 msgid "Title"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__amount_allocated
+msgid ""
+"Total amount allocated to the components in this cycle. It cannot exceed the"
+" envelope of the portfolio."
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -1240,6 +1564,7 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__name
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__name
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__name
 msgid ""
 "Transaction/document number\n"
 "\n"
@@ -1254,23 +1579,27 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_unread
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_unread
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_unread
 msgid "Unread Messages"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_unread_counter
 msgid "Unread Messages Counter"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:res.groups,name:ssi_portfolio_management.portfolio_component_user_group
+#: model:res.groups,name:ssi_portfolio_management.portfolio_cycle_user_group
 #: model:res.groups,name:ssi_portfolio_management.portfolio_user_group
 msgid "User"
 msgstr ""
@@ -1278,6 +1607,7 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__user_id
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__user_id
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__user_id
 msgid ""
 "User that responsible for document\n"
 "\n"
@@ -1289,6 +1619,7 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__reviewer_id
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__reviewer_id
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__reviewer_id
 msgid ""
 "User that responsible to review document\n"
 "\n"
@@ -1298,17 +1629,20 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__active_approver_user_ids
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__active_approver_user_ids
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__active_approver_user_ids
 msgid "Users that can approve/reject document"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:res.groups,name:ssi_portfolio_management.portfolio_component_validator_group
+#: model:res.groups,name:ssi_portfolio_management.portfolio_cycle_validator_group
 #: model:res.groups,name:ssi_portfolio_management.portfolio_validator_group
 msgid "Validator"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:res.groups,name:ssi_portfolio_management.portfolio_component_viewer_group
+#: model:res.groups,name:ssi_portfolio_management.portfolio_cycle_viewer_group
 #: model:res.groups,name:ssi_portfolio_management.portfolio_viewer_group
 msgid "Viewer"
 msgstr ""
@@ -1316,12 +1650,14 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__website_message_ids
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__website_message_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__website_message_ids
 msgid "Website Messages"
 msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__website_message_ids
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__website_message_ids
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__website_message_ids
 msgid "Website communication history"
 msgstr ""
 
@@ -1344,6 +1680,7 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__state
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__state
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__state
 msgid ""
 "Workflow status of the document\n"
 "\n"
