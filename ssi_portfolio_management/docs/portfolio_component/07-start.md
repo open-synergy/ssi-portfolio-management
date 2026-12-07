@@ -10,6 +10,10 @@
 ## Pre-Condition
 
 - **Record:** Status is **Waiting for Approval** and every approval level is approved.
+- **Record:** The **Portfolio Decision** of the component is **Keep** or **Improve**.
+  The decision comes from the latest **Done** decision cycle of its portfolio that lists
+  the component (see `portfolio_cycle/05-approve`). A component without a completed
+  cycle, or decided **Merge**, **Defer** or **Stop**, cannot be started.
 - **Record:** When the **Progress Method** is **Milestones**, the weights of the
   milestones add up to 100.
 - **Config:** An active `policy.template` for `portfolio_component` grants `open_ok` for
@@ -28,6 +32,8 @@
 ## Post-Condition
 
 - Status changes to **On Progress**.
+- When the component has no **Keep** or **Improve** decision, an error is shown and the
+  status stays **Waiting for Approval**.
 - The document number (**Name**) is assigned from the `sequence.template` configured for
   this model, replacing the placeholder **/**, with the prefix **PC/**.
 - The **Health** is calculated: **On Track**, **At Risk** or **Off Track**, from the gap

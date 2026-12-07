@@ -81,6 +81,7 @@
                 <field name="department_id" />
                 <field name="work_type" />
                 <field name="portfolio_mode" />
+                <field name="portfolio_decision" />
                 <field name="is_late_proposal" />
                 <field name="date_start" />
                 <field name="date_end" />
@@ -126,8 +127,31 @@
                     <group name="classification_1" colspan="4" col="2">
                         <field name="work_type" />
                         <field name="portfolio_mode" />
+                        <field name="portfolio_decision" />
                         <field name="decision_note" />
                     </group>
+                </page>
+                <page name="cycle_decision" string="Decision History">
+                    <field name="cycle_line_ids" colspan="4" nolabel="1">
+                        <tree>
+                            <field name="cycle_id" />
+                            <field name="decision" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="amount_requested" />
+                            <field name="amount_allocated" />
+                            <field name="reason" />
+                        </tree>
+                        <form>
+                            <group name="cycle_line_form_1" colspan="4" col="2">
+                                <field name="cycle_id" />
+                                <field name="decision" />
+                                <field name="currency_id" invisible="1" />
+                                <field name="amount_requested" />
+                                <field name="amount_allocated" />
+                                <field name="reason" />
+                            </group>
+                        </form>
+                    </field>
                 </page>
                 <page name="logic_model" string="Logic Model">
                     <field name="logic_line_ids" colspan="4" nolabel="1">

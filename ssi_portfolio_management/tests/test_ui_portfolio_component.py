@@ -86,11 +86,13 @@ class TestUiPortfolioComponent(HttpSavepointCase):
         cls.pc_start = cls._create_component("Start")
         cls._run_transition(cls.pc_start, "action_confirm")
         cls._run_transition(cls.pc_start, "action_approve_approval")
+        cls._decide_keep(cls.pc_start)
 
         # Pre-Condition 09-finish.md: On Progress.
         cls.pc_finish = cls._create_component("Finish")
         cls._run_transition(cls.pc_finish, "action_confirm")
         cls._run_transition(cls.pc_finish, "action_approve_approval")
+        cls._decide_keep(cls.pc_finish)
         cls._run_transition(cls.pc_finish, "action_open")
 
         # Pre-Condition 10-cancel.md: Draft, one of the states the
@@ -101,6 +103,7 @@ class TestUiPortfolioComponent(HttpSavepointCase):
         cls.pc_terminate = cls._create_component("Terminate")
         cls._run_transition(cls.pc_terminate, "action_confirm")
         cls._run_transition(cls.pc_terminate, "action_approve_approval")
+        cls._decide_keep(cls.pc_terminate)
         cls._run_transition(cls.pc_terminate, "action_open")
 
         # Pre-Condition 12-restart.md: Cancelled.
@@ -127,6 +130,7 @@ class TestUiPortfolioComponent(HttpSavepointCase):
         cls.pc_copy_source.sudo().write({"work_type": "service"})
         cls._run_transition(cls.pc_copy_source, "action_confirm")
         cls._run_transition(cls.pc_copy_source, "action_approve_approval")
+        cls._decide_keep(cls.pc_copy_source)
         cls._run_transition(cls.pc_copy_source, "action_open")
         cls.pf_copy_next = cls._create_portfolio(
             "Tour Copy Next Portfolio",
@@ -195,6 +199,36 @@ class TestUiPortfolioComponent(HttpSavepointCase):
         )
 
     @classmethod
+    def _decide_keep(cls, component):
+        """Decide Keep on a component in a completed decision cycle.
+
+        A component can only start once a completed cycle of its
+        portfolio decides Keep or Improve (``07-start.md``
+        Pre-Condition), so every fixture that is started by the setup
+        goes through this helper first.
+
+        :param component: the ``portfolio_component`` to decide on
+        :return: the completed ``portfolio_cycle`` record
+        """
+        cycle = (
+            cls.env["portfolio_cycle"]
+            .with_user(cls.admin)
+            .create(
+                {
+                    "title": "Decision for %s" % component.title,
+                    "portfolio_id": cls.portfolio.id,
+                    "date_decision": "2026-06-01",
+                    "user_id": cls.admin.id,
+                    "line_ids": [
+                        (0, 0, {"component_id": component.id, "decision": "keep"})
+                    ],
+                }
+            )
+        )
+        cls._run_transition(cycle, "action_done")
+        return cycle
+
+    @classmethod
     def _run_transition(cls, record, method):
         """Advance a fixture record to the next state.
 
@@ -202,8 +236,8 @@ class TestUiPortfolioComponent(HttpSavepointCase):
         ``policy.template`` against the state written by the previous
         transition, so the cache is dropped before every call.
 
-        :param record: the ``portfolio`` or ``portfolio_component``
-            record to advance
+        :param record: the ``portfolio``, ``portfolio_component`` or
+            ``portfolio_cycle`` record to advance
         :param method: name of the workflow method, e.g.
             ``"action_confirm"``
         """

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="portfolio_cycle_view_search" model="ir.ui.view">
+    <field name="name">portfolio_cycle - search</field>
+    <field name="model">portfolio_cycle</field>
+    <field
+            name="inherit_id"
+            ref="ssi_transaction_mixin.mixin_transaction_view_search"
+        />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute
+                        name="filter_domain"
+                    >['|', ('name', 'ilike', self), ('title', 'ilike', self)]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="title" />
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="portfolio_id" />
+                <field name="cycle_type" />
+                <field name="date_decision" />
+            </xpath>
+            <xpath expr="//filter[@name='grp_responsible']" position="after">
+                <filter
+                        name="grp_portfolio_id"
+                        string="Portfolio"
+                        context="{'group_by':'portfolio_id'}"
+                    />
+                <filter
+                        name="grp_cycle_type"
+                        string="Cycle Type"
+                        context="{'group_by':'cycle_type'}"
+                    />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="portfolio_cycle_view_tree" model="ir.ui.view">
+    <field name="name">portfolio_cycle - tree</field>
+    <field name="model">portfolio_cycle</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_tree" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='display_name']" position="after">
+                <field name="title" />
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="portfolio_id" />
+                <field name="cycle_type" />
+                <field name="date_decision" />
+                <field name="currency_id" invisible="1" />
+                <field name="amount_allocated" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="portfolio_cycle_view_form" model="ir.ui.view">
+    <field name="name">portfolio_cycle - form</field>
+    <field name="model">portfolio_cycle</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_form" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//div[hasclass('oe_title')]" position="inside">
+                <h2>
+                    <field name="title" placeholder="Title" />
+                </h2>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="portfolio_id" />
+            </xpath>
+            <xpath expr="//group[@name='header_right']" position="inside">
+                <field name="cycle_type" />
+                <field name="date_decision" />
+            </xpath>
+            <xpath expr="//group[@name='footer_left']" position="inside">
+                <field name="currency_id" invisible="1" />
+                <field name="amount_allocated" />
+            </xpath>
+            <xpath expr="//page[@name='note']" position="before">
+                <page name="decision" string="Decisions">
+                    <div name="decision_action">
+                        <button
+                                name="action_load_candidates"
+                                type="object"
+                                string="Load Candidates"
+                                class="oe_highlight"
+                                groups="ssi_portfolio_management.portfolio_cycle_user_group"
+                                attrs="{'invisible': [('state', '!=', 'draft')]}"
+                            />
+                    </div>
+                    <field name="line_ids" colspan="4" nolabel="1">
+                        <tree editable="bottom">
+                            <field name="currency_id" invisible="1" />
+                            <field
+                                    name="component_id"
+                                    domain="[('portfolio_id', '=', parent.portfolio_id), ('state', 'not in', ['cancel', 'terminate'])]"
+                                />
+                            <field name="is_late_proposal" />
+                            <field name="decision" />
+                            <field name="amount_requested" />
+                            <field name="amount_allocated" />
+                            <field name="reason" />
+                        </tree>
+                        <form>
+                            <group name="line_form_1" colspan="4" col="2">
+                                <field name="currency_id" invisible="1" />
+                                <field
+                                        name="component_id"
+                                        domain="[('portfolio_id', '=', parent.portfolio_id), ('state', 'not in', ['cancel', 'terminate'])]"
+                                    />
+                                <field name="is_late_proposal" />
+                                <field name="decision" />
+                                <field name="amount_requested" />
+                                <field name="amount_allocated" />
+                                <field name="reason" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="portfolio_cycle_action" model="ir.actions.act_window">
+    <field name="name">Decision Cycles</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">portfolio_cycle</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="portfolio_cycle_menu"
+        name="Decision Cycles"
+        parent="menu_portfolio_management_portfolio"
+        action="portfolio_cycle_action"
+        groups="portfolio_cycle_viewer_group"
+        sequence="30"
+    />
+</odoo>

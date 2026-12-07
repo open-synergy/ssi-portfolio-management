@@ -74,6 +74,17 @@
     <field name="mode">primary</field>
     <field name="arch" type="xml">
         <data>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                        name="action_view_cycle"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-gavel"
+                        groups="ssi_portfolio_management.portfolio_cycle_viewer_group"
+                    >
+                    <field name="cycle_count" widget="statinfo" string="Cycles" />
+                </button>
+            </xpath>
             <xpath expr="//div[hasclass('oe_title')]" position="inside">
                 <h2>
                     <field name="title" placeholder="Title" />

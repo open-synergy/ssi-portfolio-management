@@ -381,6 +381,9 @@ odoo.define("ssi_portfolio_management.portfolio_component_tour", function (requi
     );
 
     // IK: docs/portfolio_component/07-start.md
+    // Pre-Condition -- the fixture is decided Keep by a completed
+    // decision cycle of its portfolio (see setUpClass), which is what
+    // makes the Start button succeed.
     tour.register(
         "ssi_portfolio_management_portfolio_component_start",
         {

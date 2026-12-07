@@ -15,6 +15,7 @@ setup:
                 "REF: base.group_user",
                 "REF: ssi_portfolio_management.portfolio_validator_group",
                 "REF: ssi_portfolio_management.portfolio_component_validator_group",
+                "REF: ssi_portfolio_management.portfolio_cycle_validator_group",
               ],
             ]
     - step: "Create the running portfolio"
@@ -104,6 +105,32 @@ scenarios:
           approved:
             type: "value"
             expected: true
+      - step: "Decide Keep on init in a cycle of the portfolio"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc_init"
+        as_user: "validator"
+        values:
+          title: "Decision cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          date_decision: 2026-06-01
+          line_ids:
+            - - 0
+              - 0
+              - component_id: "REC: init.id"
+                decision: "keep"
+      - step: "Complete the cycle of init"
+        action: "call"
+        target: "cyc_init"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
       - step: "Start component"
         action: "call"
         target: "init"
@@ -183,6 +210,32 @@ scenarios:
           progress_method: "manual"
           date_start: 2026-01-01
           date_end: 2026-12-31
+      - step: "Decide Keep on init in a cycle of the portfolio"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc_init"
+        as_user: "validator"
+        values:
+          title: "Decision cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          date_decision: 2026-06-01
+          line_ids:
+            - - 0
+              - 0
+              - component_id: "REC: init.id"
+                decision: "keep"
+      - step: "Complete the cycle of init"
+        action: "call"
+        target: "cyc_init"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
       - step: "Start component"
         action: "call"
         target: "init"
@@ -415,6 +468,32 @@ scenarios:
           manual_progress: 100.0
           date_start: "EVAL: date.today() - timedelta(days=60)"
           date_end: "EVAL: date.today() - timedelta(days=1)"
+      - step: "Decide Keep on init in a cycle of the portfolio"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc_init"
+        as_user: "validator"
+        values:
+          title: "Decision cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          date_decision: 2026-06-01
+          line_ids:
+            - - 0
+              - 0
+              - component_id: "REC: init.id"
+                decision: "keep"
+      - step: "Complete the cycle of init"
+        action: "call"
+        target: "cyc_init"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
       - step: "Start component"
         action: "call"
         target: "init"
@@ -442,6 +521,32 @@ scenarios:
           manual_progress: 0.0
           date_start: "EVAL: date.today() - timedelta(days=60)"
           date_end: "EVAL: date.today() - timedelta(days=1)"
+      - step: "Decide Keep on init in a cycle of the portfolio"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc_init"
+        as_user: "validator"
+        values:
+          title: "Decision cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          date_decision: 2026-06-01
+          line_ids:
+            - - 0
+              - 0
+              - component_id: "REC: init.id"
+                decision: "keep"
+      - step: "Complete the cycle of init"
+        action: "call"
+        target: "cyc_init"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
       - step: "Start component"
         action: "call"
         target: "init"
@@ -469,6 +574,32 @@ scenarios:
           manual_progress: 35.0
           date_start: "EVAL: date.today() - timedelta(days=50)"
           date_end: "EVAL: date.today() + timedelta(days=50)"
+      - step: "Decide Keep on init in a cycle of the portfolio"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc_init"
+        as_user: "validator"
+        values:
+          title: "Decision cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          date_decision: 2026-06-01
+          line_ids:
+            - - 0
+              - 0
+              - component_id: "REC: init.id"
+                decision: "keep"
+      - step: "Complete the cycle of init"
+        action: "call"
+        target: "cyc_init"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
       - step: "Start component"
         action: "call"
         target: "init"
@@ -496,6 +627,32 @@ scenarios:
           manual_progress: 0.0
           date_start: "EVAL: date.today() + timedelta(days=30)"
           date_end: "EVAL: date.today() + timedelta(days=90)"
+      - step: "Decide Keep on init in a cycle of the portfolio"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc_init"
+        as_user: "validator"
+        values:
+          title: "Decision cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          date_decision: 2026-06-01
+          line_ids:
+            - - 0
+              - 0
+              - component_id: "REC: init.id"
+                decision: "keep"
+      - step: "Complete the cycle of init"
+        action: "call"
+        target: "cyc_init"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
       - step: "Start component"
         action: "call"
         target: "init"
@@ -523,6 +680,32 @@ scenarios:
           manual_progress: 50.0
           date_start: "EVAL: date.today() - timedelta(days=50)"
           date_end: "EVAL: date.today() + timedelta(days=50)"
+      - step: "Decide Keep on init in a cycle of the portfolio"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc_init"
+        as_user: "validator"
+        values:
+          title: "Decision cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          date_decision: 2026-06-01
+          line_ids:
+            - - 0
+              - 0
+              - component_id: "REC: init.id"
+                decision: "keep"
+      - step: "Complete the cycle of init"
+        action: "call"
+        target: "cyc_init"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
       - step: "Start component"
         action: "call"
         target: "init"
@@ -564,6 +747,32 @@ scenarios:
           manual_progress: 50.0
           date_start: "EVAL: date.today() - timedelta(days=50)"
           date_end: "EVAL: date.today() + timedelta(days=50)"
+      - step: "Decide Keep on init in a cycle of the portfolio"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc_init"
+        as_user: "validator"
+        values:
+          title: "Decision cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          date_decision: 2026-06-01
+          line_ids:
+            - - 0
+              - 0
+              - component_id: "REC: init.id"
+                decision: "keep"
+      - step: "Complete the cycle of init"
+        action: "call"
+        target: "cyc_init"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
       - step: "Start component"
         action: "call"
         target: "init"
@@ -633,6 +842,32 @@ scenarios:
           component_id: "REC: init.id"
           name: "Milestone B"
           weight: 50.0
+      - step: "Decide Keep on init in a cycle of the portfolio"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc_init"
+        as_user: "validator"
+        values:
+          title: "Decision cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          date_decision: 2026-06-01
+          line_ids:
+            - - 0
+              - 0
+              - component_id: "REC: init.id"
+                decision: "keep"
+      - step: "Complete the cycle of init"
+        action: "call"
+        target: "cyc_init"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
       - step: "Start component"
         action: "call"
         target: "init"
@@ -850,6 +1085,32 @@ scenarios:
           manual_progress: 45.0
           date_start: "EVAL: date.today() - timedelta(days=50)"
           date_end: "EVAL: date.today() + timedelta(days=50)"
+      - step: "Decide Keep on comp in a cycle of the portfolio"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc_comp"
+        as_user: "validator"
+        values:
+          title: "Decision cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          date_decision: 2026-06-01
+          line_ids:
+            - - 0
+              - 0
+              - component_id: "REC: comp.id"
+                decision: "keep"
+      - step: "Complete the cycle of comp"
+        action: "call"
+        target: "cyc_comp"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
       - step: "Start component"
         action: "call"
         target: "comp"
@@ -1029,6 +1290,32 @@ scenarios:
           component_id: "REC: svc.id"
           stage: "input"
           description: "Staff time"
+      - step: "Decide Keep on svc in a cycle of the portfolio"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc_svc"
+        as_user: "validator"
+        values:
+          title: "Decision cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          date_decision: 2026-06-01
+          line_ids:
+            - - 0
+              - 0
+              - component_id: "REC: svc.id"
+                decision: "keep"
+      - step: "Complete the cycle of svc"
+        action: "call"
+        target: "cyc_svc"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
       - step: "Start the service"
         action: "call"
         target: "svc"
@@ -1077,6 +1364,32 @@ scenarios:
           progress_method: "manual"
           date_start: 2026-01-01
           date_end: 2026-12-31
+      - step: "Decide Keep on proj in a cycle of the portfolio"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc_proj"
+        as_user: "validator"
+        values:
+          title: "Decision cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          date_decision: 2026-06-01
+          line_ids:
+            - - 0
+              - 0
+              - component_id: "REC: proj.id"
+                decision: "keep"
+      - step: "Complete the cycle of proj"
+        action: "call"
+        target: "cyc_proj"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
       - step: "Start the project"
         action: "call"
         target: "proj"

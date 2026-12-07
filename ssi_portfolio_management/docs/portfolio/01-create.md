@@ -47,3 +47,9 @@
 - When a **Parent Portfolio** is selected, the portfolio is listed on the
   **Sub-Portfolios** tab of the parent portfolio and counts toward its **Sub-Portfolio
   Envelope**.
+
+## Related Views
+
+- The **Cycles** smart button (`action_view_cycle`) opens the list of the decision
+  cycles of the portfolio. It only navigates and changes nothing. Decision cycles are
+  documented in `docs/portfolio_cycle/`.

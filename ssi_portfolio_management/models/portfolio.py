@@ -202,6 +202,18 @@ class Portfolio(models.Model):
         readonly=True,
         help="Components that belong to this portfolio.",
     )
+    cycle_ids = fields.One2many(
+        string="Decision Cycles",
+        comodel_name="portfolio_cycle",
+        inverse_name="portfolio_id",
+        readonly=True,
+        help="Decision cycles of this portfolio.",
+    )
+    cycle_count = fields.Integer(
+        string="Number of Cycles",
+        compute="_compute_cycle_count",
+        help="Number of decision cycles of this portfolio.",
+    )
     previous_portfolio_id = fields.Many2one(
         string="Previous Portfolio",
         comodel_name="portfolio",
@@ -228,6 +240,29 @@ class Portfolio(models.Model):
                 if child.state != "cancel":
                     result += child.amount_envelope
             record.amount_child_envelope = result
+
+    @api.depends("cycle_ids")
+    def _compute_cycle_count(self):
+        """Count the decision cycles of the portfolio."""
+        for record in self:
+            record.cycle_count = len(record.cycle_ids)
+
+    def action_view_cycle(self):
+        """Open the decision cycles of the portfolio.
+
+        :return: an ``ir.actions.act_window`` dict
+        """
+        self.ensure_one()
+        waction = self.env.ref(
+            "ssi_portfolio_management.portfolio_cycle_action"
+        ).read()[0]
+        waction.update(
+            {
+                "domain": [("portfolio_id", "=", self.id)],
+                "context": {"default_portfolio_id": self.id},
+            }
+        )
+        return waction
 
     def write(self, vals):
         """Reject a new parent that would make a portfolio its own ancestor.

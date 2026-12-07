@@ -1,0 +1,946 @@
+setup:
+  steps:
+    - step: "Create validator user"
+      action: "create"
+      model: "res.users"
+      save_as: "validator"
+      values:
+        name: "Portfolio Cycle Validator"
+        login: "EVAL: 'val%s' % datetime.now().strftime('%H%M%S%f')"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_portfolio_management.portfolio_validator_group",
+                "REF: ssi_portfolio_management.portfolio_component_validator_group",
+                "REF: ssi_portfolio_management.portfolio_cycle_validator_group",
+              ],
+            ]
+    - step: "Create the running portfolio"
+      action: "create"
+      model: "portfolio"
+      save_as: "portfolio_open"
+      as_user: "validator"
+      values:
+        title: "Running portfolio"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+        amount_envelope: 100.0
+    - step: "Start the running portfolio"
+      action: "call"
+      target: "portfolio_open"
+      method: "action_open"
+      as_user: "validator"
+      context:
+        bypass_policy_check: true
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create the component"
+      action: "create"
+      model: "portfolio_component"
+      save_as: "comp"
+      as_user: "validator"
+      values:
+        title: "Component under decision"
+        portfolio_id: "REC: portfolio_open.id"
+        progress_method: "manual"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+
+scenarios:
+  - name: "Regular cycle keeps the component and the component can start"
+    steps:
+      - step: "Create cycle Regular cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc1"
+        as_user: "validator"
+        values:
+          title: "Regular cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Load the candidates of the portfolio"
+        action: "call"
+        target: "cyc1"
+        method: "action_load_candidates"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "Find the line of the component"
+        action: "search"
+        model: "portfolio_cycle.line"
+        domain:
+          - ["cycle_id", "=", "REC: cyc1.id"]
+        save_as: "line1"
+        expect_count: 1
+        as_user: "validator"
+      - step: "The loaded line has the component and no decision"
+        action: "assert"
+        target: "line1"
+        refresh: true
+        asserts:
+          component_id:
+            type: "m2o"
+            expected: "REC: comp"
+          decision:
+            type: "value"
+            operator: "is_falsy"
+      - step: "Decide Keep with an allocation of 40"
+        action: "write"
+        target: "line1"
+        as_user: "validator"
+        values:
+          decision: "keep"
+          amount_requested: 50.0
+          amount_allocated: 40.0
+          reason: "The component is on plan"
+      - step: "The cycle totals the allocation"
+        action: "assert"
+        target: "cyc1"
+        refresh: true
+        asserts:
+          amount_allocated:
+            type: "value"
+            expected: 40.0
+      - step: "Without a completed cycle the component has no decision"
+        action: "assert"
+        target: "comp"
+        refresh: true
+        asserts:
+          portfolio_decision:
+            type: "value"
+            operator: "is_falsy"
+      - step: "Confirm the cycle"
+        action: "call"
+        target: "cyc1"
+        method: "action_confirm"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the cycle"
+        action: "call"
+        target: "cyc1"
+        method: "action_approve_approval"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+          name:
+            type: "value"
+            operator: "contains"
+            expected: "PCY/"
+      - step: "The component takes the decision of the completed cycle"
+        action: "assert"
+        target: "comp"
+        refresh: true
+        asserts:
+          portfolio_decision:
+            type: "value"
+            expected: "keep"
+      - step: "Start the component"
+        action: "call"
+        target: "comp"
+        method: "action_open"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+  - name: "A later cycle changes the decision and keeps the history"
+    steps:
+      - step: "Create cycle Regular cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc1"
+        as_user: "validator"
+        values:
+          title: "Regular cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Add the decision line"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line1"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp.id"
+          decision: "keep"
+          amount_allocated: 40.0
+      - step: "Complete the cycle"
+        action: "call"
+        target: "cyc1"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "The first cycle decides Keep"
+        action: "assert"
+        target: "comp"
+        refresh: true
+        asserts:
+          portfolio_decision:
+            type: "value"
+            expected: "keep"
+      - step: "Create cycle Rebalancing review"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc2"
+        as_user: "validator"
+        values:
+          title: "Rebalancing review"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "review"
+          date_decision: 2026-09-01
+      - step: "Add the Stop line"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line2"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc2.id"
+          component_id: "REC: comp.id"
+          decision: "stop"
+      - step: "Complete the review"
+        action: "call"
+        target: "cyc2"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "The review changes the decision to Stop"
+        action: "assert"
+        target: "comp"
+        refresh: true
+        asserts:
+          portfolio_decision:
+            type: "value"
+            expected: "stop"
+          cycle_line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+      - step: "The line of the first cycle is untouched"
+        action: "assert"
+        target: "line1"
+        refresh: true
+        asserts:
+          decision:
+            type: "value"
+            expected: "keep"
+          amount_allocated:
+            type: "value"
+            expected: 40.0
+      - step: "The portfolio counts both cycles"
+        action: "assert"
+        target: "portfolio_open"
+        refresh: true
+        asserts:
+          cycle_count:
+            type: "value"
+            expected: 2
+
+  - name: "Cycles of the same date take the latest created and an older date never wins"
+    steps:
+      - step: "Create cycle First cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc1"
+        as_user: "validator"
+        values:
+          title: "First cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Add the decision line"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line1"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp.id"
+          decision: "keep"
+      - step: "Complete the cycle"
+        action: "call"
+        target: "cyc1"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Create cycle Second cycle of the same day"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc2"
+        as_user: "validator"
+        values:
+          title: "Second cycle of the same day"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Add the decision line"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line2"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc2.id"
+          component_id: "REC: comp.id"
+          decision: "stop"
+      - step: "Complete the cycle"
+        action: "call"
+        target: "cyc2"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "The cycle created last wins on the same date"
+        action: "assert"
+        target: "comp"
+        refresh: true
+        asserts:
+          portfolio_decision:
+            type: "value"
+            expected: "stop"
+      - step: "Create cycle Cycle with an older date created last"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc3"
+        as_user: "validator"
+        values:
+          title: "Cycle with an older date created last"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-01-15
+      - step: "Add the decision line"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line3"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc3.id"
+          component_id: "REC: comp.id"
+          decision: "improve"
+      - step: "Complete the cycle"
+        action: "call"
+        target: "cyc3"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "An older decision date does not win"
+        action: "assert"
+        target: "comp"
+        refresh: true
+        asserts:
+          portfolio_decision:
+            type: "value"
+            expected: "stop"
+
+  - name: "Starting a component without a cycle is rejected"
+    steps:
+      - step: "Start the component"
+        action: "call"
+        target: "comp"
+        method: "action_open"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        expect_error:
+          type: "UserError"
+          message_contains: "needs a Keep or Improve decision"
+      - step: "The component is still a draft"
+        action: "assert"
+        target: "comp"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+  - name: "Starting a component whose cycle is not completed is rejected"
+    steps:
+      - step: "Create cycle Regular cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc1"
+        as_user: "validator"
+        values:
+          title: "Regular cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Add the decision line"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line1"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp.id"
+          decision: "keep"
+      - step: "Confirm the cycle"
+        action: "call"
+        target: "cyc1"
+        method: "action_confirm"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Start the component"
+        action: "call"
+        target: "comp"
+        method: "action_open"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        expect_error:
+          type: "UserError"
+          message_contains: "needs a Keep or Improve decision"
+
+  - name: "Starting a component decided Defer is rejected"
+    steps:
+      - step: "Create cycle Regular cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc1"
+        as_user: "validator"
+        values:
+          title: "Regular cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Add the decision line"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line1"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp.id"
+          decision: "defer"
+      - step: "Complete the cycle"
+        action: "call"
+        target: "cyc1"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "The component takes the Defer decision"
+        action: "assert"
+        target: "comp"
+        refresh: true
+        asserts:
+          portfolio_decision:
+            type: "value"
+            expected: "defer"
+      - step: "Start the component"
+        action: "call"
+        target: "comp"
+        method: "action_open"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        expect_error:
+          type: "UserError"
+          message_contains: "needs a Keep or Improve decision"
+
+  - name: "A component decided Improve can start"
+    steps:
+      - step: "Create cycle Regular cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc1"
+        as_user: "validator"
+        values:
+          title: "Regular cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Add the decision line"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line1"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp.id"
+          decision: "improve"
+      - step: "Complete the cycle"
+        action: "call"
+        target: "cyc1"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Start the component"
+        action: "call"
+        target: "comp"
+        method: "action_open"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+  - name: "Confirming a cycle with an undecided line is rejected"
+    steps:
+      - step: "Create cycle Regular cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc1"
+        as_user: "validator"
+        values:
+          title: "Regular cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Add the decision line"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line1"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp.id"
+      - step: "Confirm the cycle"
+        action: "call"
+        target: "cyc1"
+        method: "action_confirm"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "Every line of the cycle needs a decision"
+      - step: "The cycle is still a draft"
+        action: "assert"
+        target: "cyc1"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+  - name: "Confirming a cycle that allocates more than the envelope is rejected"
+    steps:
+      - step: "Create cycle Regular cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc1"
+        as_user: "validator"
+        values:
+          title: "Regular cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Add the decision line"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line1"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp.id"
+          decision: "keep"
+          amount_allocated: 120.0
+      - step: "Confirm the cycle"
+        action: "call"
+        target: "cyc1"
+        method: "action_confirm"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "exceeds the envelope"
+      - step: "Lower the allocation to the envelope"
+        action: "write"
+        target: "line1"
+        as_user: "validator"
+        values:
+          amount_allocated: 100.0
+      - step: "Confirm the cycle within the envelope"
+        action: "call"
+        target: "cyc1"
+        method: "action_confirm"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+  - name: "The lines of a completed cycle cannot be changed"
+    steps:
+      - step: "Create cycle Regular cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc1"
+        as_user: "validator"
+        values:
+          title: "Regular cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Add the decision line"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line1"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp.id"
+          decision: "keep"
+      - step: "Complete the cycle"
+        action: "call"
+        target: "cyc1"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Change the decision of the line"
+        action: "write"
+        target: "line1"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "cannot be changed"
+        values:
+          decision: "stop"
+      - step: "Delete the line"
+        action: "unlink"
+        target: "line1"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "cannot be changed"
+      - step: "Create another component"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "other"
+        as_user: "validator"
+        values:
+          title: "Other component"
+          portfolio_id: "REC: portfolio_open.id"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Add a line to the completed cycle"
+        action: "create"
+        model: "portfolio_cycle.line"
+        expect_error:
+          type: "UserError"
+          message_contains: "cannot be changed"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: other.id"
+          decision: "keep"
+      - step: "The decision is still Keep"
+        action: "assert"
+        target: "line1"
+        refresh: true
+        asserts:
+          decision:
+            type: "value"
+            expected: "keep"
+      - step: "Load candidates into the completed cycle"
+        action: "call"
+        target: "cyc1"
+        method: "action_load_candidates"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "draft cycle"
+
+  - name: "The same component cannot be listed twice in a cycle"
+    steps:
+      - step: "Create cycle Regular cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc1"
+        as_user: "validator"
+        values:
+          title: "Regular cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Add the decision line"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line1"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp.id"
+          decision: "keep"
+      - step: "List the component again"
+        action: "create"
+        model: "portfolio_cycle.line"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "only once"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp.id"
+          decision: "stop"
+
+  - name: "The late proposal flag shows on the line"
+    steps:
+      - step: "Close the intake of the portfolio"
+        action: "write"
+        target: "portfolio_open"
+        as_user: "validator"
+        values:
+          intake_deadline: "EVAL: date.today() - timedelta(days=1)"
+      - step: "Propose a component after the intake"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "late"
+        as_user: "validator"
+        values:
+          title: "Late component"
+          portfolio_id: "REC: portfolio_open.id"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Create cycle Regular cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc1"
+        as_user: "validator"
+        values:
+          title: "Regular cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Add the decision line"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line_late"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: late.id"
+          decision: "keep"
+      - step: "Add the line of the component proposed before"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line_ok"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp.id"
+          decision: "keep"
+      - step: "Component proposed before the deadline"
+        action: "write"
+        target: "comp"
+        as_user: "validator"
+        values:
+          date_proposal: 2025-12-01
+      - step: "The line shows the late proposal"
+        action: "assert"
+        target: "line_late"
+        refresh: true
+        asserts:
+          is_late_proposal:
+            type: "value"
+            expected: True
+      - step: "The line of the component proposed before is not late"
+        action: "assert"
+        target: "line_ok"
+        refresh: true
+        asserts:
+          is_late_proposal:
+            type: "value"
+            expected: False
+
+  - name: "Load candidates skips cancelled components and is repeatable"
+    steps:
+      - step: "Create a component that will be cancelled"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "gone"
+        as_user: "validator"
+        values:
+          title: "Cancelled component"
+          portfolio_id: "REC: portfolio_open.id"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Cancel the component"
+        action: "call"
+        target: "gone"
+        method: "action_cancel"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+      - step: "Create cycle Regular cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc1"
+        as_user: "validator"
+        values:
+          title: "Regular cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Load the candidates"
+        action: "call"
+        target: "cyc1"
+        method: "action_load_candidates"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "Load the candidates again"
+        action: "call"
+        target: "cyc1"
+        method: "action_load_candidates"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+
+  - name: "A cancelled cycle can be restarted and its lines edited"
+    steps:
+      - step: "Create cycle Regular cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc1"
+        as_user: "validator"
+        values:
+          title: "Regular cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Add the decision line"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line1"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp.id"
+          decision: "keep"
+      - step: "Cancel the cycle"
+        action: "call"
+        target: "cyc1"
+        method: "action_cancel"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+      - step: "Change a line of the cancelled cycle"
+        action: "write"
+        target: "line1"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "cannot be changed"
+        values:
+          decision: "stop"
+      - step: "Restart the cycle"
+        action: "call"
+        target: "cyc1"
+        method: "action_restart"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Change the line of the restarted cycle"
+        action: "write"
+        target: "line1"
+        as_user: "validator"
+        values:
+          decision: "stop"
+      - step: "The line follows the change"
+        action: "assert"
+        target: "line1"
+        refresh: true
+        asserts:
+          decision:
+            type: "value"
+            expected: "stop"

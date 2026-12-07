@@ -10,6 +10,8 @@ from odoo.tools.safe_eval import safe_eval
 
 from odoo.addons.ssi_decorator import ssi_decorator
 
+from .portfolio_cycle_line import DECISION_SELECTION
+
 
 class PortfolioComponent(models.Model):
     """Represents a component of a portfolio.
@@ -249,6 +251,24 @@ class PortfolioComponent(models.Model):
         },
         help="Reason behind the decision taken on this component.",
     )
+    cycle_line_ids = fields.One2many(
+        string="Cycle Decisions",
+        comodel_name="portfolio_cycle.line",
+        inverse_name="component_id",
+        readonly=True,
+        help="Decisions taken on this component in the cycles of its "
+        "portfolio. They are the history of the decisions.",
+    )
+    portfolio_decision = fields.Selection(
+        string="Portfolio Decision",
+        selection=DECISION_SELECTION,
+        compute="_compute_portfolio_decision",
+        store=True,
+        compute_sudo=True,
+        help="Decision taken on this component in the portfolio review. "
+        "It is the decision of the latest completed cycle, by decision "
+        "date. The component can start only when it is Keep or Improve.",
+    )
     logic_line_ids = fields.One2many(
         string="Logic Model",
         comodel_name="portfolio_component.logic_line",
@@ -308,6 +328,31 @@ class PortfolioComponent(models.Model):
             if deadline and record.date_proposal:
                 result = record.date_proposal > deadline
             record.is_late_proposal = result
+
+    @api.depends(
+        "cycle_line_ids.decision",
+        "cycle_line_ids.cycle_id.state",
+        "cycle_line_ids.cycle_id.date_decision",
+    )
+    def _compute_portfolio_decision(self):
+        """Take the decision of the latest completed cycle.
+
+        Only the cycles that are done count. The cycle with the latest
+        decision date wins and, for cycles of the same date, the one
+        created last. A component without a completed cycle has no
+        decision.
+        """
+        for record in self:
+            result = False
+            lines = record.cycle_line_ids.filtered(
+                lambda r: r.cycle_id.state == "done" and r.decision
+            )
+            if lines:
+                latest = max(
+                    lines, key=lambda r: (r.cycle_id.date_decision, r.cycle_id.id)
+                )
+                result = latest.decision
+            record.portfolio_decision = result
 
     @api.depends("work_type")
     def _compute_portfolio_mode(self):
@@ -520,11 +565,33 @@ Solution: Correct the progress code of the component
         self._check_total_milestone_weight("Confirm component", " before confirming")
 
     @ssi_decorator.pre_open_check()
+    def _10_check_cycle_decision(self):
+        """Reject starting a component without a Keep or Improve decision.
+
+        Runs in the ``pre_open_check`` slot, before the milestone check.
+        The decision is the one of the latest completed cycle of the
+        portfolio, so a component without a completed cycle, or whose
+        latest decision is Merge, Defer or Stop, cannot start.
+
+        :raises UserError: when the decision is not Keep or Improve
+        """
+        self.ensure_one()
+        if self.portfolio_decision not in ("keep", "improve"):
+            error_message = """
+Context: Start component
+Database ID: %s
+Problem: The component needs a Keep or Improve decision in a completed cycle.
+Solution: Decide Keep or Improve in a cycle of the portfolio and complete it
+""" % (
+                self.id,
+            )
+            raise UserError(_(error_message))
+
+    @ssi_decorator.pre_open_check()
     def _20_check_milestone_weight(self):
         """Reject starting a milestone based component with wrong weights.
 
-        Runs in the ``pre_open_check`` slot. The ``_10_`` slot before it
-        is left free for the checks of other modules.
+        Runs in the ``pre_open_check`` slot, after the decision check.
         Components that do not use milestones pass.
 
         :raises UserError: when the total weight of the milestones
