@@ -21,7 +21,7 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
-[ssi_portfolio_management](ssi_portfolio_management/) | 14.0.1.0.1 |  | Portfolio Management
+[ssi_portfolio_management](ssi_portfolio_management/) | 14.0.1.1.0 |  | Portfolio Management
 
 [//]: # (end addons)
 
