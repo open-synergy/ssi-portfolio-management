@@ -14,6 +14,28 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_cycle.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Load previous decisions\n"
+"Database ID: %s\n"
+"Problem: Previous decisions can only be loaded into a draft cycle.\n"
+"Solution: Restart the cycle to draft before loading previous decisions\n"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set composition target\n"
+"Database ID: %s\n"
+"Problem: The Run and Improve targets must add up to 100%%.\n"
+"Solution: Change the targets so that they add up to 100%%, or leave both at 0\n"
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__name
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__name
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__name
@@ -91,6 +113,21 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__activity_type_icon
 msgid "Activity Type Icon"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_form
+msgid "Actual"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__actual_improve_percent
+msgid "Actual Improve (%)"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__actual_run_percent
+msgid "Actual Run (%)"
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -379,6 +416,21 @@ msgid "Components that belong to this portfolio."
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_form
+msgid "Composition"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__composition_deviation
+msgid "Composition Deviation (points)"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__composition_tolerance
+msgid "Composition Tolerance (points)"
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_component_view_form
 msgid "Compute Progress"
 msgstr ""
@@ -542,6 +594,14 @@ msgid ""
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__date_next_review
+msgid ""
+"Date on which the next periodic review falls due: the last decision date "
+"plus the review interval. Empty when there is no review interval or no "
+"completed cycle."
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__date_proposal
 msgid "Date on which this component was proposed to the portfolio."
 msgstr ""
@@ -586,6 +646,11 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__cycle_ids
 msgid "Decision cycles of this portfolio."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__date_last_decision
+msgid "Decision date of the latest completed cycle of this portfolio."
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -874,6 +939,18 @@ msgid ""
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__composition_deviation
+msgid ""
+"Largest absolute difference, in percentage points, between the target and "
+"the actual composition. It is 0 when there is no target."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__date_last_decision
+msgid "Last Decision Date"
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio____last_update
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component____last_update
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line____last_update
@@ -936,6 +1013,11 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_cycle_view_form
 msgid "Load Candidates"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_cycle_view_form
+msgid "Load Previous Decisions"
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -1056,6 +1138,11 @@ msgid "Next Approvals"
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__date_next_review
+msgid "Next Review Date"
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component_logic_line__stage__north_star_contribution
 msgid "North Star Contribution"
 msgstr ""
@@ -1106,10 +1193,29 @@ msgid "Number of messages with delivery error"
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__review_interval_months
+msgid ""
+"Number of months between two periodic reviews of the decisions. 0 means the "
+"portfolio has no review schedule."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__composition_tolerance
+msgid ""
+"Number of percentage points that the actual composition may differ from the "
+"target before the portfolio is flagged as off its composition target."
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__message_unread_counter
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__message_unread_counter
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__message_unread_counter
 msgid "Number of unread messages"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__is_composition_off
+msgid "Off Composition Target"
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -1130,6 +1236,11 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__portfolio_id
 msgid "Open portfolio that the decisions of this cycle are about."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_search
+msgid "Open portfolios whose next periodic review is due"
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -1180,6 +1291,11 @@ msgid ""
 "* Automatically follows 'company_id.partner_id'.\n"
 "* Used for reporting/printing documents that require the company-level\n"
 "  partner instead of the responsible user's partner."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_form
+msgid "Periodic Review"
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -1498,6 +1614,16 @@ msgid ""
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_search
+msgid "Review Due"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__review_interval_months
+msgid "Review Interval (months)"
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__reviewer_id
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__reviewer_id
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__reviewer_id
@@ -1559,6 +1685,38 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__work_type__service
 msgid "Service"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__actual_improve_percent
+msgid ""
+"Share of the allocation of the latest completed cycle that goes to Improve "
+"components. Only the lines decided Keep or Improve count. It is 0 when "
+"nothing is allocated."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__actual_run_percent
+msgid ""
+"Share of the allocation of the latest completed cycle that goes to Run "
+"components. Only the lines decided Keep or Improve count. It is 0 when "
+"nothing is allocated."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__target_improve_percent
+msgid ""
+"Share of the allocation that the portfolio aims to spend on the Improve "
+"mode. When a target is set, the Run and Improve targets must add up to 100%."
+" Leave both at 0 for no target."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__target_run_percent
+msgid ""
+"Share of the allocation that the portfolio aims to spend on the Run mode. "
+"When a target is set, the Run and Improve targets must add up to 100%. Leave"
+" both at 0 for no target."
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -1668,6 +1826,21 @@ msgid "Sustained Outcome"
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_form
+msgid "Target"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__target_improve_percent
+msgid "Target Improve (%)"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__target_run_percent
+msgid "Target Run (%)"
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__parent_path
 msgid "Technical path of the portfolio hierarchy."
 msgstr ""
@@ -1704,6 +1877,12 @@ msgstr ""
 msgid ""
 "Ticked when the component was proposed after the intake deadline of its "
 "portfolio."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__is_composition_off
+msgid ""
+"Ticked when the composition deviation is above the composition tolerance."
 msgstr ""
 
 #. module: ssi_portfolio_management
