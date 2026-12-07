@@ -21,6 +21,18 @@ msgid "# Document"
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_cycle_line__envelope_position__above
+msgid "Above Envelope Line"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__envelope_position
+msgid ""
+"Above Envelope Line when the cumulative requested amount fits in the "
+"envelope of the portfolio, Below Envelope Line when it does not."
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_needaction
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_needaction
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_needaction
@@ -176,6 +188,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__message_attachment_count
 msgid "Attachment Count"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_cycle_line__envelope_position__below
+msgid "Below Envelope Line"
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -401,8 +418,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__create_uid
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__create_uid
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__create_uid
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion__create_uid
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__create_uid
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__create_uid
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score__create_uid
 msgid "Created by"
 msgstr ""
 
@@ -411,9 +430,28 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__create_date
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__create_date
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__create_date
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion__create_date
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__create_date
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__create_date
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score__create_date
 msgid "Created on"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score__criterion_id
+msgid "Criterion"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_score__criterion_id
+msgid ""
+"Criterion that the component is scored against. A criterion can be scored "
+"only once for a line."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__amount_cumulative
+msgid "Cumulative Requested"
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -436,6 +474,7 @@ msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__cycle_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score__cycle_id
 msgid "Cycle"
 msgstr ""
 
@@ -453,6 +492,11 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__cycle_id
 msgid "Cycle that this decision belongs to."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_score__cycle_id
+msgid "Cycle that this score belongs to. It follows the line."
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -530,6 +574,11 @@ msgid "Decision History"
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score__line_id
+msgid "Decision Line"
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__decision_note
 msgid "Decision Note"
 msgstr ""
@@ -597,6 +646,7 @@ msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__description
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion__description
 msgid "Description"
 msgstr ""
 
@@ -605,8 +655,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__display_name
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__display_name
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion__display_name
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__display_name
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -638,6 +690,11 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__amount_envelope
 msgid "Envelope"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__envelope_position
+msgid "Envelope Position"
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -724,6 +781,11 @@ msgid ""
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_criterion__description
+msgid "How a component is scored against this criterion."
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__progress_method
 msgid ""
 "How the progress is determined: Manual = entered by hand, Milestones = "
@@ -736,8 +798,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__id
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__id
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion__id
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__id
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score__id
 msgid "ID"
 msgstr ""
 
@@ -814,8 +878,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component____last_update
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line____last_update
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion____last_update
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle____last_update
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score____last_update
 msgid "Last Modified on"
 msgstr ""
 
@@ -824,8 +890,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__write_uid
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__write_uid
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__write_uid
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion__write_uid
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__write_uid
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__write_uid
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score__write_uid
 msgid "Last Updated by"
 msgstr ""
 
@@ -834,8 +902,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__write_date
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__write_date
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__write_date
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion__write_date
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__write_date
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__write_date
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score__write_date
 msgid "Last Updated on"
 msgstr ""
 
@@ -859,8 +929,18 @@ msgid "Late Proposals"
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_score__line_id
+msgid "Line of the cycle that this score belongs to."
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_cycle_view_form
 msgid "Load Candidates"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_cycle_view_form
+msgid "Load Scores"
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -936,6 +1016,7 @@ msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__name
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion__name
 msgid "Name"
 msgstr ""
 
@@ -1052,6 +1133,11 @@ msgid "Open portfolio that the decisions of this cycle are about."
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_criterion__sequence
+msgid "Order of the criterion inside the portfolio."
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_logic_line__sequence
 msgid "Order of the line inside the logic model of the component."
 msgstr ""
@@ -1111,6 +1197,7 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model,name:ssi_portfolio_management.model_portfolio
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__portfolio_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion__portfolio_id
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__portfolio_id
 #: model:ir.module.category,name:ssi_portfolio_management.portfolio_data_ownership_module_category
 #: model:ir.module.category,name:ssi_portfolio_management.portfolio_workflow_module_category
@@ -1118,6 +1205,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_component_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_cycle_view_search
 msgid "Portfolio"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model,name:ssi_portfolio_management.model_portfolio_criterion
+msgid "Portfolio - Scoring Criterion"
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -1154,6 +1246,11 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model,name:ssi_portfolio_management.model_portfolio_cycle_line
 msgid "Portfolio Cycle - Decision Line"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model,name:ssi_portfolio_management.model_portfolio_cycle_score
+msgid "Portfolio Cycle - Score"
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -1209,6 +1306,11 @@ msgid "Portfolio that this component belongs to."
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_criterion__portfolio_id
+msgid "Portfolio that this criterion belongs to."
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model:ir.actions.act_window,name:ssi_portfolio_management.portfolio_action
 #: model:ir.ui.menu,name:ssi_portfolio_management.portfolio_menu
 msgid "Portfolios"
@@ -1217,6 +1319,13 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__child_ids
 msgid "Portfolios that are contained in this portfolio."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__rank
+msgid ""
+"Position of the component in the cycle, from the highest total score. A tie "
+"goes to the smaller requested amount."
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -1297,6 +1406,11 @@ msgid ""
 "Python code that assigns the progress to ``result``. Used when the progress "
 "method is Python Code. Available variables: ``document`` (this component), "
 "``env``, ``time``, ``datetime`` and ``dateutil``."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__rank
+msgid "Rank"
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -1404,8 +1518,41 @@ msgid ""
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score__score
+msgid "Score"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_score__score
+msgid "Score of the component for the criterion, from 0 to 100."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__score_ids
+msgid "Scores"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__score_ids
+msgid "Scores of the component, one for each criterion of the portfolio."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__scoring_line_ids
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_cycle_view_form
+msgid "Scoring"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__criterion_ids
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management.portfolio_view_form
+msgid "Scoring Criteria"
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_logic_line__sequence
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__sequence
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion__sequence
 msgid "Sequence"
 msgstr ""
 
@@ -1422,8 +1569,20 @@ msgid ""
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_criterion__weight
+msgid ""
+"Share of the total score that this criterion carries. The weights of the "
+"criteria must add up to 100% before the portfolio can be confirmed."
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_milestone__name
 msgid "Short description of the milestone."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_criterion__name
+msgid "Short name of the criterion."
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -1527,6 +1686,14 @@ msgid ""
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__scoring_line_ids
+msgid ""
+"The same lines as the decisions, shown in the order of their rank with the "
+"total score and the position against the envelope line. The score of each "
+"criterion is entered on the line."
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_milestone__is_done
 msgid "Tick when the milestone has been completed."
 msgstr ""
@@ -1550,6 +1717,11 @@ msgid "Title"
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__score_total
+msgid "Total Score"
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__amount_allocated
 msgid ""
 "Total amount allocated to the components in this cycle. It cannot exceed the"
@@ -1559,6 +1731,13 @@ msgstr ""
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__amount_child_envelope
 msgid "Total envelope of the non-cancelled sub-portfolios."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__amount_cumulative
+msgid ""
+"Total of the requested amounts of this component and of the components that "
+"rank above it."
 msgstr ""
 
 #. module: ssi_portfolio_management
@@ -1663,7 +1842,30 @@ msgstr ""
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component_milestone__weight
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_criterion__weight
+#: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score__weight
 msgid "Weight (%)"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_score__weight
+msgid "Weight of the criterion in the total score."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__criterion_ids
+msgid ""
+"Weighted criteria that the components are scored against in the decision "
+"cycles. They can be changed only while the portfolio is a draft, and when "
+"there are any their weights must add up to 100% before the portfolio is "
+"confirmed."
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__score_total
+msgid ""
+"Weighted score of the component: the total of every score multiplied by the "
+"weight of its criterion."
 msgstr ""
 
 #. module: ssi_portfolio_management
