@@ -225,6 +225,48 @@ odoo.define("ssi_portfolio_management.portfolio_cycle_tour", function (require) 
         ])
     );
 
+    // IK: docs/portfolio_cycle/17-load-previous-decisions.md
+    tour.register(
+        "ssi_portfolio_management_portfolio_cycle_load_previous_decisions",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(openCycleList(), openRowByTitle("Tour Cycle Rebalance"), [
+            // Flow 3 -- On the Decisions tab, click Load Previous Decisions.
+            {
+                content: "Open the Decisions tab",
+                trigger: ".o_notebook .nav-link:contains(Decisions)",
+                extra_trigger: ".o_form_view",
+            },
+            {
+                content: "Click the Load Previous Decisions button",
+                trigger: "button[name='action_load_previous_decisions']",
+                extra_trigger: ".o_notebook .nav-link.active:contains(Decisions)",
+            },
+            // Post-Condition -- the button is a type="object" call inside
+            // the sheet, so it is never disabled; the gate is the data
+            // delta instead: the component title is never on this form
+            // before the button is clicked.
+            {
+                content: "The decision of the earlier cycle is loaded as a line",
+                trigger:
+                    ".tab-pane.active .o_data_row:contains(Tour Cycle Previous Component)",
+                run: function () {
+                    // Assertion only.
+                },
+            },
+            {
+                content: "Status is still Draft",
+                trigger:
+                    ".o_statusbar_status .o_arrow_button[data-value='draft'].btn-primary",
+                run: function () {
+                    // Assertion only.
+                },
+            },
+        ])
+    );
+
     // IK: docs/portfolio_cycle/16-score-components.md
     tour.register(
         "ssi_portfolio_management_portfolio_cycle_score_components",

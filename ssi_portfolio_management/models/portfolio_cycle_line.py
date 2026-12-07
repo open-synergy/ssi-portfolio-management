@@ -202,6 +202,39 @@ class PortfolioCycleLine(models.Model):
                 result = "above"
             record.envelope_position = result
 
+    def _prepare_copy_to_review_cycle(self, criteria):
+        """Prepare the values of a copy of this line in a review cycle.
+
+        The decision, the amounts and the reason are copied. The scores
+        follow the criteria given: the score of a criterion is copied
+        from this line, and a criterion that this line did not score
+        gets 0.
+
+        :param criteria: ``portfolio.criterion`` recordset of the
+            portfolio, the criteria the new line is scored against
+        :return: dict of values of the new ``portfolio_cycle.line``
+        """
+        self.ensure_one()
+        scores = {score.criterion_id.id: score.score for score in self.score_ids}
+        return {
+            "component_id": self.component_id.id,
+            "decision": self.decision,
+            "amount_requested": self.amount_requested,
+            "amount_allocated": self.amount_allocated,
+            "reason": self.reason,
+            "score_ids": [
+                (
+                    0,
+                    0,
+                    {
+                        "criterion_id": criterion.id,
+                        "score": scores.get(criterion.id, 0.0),
+                    },
+                )
+                for criterion in criteria
+            ],
+        }
+
     @api.model_create_multi
     def create(self, vals_list):
         """Create lines, only in cycles that are still drafts.

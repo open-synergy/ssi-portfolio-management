@@ -1,0 +1,650 @@
+setup:
+  steps:
+    - step: "Create validator user"
+      action: "create"
+      model: "res.users"
+      save_as: "validator"
+      values:
+        name: "Portfolio Composition Validator"
+        login: "EVAL: 'val%s' % datetime.now().strftime('%H%M%S%f')"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_portfolio_management.portfolio_validator_group",
+                "REF: ssi_portfolio_management.portfolio_component_validator_group",
+                "REF: ssi_portfolio_management.portfolio_cycle_validator_group",
+              ],
+            ]
+    - step: "Create the portfolio with a composition target"
+      action: "create"
+      model: "portfolio"
+      save_as: "portfolio_open"
+      as_user: "validator"
+      values:
+        title: "Composition portfolio"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+        amount_envelope: 100.0
+        target_run_percent: 60.0
+        target_improve_percent: 40.0
+        review_interval_months: 6
+    - step: "Create the criterion"
+      action: "create"
+      model: "portfolio.criterion"
+      save_as: "crit"
+      as_user: "validator"
+      values:
+        portfolio_id: "REC: portfolio_open.id"
+        name: "Strategic fit"
+        weight: 100.0
+    - step: "Start the portfolio"
+      action: "call"
+      target: "portfolio_open"
+      method: "action_open"
+      as_user: "validator"
+      context:
+        bypass_policy_check: true
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create the Run component"
+      action: "create"
+      model: "portfolio_component"
+      save_as: "comp_run"
+      as_user: "validator"
+      values:
+        title: "Run component"
+        portfolio_id: "REC: portfolio_open.id"
+        work_type: "service"
+        progress_method: "manual"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Create the Improve component"
+      action: "create"
+      model: "portfolio_component"
+      save_as: "comp_imp"
+      as_user: "validator"
+      values:
+        title: "Improve component"
+        portfolio_id: "REC: portfolio_open.id"
+        work_type: "project"
+        progress_method: "manual"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Create the component that will be stopped"
+      action: "create"
+      model: "portfolio_component"
+      save_as: "comp_gone"
+      as_user: "validator"
+      values:
+        title: "Stopped component"
+        portfolio_id: "REC: portfolio_open.id"
+        work_type: "project"
+        progress_method: "manual"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+
+scenarios:
+  - name: "The composition follows the latest completed cycle"
+    steps:
+      - step: "Without a completed cycle nothing is allocated"
+        action: "assert"
+        target: "portfolio_open"
+        refresh: true
+        asserts:
+          actual_run_percent:
+            type: "value"
+            expected: 0.0
+          actual_improve_percent:
+            type: "value"
+            expected: 0.0
+          composition_deviation:
+            type: "value"
+            expected: 60.0
+          is_composition_off:
+            type: "value"
+            expected: true
+          date_last_decision:
+            type: "value"
+            operator: "is_falsy"
+          date_next_review:
+            type: "value"
+            operator: "is_falsy"
+      - step: "Create the first cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc1"
+        as_user: "validator"
+        values:
+          title: "First cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-01-15
+      - step: "Keep the Run component with 40"
+        action: "create"
+        model: "portfolio_cycle.line"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp_run.id"
+          decision: "keep"
+          amount_allocated: 40.0
+      - step: "Improve the Improve component with 40"
+        action: "create"
+        model: "portfolio_cycle.line"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp_imp.id"
+          decision: "improve"
+          amount_allocated: 40.0
+      - step: "Stop the third component, its allocation is not counted"
+        action: "create"
+        model: "portfolio_cycle.line"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp_gone.id"
+          decision: "stop"
+          amount_allocated: 20.0
+      - step: "A cycle that is not completed does not count"
+        action: "assert"
+        target: "portfolio_open"
+        refresh: true
+        asserts:
+          actual_run_percent:
+            type: "value"
+            expected: 0.0
+          date_last_decision:
+            type: "value"
+            operator: "is_falsy"
+      - step: "Complete the first cycle"
+        action: "call"
+        target: "cyc1"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "The composition is 50/50 and off the 60/40 target"
+        action: "assert"
+        target: "portfolio_open"
+        refresh: true
+        asserts:
+          actual_run_percent:
+            type: "value"
+            expected: 50.0
+          actual_improve_percent:
+            type: "value"
+            expected: 50.0
+          composition_deviation:
+            type: "value"
+            expected: 10.0
+          is_composition_off:
+            type: "value"
+            expected: true
+          date_last_decision:
+            type: "value"
+            expected: "EVAL: date(2026, 1, 15)"
+          date_next_review:
+            type: "value"
+            expected: "EVAL: date(2026, 7, 15)"
+      - step: "A deviation equal to the tolerance is not off"
+        action: "write"
+        target: "portfolio_open"
+        as_user: "validator"
+        values:
+          composition_tolerance: 10.0
+      - step: "The portfolio is within the tolerance"
+        action: "assert"
+        target: "portfolio_open"
+        refresh: true
+        asserts:
+          is_composition_off:
+            type: "value"
+            expected: false
+      - step: "The review due search finds the portfolio after its date"
+        action: "search"
+        model: "portfolio"
+        domain:
+          - ["id", "=", "REC: portfolio_open.id"]
+          - ["state", "=", "open"]
+          - ["date_next_review", "<=", "2026-07-15"]
+        save_as: "due_found"
+        expect_count: 1
+        as_user: "validator"
+      - step: "The review due search leaves the portfolio before its date"
+        action: "search"
+        model: "portfolio"
+        domain:
+          - ["id", "=", "REC: portfolio_open.id"]
+          - ["state", "=", "open"]
+          - ["date_next_review", "<=", "2026-07-14"]
+        save_as: "due_not_found"
+        expect_count: 0
+        as_user: "validator"
+      - step: "Create the second cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc2"
+        as_user: "validator"
+        values:
+          title: "Second cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "review"
+          date_decision: 2026-03-01
+      - step: "Keep the Run component with 60"
+        action: "create"
+        model: "portfolio_cycle.line"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc2.id"
+          component_id: "REC: comp_run.id"
+          decision: "keep"
+          amount_allocated: 60.0
+      - step: "Improve the Improve component with 40"
+        action: "create"
+        model: "portfolio_cycle.line"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc2.id"
+          component_id: "REC: comp_imp.id"
+          decision: "improve"
+          amount_allocated: 40.0
+      - step: "Complete the second cycle"
+        action: "call"
+        target: "cyc2"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "The composition now matches the target"
+        action: "assert"
+        target: "portfolio_open"
+        refresh: true
+        asserts:
+          actual_run_percent:
+            type: "value"
+            expected: 60.0
+          actual_improve_percent:
+            type: "value"
+            expected: 40.0
+          composition_deviation:
+            type: "value"
+            expected: 0.0
+          is_composition_off:
+            type: "value"
+            expected: false
+          date_last_decision:
+            type: "value"
+            expected: "EVAL: date(2026, 3, 1)"
+          date_next_review:
+            type: "value"
+            expected: "EVAL: date(2026, 9, 1)"
+
+  - name: "Without a review interval there is no review date"
+    steps:
+      - step: "Create the cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc1"
+        as_user: "validator"
+        values:
+          title: "Only cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-02-10
+      - step: "Add the decision line"
+        action: "create"
+        model: "portfolio_cycle.line"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp_run.id"
+          decision: "keep"
+          amount_allocated: 10.0
+      - step: "Complete the cycle"
+        action: "call"
+        target: "cyc1"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "The review date follows the interval"
+        action: "assert"
+        target: "portfolio_open"
+        refresh: true
+        asserts:
+          date_next_review:
+            type: "value"
+            expected: "EVAL: date(2026, 8, 10)"
+      - step: "Remove the review interval"
+        action: "write"
+        target: "portfolio_open"
+        as_user: "validator"
+        values:
+          review_interval_months: 0
+      - step: "There is no review date but the last decision stays"
+        action: "assert"
+        target: "portfolio_open"
+        refresh: true
+        asserts:
+          date_next_review:
+            type: "value"
+            operator: "is_falsy"
+          date_last_decision:
+            type: "value"
+            expected: "EVAL: date(2026, 2, 10)"
+
+  - name: "The composition target must add up to 100 or stay empty"
+    steps:
+      - step: "A target of 70 and 20 is rejected on create"
+        action: "create"
+        model: "portfolio"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must add up to 100"
+        values:
+          title: "Wrong target"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          target_run_percent: 70.0
+          target_improve_percent: 20.0
+      - step: "A target of 70 and 20 is rejected on write"
+        action: "write"
+        target: "portfolio_open"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must add up to 100"
+        values:
+          target_run_percent: 70.0
+          target_improve_percent: 20.0
+      - step: "A target outside 0 and 100 is rejected"
+        action: "write"
+        target: "portfolio_open"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must add up to 100"
+        values:
+          target_run_percent: 120.0
+          target_improve_percent: -20.0
+      - step: "A target of 100 and 0 is accepted"
+        action: "write"
+        target: "portfolio_open"
+        as_user: "validator"
+        values:
+          target_run_percent: 100.0
+          target_improve_percent: 0.0
+      - step: "An empty target is accepted and holds nothing back"
+        action: "write"
+        target: "portfolio_open"
+        as_user: "validator"
+        values:
+          target_run_percent: 0.0
+          target_improve_percent: 0.0
+      - step: "Without a target there is no deviation"
+        action: "assert"
+        target: "portfolio_open"
+        refresh: true
+        asserts:
+          composition_deviation:
+            type: "value"
+            expected: 0.0
+          is_composition_off:
+            type: "value"
+            expected: false
+
+  - name: "A review cycle loads the latest decisions and the old cycle stays"
+    steps:
+      - step: "Create the first cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc1"
+        as_user: "validator"
+        values:
+          title: "First cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-01-15
+      - step: "Keep the Run component, scored 80"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "old_run"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp_run.id"
+          decision: "keep"
+          amount_requested: 50.0
+          amount_allocated: 40.0
+          reason: "On plan"
+          score_ids:
+            - [0, 0, {criterion_id: "REC: crit.id", score: 80.0}]
+      - step: "Improve the Improve component, not scored"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "old_imp"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp_imp.id"
+          decision: "improve"
+          amount_requested: 45.0
+          amount_allocated: 40.0
+      - step: "Stop the third component"
+        action: "create"
+        model: "portfolio_cycle.line"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp_gone.id"
+          decision: "stop"
+      - step: "Complete the first cycle"
+        action: "call"
+        target: "cyc1"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Cancel the third component"
+        action: "call"
+        target: "comp_gone"
+        method: "action_cancel"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+      - step: "Create the review cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "rev"
+        as_user: "validator"
+        values:
+          title: "Review cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "review"
+          date_decision: 2026-09-01
+      - step: "Load the previous decisions"
+        action: "call"
+        target: "rev"
+        method: "action_load_previous_decisions"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+      - step: "Find the copied line of the Run component"
+        action: "search"
+        model: "portfolio_cycle.line"
+        domain:
+          - ["cycle_id", "=", "REC: rev.id"]
+          - ["component_id", "=", "REC: comp_run.id"]
+        save_as: "new_run"
+        expect_count: 1
+        as_user: "validator"
+      - step: "The decision, amounts and reason are copied"
+        action: "assert"
+        target: "new_run"
+        refresh: true
+        asserts:
+          decision:
+            type: "value"
+            expected: "keep"
+          amount_requested:
+            type: "value"
+            expected: 50.0
+          amount_allocated:
+            type: "value"
+            expected: 40.0
+          reason:
+            type: "value"
+            expected: "On plan"
+          score_total:
+            type: "value"
+            expected: 80.0
+      - step: "Find the copied line of the Improve component"
+        action: "search"
+        model: "portfolio_cycle.line"
+        domain:
+          - ["cycle_id", "=", "REC: rev.id"]
+          - ["component_id", "=", "REC: comp_imp.id"]
+        save_as: "new_imp"
+        expect_count: 1
+        as_user: "validator"
+      - step: "A criterion that was not scored starts at 0"
+        action: "assert"
+        target: "new_imp"
+        refresh: true
+        asserts:
+          decision:
+            type: "value"
+            expected: "improve"
+          score_total:
+            type: "value"
+            expected: 0.0
+          score_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "Load the previous decisions again"
+        action: "call"
+        target: "rev"
+        method: "action_load_previous_decisions"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+      - step: "Change a copied decision"
+        action: "write"
+        target: "new_run"
+        as_user: "validator"
+        values:
+          decision: "defer"
+      - step: "The earlier cycle keeps its decision"
+        action: "assert"
+        target: "old_run"
+        refresh: true
+        asserts:
+          decision:
+            type: "value"
+            expected: "keep"
+      - step: "The earlier cycle keeps its lines"
+        action: "assert"
+        target: "cyc1"
+        refresh: true
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+          state:
+            type: "value"
+            expected: "done"
+
+  - name: "Loading previous decisions needs a draft cycle"
+    steps:
+      - step: "A portfolio without a completed cycle has nothing to load"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "rev"
+        as_user: "validator"
+        values:
+          title: "Review cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "review"
+          date_decision: 2026-09-01
+      - step: "Load the previous decisions without a completed cycle"
+        action: "call"
+        target: "rev"
+        method: "action_load_previous_decisions"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 0
+      - step: "Add a decision line"
+        action: "create"
+        model: "portfolio_cycle.line"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: rev.id"
+          component_id: "REC: comp_run.id"
+          decision: "keep"
+      - step: "Complete the review cycle"
+        action: "call"
+        target: "rev"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "A cycle that is not a draft cannot load decisions"
+        action: "call"
+        target: "rev"
+        method: "action_load_previous_decisions"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "can only be loaded into a draft cycle"

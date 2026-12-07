@@ -69,6 +69,21 @@ alive, together with their milestones and logic lines, as new draft
 components. Components that were already copied are skipped, so the button can
 be pressed again safely.
 
+A portfolio also holds the composition it aims at. The target says which share
+of the allocation should go to Run work and which to Improve work, and the two
+shares must add up to 100. The actual composition is taken from the latest
+completed decision cycle: the allocation of the lines decided keep or improve
+is split by the portfolio mode of their components, and a portfolio is flagged
+as off its composition target when the largest gap between the target and the
+actual share is above the tolerance. A review interval gives the periodic
+review of the decisions a schedule: the next review date is the date of the
+latest completed cycle plus the interval, and the Review Due filter lists the
+open portfolios whose review has come. A decision cycle of the review type can
+then be started from the latest decisions with the Load Previous Decisions
+button, which copies the decisions, the amounts, the reasons and the scores of
+the components that are still alive and leaves the earlier cycle untouched, so
+that only the changes of the rebalancing have to be entered.
+
 This module does not depend on the strategic management modules. The link to
 strategy plans is provided by a separate glue module.
 
@@ -91,6 +106,7 @@ Portfolio
 * `Reload Template Policy <docs/portfolio/15-reload-policy-template.html>`_
 * `Copy Run Components <docs/portfolio/16-copy-run-component.html>`_
 * `Set Scoring Criteria <docs/portfolio/17-set-scoring-criteria.html>`_
+* `Set Composition Target <docs/portfolio/18-set-composition-target.html>`_
 
 Portfolio Decision Cycle
 ------------------------
@@ -106,6 +122,7 @@ Portfolio Decision Cycle
 * `Restart Approval Process <docs/portfolio_cycle/14-restart-approval.html>`_
 * `Reload Template Policy <docs/portfolio_cycle/15-reload-policy-template.html>`_
 * `Score Components <docs/portfolio_cycle/16-score-components.html>`_
+* `Load Previous Decisions into Review Cycle <docs/portfolio_cycle/17-load-previous-decisions.html>`_
 
 Portfolio Component
 -------------------

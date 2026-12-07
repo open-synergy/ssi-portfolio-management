@@ -4,6 +4,7 @@
 
 from . import (  # noqa: F401
     test_portfolio,
+    test_portfolio_composition,
     test_portfolio_component,
     test_portfolio_cycle,
     test_portfolio_scoring,

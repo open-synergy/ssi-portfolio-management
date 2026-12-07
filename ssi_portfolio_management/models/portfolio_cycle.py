@@ -13,7 +13,9 @@ class PortfolioCycle(models.Model):
     """Represents one decision cycle of a portfolio.
 
     A cycle is a round in which decisions are taken on the components of
-    a portfolio: a regular cycle or a periodic review (rebalancing). Each
+    a portfolio: a regular cycle or a periodic review (rebalancing). A
+    review cycle can start from the decisions of the latest completed
+    cycle, so that only the changes have to be entered. Each
     line of the cycle carries the decision (keep, improve, merge, defer
     or stop) taken on one component, with the amount requested and the
     amount allocated to it. The cycle is the history of the decisions: a
@@ -201,6 +203,54 @@ class PortfolioCycle(models.Model):
             ]
             if lines:
                 record.write({"line_ids": lines})
+
+    def action_load_previous_decisions(self):
+        """Copy the decisions of the latest completed cycle into this one.
+
+        Every line of the latest completed cycle of the portfolio whose
+        component is not cancelled, terminated or done and that has no
+        line in this cycle yet becomes a new line. The decision, the
+        requested amount, the allocated amount and the reason are copied,
+        and so are the scores of the criteria of the portfolio, a
+        criterion that was not scored getting 0. The lines that already
+        exist are kept untouched, so the button can be pressed again, and
+        the earlier cycle is never changed.
+
+        :raises UserError: when the cycle is not a draft
+        """
+        for record in self:
+            record._check_load_previous_decisions_allowed()
+            previous = record.portfolio_id._get_latest_done_cycle()
+            listed = record.line_ids.mapped("component_id")
+            criteria = record.portfolio_id.sudo().criterion_ids
+            lines = [
+                (0, 0, line._prepare_copy_to_review_cycle(criteria))
+                for line in previous.line_ids
+                if line.component_id.state not in ("cancel", "terminate", "done")
+                and line.component_id not in listed
+            ]
+            if lines:
+                record.write({"line_ids": lines})
+
+    def _check_load_previous_decisions_allowed(self):
+        """Reject loading decisions into a cycle that is not a draft.
+
+        :raises UserError: when the cycle is not a draft
+        """
+        self.ensure_one()
+        if self.state != "draft":
+            error_message = (
+                _(
+                    """
+Context: Load previous decisions
+Database ID: %s
+Problem: Previous decisions can only be loaded into a draft cycle.
+Solution: Restart the cycle to draft before loading previous decisions
+"""
+                )
+                % (self.id,)
+            )
+            raise UserError(error_message)
 
     def action_load_scores(self):
         """Add the scores that the lines of the cycle are still missing.
