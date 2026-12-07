@@ -1,0 +1,469 @@
+setup:
+  steps:
+    - step: "Create the partner of the operating unit A"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_a"
+      values:
+        name: "EVAL: 'Portfolio OU A %s' % datetime.now().strftime('%H%M%S%f')"
+    - step: "Create the partner of the operating unit B"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_b"
+      values:
+        name: "EVAL: 'Portfolio OU B %s' % datetime.now().strftime('%H%M%S%f')"
+    - step: "Create the operating unit A"
+      action: "create"
+      model: "operating.unit"
+      save_as: "ou_a"
+      values:
+        name: "EVAL: 'Portfolio Unit A %s' % datetime.now().strftime('%H%M%S%f')"
+        code: "EVAL: 'PA%s' % datetime.now().strftime('%H%M%S%f')"
+        company_id: "REF: base.main_company"
+        partner_id: "REC: partner_a.id"
+    - step: "Create the operating unit B"
+      action: "create"
+      model: "operating.unit"
+      save_as: "ou_b"
+      values:
+        name: "EVAL: 'Portfolio Unit B %s' % datetime.now().strftime('%H%M%S%f')"
+        code: "EVAL: 'PB%s' % datetime.now().strftime('%H%M%S%f')"
+        company_id: "REF: base.main_company"
+        partner_id: "REC: partner_b.id"
+    - step: "Create the validator whose default operating unit is B"
+      action: "create"
+      model: "res.users"
+      save_as: "validator"
+      values:
+        name: "Portfolio Operating Unit Validator"
+        login: "EVAL: 'val%s' % datetime.now().strftime('%H%M%S%f')"
+        company_id: "REF: base.main_company"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: operating_unit.group_multi_operating_unit",
+                "REF: ssi_portfolio_management.portfolio_validator_group",
+                "REF: ssi_portfolio_management.portfolio_component_validator_group",
+              ],
+            ]
+        assigned_operating_unit_ids:
+          - [6, 0, ["REC: ou_a.id", "REC: ou_b.id"]]
+        default_operating_unit_id: "REC: ou_b.id"
+    - step: "Create the user of the operating unit group, assigned to A"
+      action: "create"
+      model: "res.users"
+      save_as: "ou_user"
+      values:
+        name: "Portfolio Operating Unit User"
+        login: "EVAL: 'ouu%s' % datetime.now().strftime('%H%M%S%f')"
+        company_id: "REF: base.main_company"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_portfolio_management_operating_unit.portfolio_ou_group",
+                "REF:
+                ssi_portfolio_management_operating_unit.portfolio_component_ou_group",
+              ],
+            ]
+        assigned_operating_unit_ids:
+          - [6, 0, ["REC: ou_a.id"]]
+        default_operating_unit_id: "REC: ou_a.id"
+
+scenarios:
+  - name: "Portfolio takes the operating unit of the user unless given"
+    steps:
+      - step: "Create a portfolio without an operating unit"
+        action: "create"
+        model: "portfolio"
+        save_as: "pf_default"
+        as_user: "validator"
+        values:
+          title: "Default unit portfolio"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "The portfolio takes the default operating unit of the user"
+        action: "assert"
+        target: "pf_default"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_b"
+      - step: "Create a portfolio of the operating unit A"
+        action: "create"
+        model: "portfolio"
+        save_as: "pf_a"
+        as_user: "validator"
+        values:
+          title: "Unit A portfolio"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_a.id"
+      - step: "The given operating unit is kept"
+        action: "assert"
+        target: "pf_a"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_a"
+      - step: "Create a sub-portfolio of another operating unit"
+        action: "create"
+        model: "portfolio"
+        save_as: "pf_sub"
+        as_user: "validator"
+        values:
+          title: "Unit B sub-portfolio"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          parent_id: "REC: pf_a.id"
+          operating_unit_id: "REC: ou_b.id"
+      - step: "The sub-portfolio keeps its own operating unit"
+        action: "assert"
+        target: "pf_sub"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_b"
+          parent_id:
+            type: "m2o"
+            expected: "REC: pf_a"
+
+  - name: "Component takes the operating unit of its portfolio"
+    steps:
+      - step: "Create a portfolio of the operating unit A"
+        action: "create"
+        model: "portfolio"
+        save_as: "pf_a"
+        as_user: "validator"
+        values:
+          title: "Component unit A portfolio"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_a.id"
+      - step: "Create a component without an operating unit"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "comp"
+        as_user: "validator"
+        values:
+          title: "Inherited unit component"
+          portfolio_id: "REC: pf_a.id"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "The component takes A, not the default unit B of the user"
+        action: "assert"
+        target: "comp"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_a"
+      - step: "Create a component and clear its operating unit"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "comp_empty"
+        as_user: "validator"
+        values:
+          title: "Empty unit component"
+          portfolio_id: "REC: pf_a.id"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: false
+      - step: "A component without an operating unit is accepted"
+        action: "assert"
+        target: "comp_empty"
+        asserts:
+          operating_unit_id:
+            type: "value"
+            operator: "is_falsy"
+      - step: "Create a portfolio without an operating unit"
+        action: "create"
+        model: "portfolio"
+        save_as: "pf_none"
+        as_user: "validator"
+        values:
+          title: "Component no unit portfolio"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: false
+      - step: "Create a component of the operating unit B in it"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "comp_free"
+        as_user: "validator"
+        values:
+          title: "Free unit component"
+          portfolio_id: "REC: pf_none.id"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_b.id"
+      - step: "A portfolio without an operating unit does not restrict it"
+        action: "assert"
+        target: "comp_free"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_b"
+      - step: "Selecting the portfolio on the form fills the operating unit"
+        action: "form"
+        model: "portfolio_component"
+        as_user: "validator"
+        save: false
+        values:
+          portfolio_id: "REC: pf_a"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_a"
+
+  - name: "Component of another operating unit than its portfolio is rejected"
+    steps:
+      - step: "Create a portfolio of the operating unit A"
+        action: "create"
+        model: "portfolio"
+        save_as: "pf_a"
+        as_user: "validator"
+        values:
+          title: "Rejected unit A portfolio"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_a.id"
+      - step: "Create a portfolio of the operating unit B"
+        action: "create"
+        model: "portfolio"
+        save_as: "pf_b"
+        as_user: "validator"
+        values:
+          title: "Rejected unit B portfolio"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_b.id"
+      - step: "A component of the unit B cannot be created in the unit A"
+        action: "create"
+        model: "portfolio_component"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must be the operating unit of its portfolio"
+        values:
+          title: "Rejected component"
+          portfolio_id: "REC: pf_a.id"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_b.id"
+      - step: "Create a component of the portfolio A"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "comp"
+        as_user: "validator"
+        values:
+          title: "Accepted component"
+          portfolio_id: "REC: pf_a.id"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "The operating unit cannot be changed to B"
+        action: "write"
+        target: "comp"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must be the operating unit of its portfolio"
+        values:
+          operating_unit_id: "REC: ou_b.id"
+      - step: "The portfolio cannot be changed to one of the unit B"
+        action: "write"
+        target: "comp"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must be the operating unit of its portfolio"
+        values:
+          portfolio_id: "REC: pf_b.id"
+      - step: "The same operating unit can be written again"
+        action: "write"
+        target: "comp"
+        as_user: "validator"
+        values:
+          operating_unit_id: "REC: ou_a.id"
+      - step: "The operating unit is still A"
+        action: "assert"
+        target: "comp"
+        refresh: true
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_a"
+
+  - name: "Copy Run components take the operating unit of the next portfolio"
+    steps:
+      - step: "Create the previous portfolio of the operating unit A"
+        action: "create"
+        model: "portfolio"
+        save_as: "pf_prev"
+        as_user: "validator"
+        values:
+          title: "Previous unit A portfolio"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_a.id"
+      - step: "Create a service of the previous portfolio"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "svc"
+        as_user: "validator"
+        values:
+          title: "Run service of the unit A"
+          portfolio_id: "REC: pf_prev.id"
+          work_type: "service"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "The service belongs to the operating unit A"
+        action: "assert"
+        target: "svc"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_a"
+      - step: "Create the next portfolio of the operating unit B"
+        action: "create"
+        model: "portfolio"
+        save_as: "pf_next"
+        as_user: "validator"
+        values:
+          title: "Next unit B portfolio"
+          date_start: 2027-01-01
+          date_end: 2027-12-31
+          operating_unit_id: "REC: ou_b.id"
+          previous_portfolio_id: "REC: pf_prev.id"
+      - step: "Copy the Run components"
+        action: "call"
+        target: "pf_next"
+        method: "action_copy_run_component"
+        as_user: "validator"
+      - step: "Find the copy of the service"
+        action: "search"
+        model: "portfolio_component"
+        domain:
+          - ["copied_from_id", "=", "REC: svc.id"]
+        save_as: "svc_copy"
+        expect_count: 1
+        as_user: "validator"
+      - step: "The copy takes the operating unit B of the next portfolio"
+        action: "assert"
+        target: "svc_copy"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_b"
+          portfolio_id:
+            type: "m2o"
+            expected: "REC: pf_next"
+      - step: "The source keeps the operating unit A"
+        action: "assert"
+        target: "svc"
+        refresh: true
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_a"
+
+  - name: "Users of the operating unit group see their operating unit only"
+    steps:
+      - step: "Create a portfolio of the operating unit A"
+        action: "create"
+        model: "portfolio"
+        save_as: "pf_a"
+        as_user: "validator"
+        values:
+          title: "OU Scope Alpha"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_a.id"
+      - step: "Create a portfolio of the operating unit B"
+        action: "create"
+        model: "portfolio"
+        save_as: "pf_b"
+        as_user: "validator"
+        values:
+          title: "OU Scope Beta"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          operating_unit_id: "REC: ou_b.id"
+      - step: "Create a component of the portfolio A"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "comp_a"
+        as_user: "validator"
+        values:
+          title: "OU Scope Component Alpha"
+          portfolio_id: "REC: pf_a.id"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Create a component of the portfolio B"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "comp_b"
+        as_user: "validator"
+        values:
+          title: "OU Scope Component Beta"
+          portfolio_id: "REC: pf_b.id"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "The user finds only the portfolio of the unit A"
+        action: "search"
+        model: "portfolio"
+        domain:
+          - ["title", "like", "OU Scope"]
+        save_as: "seen_portfolio"
+        expect_count: 1
+        as_user: "ou_user"
+      - step: "The portfolio found is the one of the unit A"
+        action: "assert"
+        target: "seen_portfolio"
+        asserts:
+          title:
+            type: "value"
+            expected: "OU Scope Alpha"
+      - step: "The portfolio of the unit B is hidden"
+        action: "search"
+        model: "portfolio"
+        domain:
+          - ["title", "=", "OU Scope Beta"]
+        save_as: "hidden_portfolio"
+        expect_count: 0
+        as_user: "ou_user"
+      - step: "The user finds only the component of the unit A"
+        action: "search"
+        model: "portfolio_component"
+        domain:
+          - ["title", "like", "OU Scope Component"]
+        save_as: "seen_component"
+        expect_count: 1
+        as_user: "ou_user"
+      - step: "The component found is the one of the unit A"
+        action: "assert"
+        target: "seen_component"
+        asserts:
+          title:
+            type: "value"
+            expected: "OU Scope Component Alpha"
+      - step: "The component of the unit B is hidden"
+        action: "search"
+        model: "portfolio_component"
+        domain:
+          - ["title", "=", "OU Scope Component Beta"]
+        save_as: "hidden_component"
+        expect_count: 0
+        as_user: "ou_user"
