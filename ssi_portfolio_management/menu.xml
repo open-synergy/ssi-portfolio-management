@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<menuitem
+        id="menu_portfolio_management_root"
+        name="Portfolio Management"
+        web_icon="ssi_portfolio_management,static/description/icon.png"
+    />
+
+<menuitem
+        id="menu_portfolio_management_portfolio"
+        name="Portfolio"
+        parent="menu_portfolio_management_root"
+        sequence="10"
+    />
+
+<menuitem
+        id="menu_portfolio_management_configuration"
+        name="Configuration"
+        parent="menu_portfolio_management_root"
+        sequence="999"
+    />
+</odoo>

@@ -1,0 +1,441 @@
+setup:
+  steps:
+    - step: "Create validator user"
+      action: "create"
+      model: "res.users"
+      save_as: "validator"
+      values:
+        name: "Portfolio Validator"
+        login: "EVAL: 'val%s' % datetime.now().strftime('%H%M%S%f')"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_portfolio_management.portfolio_validator_group",
+              ],
+            ]
+
+scenarios:
+  - name: "Children are approved before the parent and open directly"
+    steps:
+      - step: "Create Parent portfolio"
+        action: "create"
+        model: "portfolio"
+        save_as: "parent"
+        as_user: "validator"
+        values:
+          title: "Parent portfolio"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          amount_envelope: 100
+      - step: "Create Child A"
+        action: "create"
+        model: "portfolio"
+        save_as: "child_a"
+        as_user: "validator"
+        values:
+          title: "Child A"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          amount_envelope: 40
+          parent_id: "REC: parent.id"
+      - step: "Create Child B"
+        action: "create"
+        model: "portfolio"
+        save_as: "child_b"
+        as_user: "validator"
+        values:
+          title: "Child B"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          amount_envelope: 50
+          parent_id: "REC: parent.id"
+      - step: "Confirm child A"
+        action: "call"
+        target: "child_a"
+        method: "action_confirm"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve child A"
+        action: "call"
+        target: "child_a"
+        method: "action_approve_approval"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Confirm child B"
+        action: "call"
+        target: "child_b"
+        method: "action_confirm"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve child B"
+        action: "call"
+        target: "child_b"
+        method: "action_approve_approval"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Confirm parent"
+        action: "call"
+        target: "parent"
+        method: "action_confirm"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve parent"
+        action: "call"
+        target: "parent"
+        method: "action_approve_approval"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Parent envelope total of children"
+        action: "assert"
+        target: "parent"
+        asserts:
+          amount_child_envelope:
+            type: "value"
+            expected: 90.0
+      - step: "Parent number is assigned when it opens"
+        action: "assert"
+        target: "parent"
+        asserts:
+          name:
+            type: "value"
+            operator: "contains"
+            expected: "PF/"
+
+  - name: "Cancelled sub-portfolio is left out of the envelope total"
+    steps:
+      - step: "Create Parent portfolio"
+        action: "create"
+        model: "portfolio"
+        save_as: "parent"
+        as_user: "validator"
+        values:
+          title: "Parent portfolio"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          amount_envelope: 100
+      - step: "Create Child A"
+        action: "create"
+        model: "portfolio"
+        save_as: "child_a"
+        as_user: "validator"
+        values:
+          title: "Child A"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          amount_envelope: 40
+          parent_id: "REC: parent.id"
+      - step: "Create Child B"
+        action: "create"
+        model: "portfolio"
+        save_as: "child_b"
+        as_user: "validator"
+        values:
+          title: "Child B"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          amount_envelope: 60
+          parent_id: "REC: parent.id"
+      - step: "Children total 100"
+        action: "assert"
+        target: "parent"
+        asserts:
+          amount_child_envelope:
+            type: "value"
+            expected: 100.0
+      - step: "Cancel child B"
+        action: "call"
+        target: "child_b"
+        method: "action_cancel"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+      - step: "Cancelled child is not counted"
+        action: "assert"
+        target: "parent"
+        asserts:
+          amount_child_envelope:
+            type: "value"
+            expected: 40.0
+      - step: "Create Child C"
+        action: "create"
+        model: "portfolio"
+        save_as: "child_c"
+        as_user: "validator"
+        values:
+          title: "Child C"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          amount_envelope: 55
+          parent_id: "REC: parent.id"
+      - step: "New child fits thanks to the cancelled one"
+        action: "assert"
+        target: "parent"
+        asserts:
+          amount_child_envelope:
+            type: "value"
+            expected: 95.0
+
+  - name: "Children cannot exceed the parent envelope"
+    steps:
+      - step: "Create Parent portfolio"
+        action: "create"
+        model: "portfolio"
+        save_as: "parent"
+        as_user: "validator"
+        values:
+          title: "Parent portfolio"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          amount_envelope: 100
+      - step: "Create Child A"
+        action: "create"
+        model: "portfolio"
+        save_as: "child_a"
+        as_user: "validator"
+        values:
+          title: "Child A"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          amount_envelope: 40
+          parent_id: "REC: parent.id"
+      - step: "Create Child B"
+        action: "create"
+        model: "portfolio"
+        save_as: "child_b"
+        as_user: "validator"
+        values:
+          title: "Child B"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          amount_envelope: 50
+          parent_id: "REC: parent.id"
+      - step: "Create Child C"
+        action: "create"
+        model: "portfolio"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Sub-portfolio envelopes exceed the portfolio envelope."
+        values:
+          title: "Child C"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          amount_envelope: 20
+          parent_id: "REC: parent.id"
+      - step: "Lower the parent envelope below the children total"
+        action: "write"
+        target: "parent"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Sub-portfolio envelopes exceed the portfolio envelope."
+        values:
+          amount_envelope: 80
+
+  - name: "Parent cannot be approved while a sub-portfolio is not approved"
+    steps:
+      - step: "Create Parent portfolio"
+        action: "create"
+        model: "portfolio"
+        save_as: "parent"
+        as_user: "validator"
+        values:
+          title: "Parent portfolio"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          amount_envelope: 100
+      - step: "Create Child A"
+        action: "create"
+        model: "portfolio"
+        save_as: "child_a"
+        as_user: "validator"
+        values:
+          title: "Child A"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          amount_envelope: 40
+          parent_id: "REC: parent.id"
+      - step: "Confirm parent"
+        action: "call"
+        target: "parent"
+        method: "action_confirm"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve parent while the child is draft"
+        action: "call"
+        target: "parent"
+        method: "action_approve_approval"
+        as_user: "validator"
+        refresh: true
+        expect_error:
+          type: "UserError"
+          message_contains:
+            "Every sub-portfolio must be approved before its parent portfolio."
+      - step: "Parent stays waiting for approval"
+        action: "assert"
+        target: "parent"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Confirm child A"
+        action: "call"
+        target: "child_a"
+        method: "action_confirm"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve child A"
+        action: "call"
+        target: "child_a"
+        method: "action_approve_approval"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Approve parent once the child is open"
+        action: "call"
+        target: "parent"
+        method: "action_approve_approval"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+  - name: "Period and threshold rules"
+    steps:
+      - step: "Create Parent portfolio"
+        action: "create"
+        model: "portfolio"
+        save_as: "parent"
+        as_user: "validator"
+        values:
+          title: "Parent portfolio"
+          date_start: 2026-01-01
+          date_end: 2026-06-30
+          amount_envelope: 100
+      - step: "Create Child past parent end"
+        action: "create"
+        model: "portfolio"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains:
+            "Portfolio period must be within its parent portfolio period."
+        values:
+          title: "Child past parent end"
+          date_start: 2026-03-01
+          date_end: 2026-12-31
+          amount_envelope: 10
+          parent_id: "REC: parent.id"
+      - step: "Create Child inside parent"
+        action: "create"
+        model: "portfolio"
+        save_as: "child_ok"
+        as_user: "validator"
+        values:
+          title: "Child inside parent"
+          date_start: 2026-02-01
+          date_end: 2026-05-31
+          amount_envelope: 10
+          parent_id: "REC: parent.id"
+      - step: "Shrink the parent period below the child"
+        action: "write"
+        target: "parent"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains:
+            "Portfolio period must be within its parent portfolio period."
+        values:
+          date_end: 2026-04-30
+      - step: "At-risk threshold above off-track threshold"
+        action: "create"
+        model: "portfolio"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains:
+            "The at-risk threshold must not exceed the off-track threshold."
+        values:
+          title: "Bad thresholds"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          health_yellow_threshold: 30.0
+          health_red_threshold: 20.0
+
+  - name: "Portfolio cannot be its own ancestor"
+    steps:
+      - step: "Create Portfolio A"
+        action: "create"
+        model: "portfolio"
+        save_as: "pf_a"
+        as_user: "validator"
+        values:
+          title: "Portfolio A"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          amount_envelope: 0
+      - step: "Create Portfolio B"
+        action: "create"
+        model: "portfolio"
+        save_as: "pf_b"
+        as_user: "validator"
+        values:
+          title: "Portfolio B"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          amount_envelope: 0
+          parent_id: "REC: pf_a.id"
+      - step: "Make B the parent of A"
+        action: "write"
+        target: "pf_a"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "A portfolio cannot be its own ancestor."
+        values:
+          parent_id: "REC: pf_b.id"

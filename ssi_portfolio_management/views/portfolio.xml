@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="portfolio_view_search" model="ir.ui.view">
+    <field name="name">portfolio - search</field>
+    <field name="model">portfolio</field>
+    <field
+            name="inherit_id"
+            ref="ssi_transaction_mixin.mixin_transaction_view_search"
+        />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute
+                        name="filter_domain"
+                    >['|', ('name', 'ilike', self), ('title', 'ilike', self)]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="title" />
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="parent_id" />
+                <field name="owner_id" />
+                <field name="department_id" />
+                <field name="date_start" />
+                <field name="date_end" />
+            </xpath>
+            <xpath expr="//filter[@name='grp_responsible']" position="after">
+                <filter
+                        name="grp_parent_id"
+                        string="Parent Portfolio"
+                        context="{'group_by':'parent_id'}"
+                    />
+                <filter
+                        name="grp_owner_id"
+                        string="Owner"
+                        context="{'group_by':'owner_id'}"
+                    />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="portfolio_view_tree" model="ir.ui.view">
+    <field name="name">portfolio - tree</field>
+    <field name="model">portfolio</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_tree" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='display_name']" position="after">
+                <field name="title" />
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="parent_id" />
+                <field name="owner_id" />
+                <field name="date_start" />
+                <field name="date_end" />
+                <field name="currency_id" invisible="1" />
+                <field name="amount_envelope" />
+                <field name="amount_child_envelope" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="portfolio_view_form" model="ir.ui.view">
+    <field name="name">portfolio - form</field>
+    <field name="model">portfolio</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_form" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//div[hasclass('oe_title')]" position="inside">
+                <h2>
+                    <field name="title" placeholder="Title" />
+                </h2>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="owner_id" />
+                <field name="department_id" />
+                <field name="parent_id" />
+            </xpath>
+            <xpath expr="//group[@name='header_right']" position="inside">
+                <field name="date_start" />
+                <field name="date_end" />
+                <field name="intake_deadline" />
+            </xpath>
+            <xpath expr="//group[@name='footer_left']" position="inside">
+                <field name="currency_id" invisible="1" />
+                <field name="amount_envelope" />
+                <field name="amount_child_envelope" />
+            </xpath>
+            <xpath expr="//page[@name='note']" position="before">
+                <page name="health" string="Health Thresholds">
+                    <group name="health_1" colspan="4" col="2">
+                        <field name="health_yellow_threshold" />
+                        <field name="health_red_threshold" />
+                    </group>
+                </page>
+                <page name="sub_portfolio" string="Sub-Portfolios">
+                    <field name="child_ids" colspan="4" nolabel="1">
+                        <tree>
+                            <field name="name" />
+                            <field name="owner_id" />
+                            <field name="date_start" />
+                            <field name="date_end" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="amount_envelope" />
+                            <field name="state" />
+                        </tree>
+                        <form>
+                            <group name="sub_portfolio_form_1" colspan="4" col="2">
+                                <field name="name" />
+                                <field name="owner_id" />
+                                <field name="date_start" />
+                                <field name="date_end" />
+                                <field name="currency_id" invisible="1" />
+                                <field name="amount_envelope" />
+                                <field name="state" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="portfolio_action" model="ir.actions.act_window">
+    <field name="name">Portfolios</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">portfolio</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="portfolio_menu"
+        name="Portfolios"
+        parent="menu_portfolio_management_portfolio"
+        action="portfolio_action"
+        groups="portfolio_viewer_group"
+        sequence="10"
+    />
+</odoo>
