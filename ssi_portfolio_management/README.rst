@@ -36,6 +36,18 @@ was proposed and is flagged as a late proposal when that day is after the
 intake deadline of the portfolio. Components follow their own approval
 workflow and, once approved, are started explicitly.
 
+Components are decided in decision cycles. A decision cycle belongs to a
+running portfolio, lists the components to decide on with one decision each
+(keep, improve, merge, defer or stop), and can be regular or a review that
+revises earlier decisions. The Load Candidates button fills the cycle with the
+components of the portfolio that are still alive. A cycle cannot be confirmed
+while a line has no decision or when the total allocation exceeds the
+envelope of the portfolio. The final approval completes the cycle directly,
+and from then on its lines are locked, so the history of decisions is kept.
+The decision of a component is the one of the completed cycle with the latest
+decision date. A component can only be started when that decision is keep or
+improve.
+
 A portfolio can point to a previous portfolio. The Copy Run Components button
 then copies the run components of the previous portfolio that are still
 alive, together with their milestones and logic lines, as new draft
@@ -63,6 +75,20 @@ Portfolio
 * `Restart Approval Process <docs/portfolio/14-restart-approval.html>`_
 * `Reload Template Policy <docs/portfolio/15-reload-policy-template.html>`_
 * `Copy Run Components <docs/portfolio/16-copy-run-component.html>`_
+
+Portfolio Decision Cycle
+------------------------
+
+* `Create Decision Cycle <docs/portfolio_cycle/01-create.html>`_
+* `Load Candidates into Decision Cycle <docs/portfolio_cycle/03-load-candidates.html>`_
+* `Confirm Decision Cycle <docs/portfolio_cycle/04-confirm.html>`_
+* `Approve Decision Cycle <docs/portfolio_cycle/05-approve.html>`_
+* `Reject Decision Cycle <docs/portfolio_cycle/06-reject.html>`_
+* `Cancel Decision Cycle <docs/portfolio_cycle/10-cancel.html>`_
+* `Restart Decision Cycle <docs/portfolio_cycle/12-restart.html>`_
+* `Reset Document Number <docs/portfolio_cycle/13-reset-number.html>`_
+* `Restart Approval Process <docs/portfolio_cycle/14-restart-approval.html>`_
+* `Reload Template Policy <docs/portfolio_cycle/15-reload-policy-template.html>`_
 
 Portfolio Component
 -------------------

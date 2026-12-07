@@ -6,3 +6,5 @@ from . import portfolio  # noqa: F401
 from . import portfolio_component  # noqa: F401
 from . import portfolio_component_milestone  # noqa: F401
 from . import portfolio_component_logic_line  # noqa: F401
+from . import portfolio_cycle  # noqa: F401
+from . import portfolio_cycle_line  # noqa: F401
