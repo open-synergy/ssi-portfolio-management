@@ -1,0 +1,1198 @@
+setup:
+  steps:
+    - step: "Create validator user"
+      action: "create"
+      model: "res.users"
+      save_as: "validator"
+      values:
+        name: "Portfolio Component Validator"
+        login: "EVAL: 'val%s' % datetime.now().strftime('%H%M%S%f')"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_portfolio_management.portfolio_validator_group",
+                "REF: ssi_portfolio_management.portfolio_component_validator_group",
+              ],
+            ]
+    - step: "Create the running portfolio"
+      action: "create"
+      model: "portfolio"
+      save_as: "portfolio_open"
+      as_user: "validator"
+      values:
+        title: "Running portfolio"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Start the running portfolio"
+      action: "call"
+      target: "portfolio_open"
+      method: "action_open"
+      as_user: "validator"
+      context:
+        bypass_policy_check: true
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+
+scenarios:
+  - name: "Component goes from draft to done"
+    steps:
+      - step: "Create component"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "init"
+        as_user: "validator"
+        values:
+          title: "Test component title"
+          portfolio_id: "REC: portfolio_open.id"
+          progress_method: "milestone"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Component starts in draft without health"
+        action: "assert"
+        target: "init"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+          health:
+            type: "value"
+            operator: "is_falsy"
+      - step: "Add milestone Design"
+        action: "create"
+        model: "portfolio_component.milestone"
+        save_as: "ms_design"
+        as_user: "validator"
+        values:
+          component_id: "REC: init.id"
+          name: "Design"
+          weight: 40.0
+      - step: "Add milestone Build"
+        action: "create"
+        model: "portfolio_component.milestone"
+        save_as: "ms_build"
+        as_user: "validator"
+        values:
+          component_id: "REC: init.id"
+          name: "Build"
+          weight: 60.0
+      - step: "Confirm component"
+        action: "call"
+        target: "init"
+        method: "action_confirm"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve component as validator"
+        action: "call"
+        target: "init"
+        method: "action_approve_approval"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+          approved:
+            type: "value"
+            expected: true
+      - step: "Start component"
+        action: "call"
+        target: "init"
+        method: "action_open"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+          name:
+            type: "value"
+            operator: "contains"
+            expected: "PC/"
+      - step: "Finish component"
+        action: "call"
+        target: "init"
+        method: "action_done"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+          health:
+            type: "value"
+            operator: "is_falsy"
+
+  - name: "Draft component can be cancelled and restarted"
+    steps:
+      - step: "Create component"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "init"
+        as_user: "validator"
+        values:
+          title: "Test component title"
+          portfolio_id: "REC: portfolio_open.id"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Cancel component"
+        action: "call"
+        target: "init"
+        method: "action_cancel"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+      - step: "Restart component"
+        action: "call"
+        target: "init"
+        method: "action_restart"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+  - name: "Running component can be terminated and restarted"
+    steps:
+      - step: "Create component"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "init"
+        as_user: "validator"
+        values:
+          title: "Test component title"
+          portfolio_id: "REC: portfolio_open.id"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Start component"
+        action: "call"
+        target: "init"
+        method: "action_open"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Terminate component"
+        action: "call"
+        target: "init"
+        method: "action_terminate"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "terminate"
+          health:
+            type: "value"
+            operator: "is_falsy"
+      - step: "Restart component"
+        action: "call"
+        target: "init"
+        method: "action_restart"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+  - name: "Milestone progress follows the weight of the done milestones"
+    steps:
+      - step: "Create component using milestones"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "init"
+        as_user: "validator"
+        values:
+          title: "Test component title"
+          portfolio_id: "REC: portfolio_open.id"
+          progress_method: "milestone"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Progress is zero without milestones"
+        action: "assert"
+        target: "init"
+        asserts:
+          progress:
+            type: "value"
+            expected: 0.0
+      - step: "Add a done milestone of weight 40"
+        action: "create"
+        model: "portfolio_component.milestone"
+        save_as: "ms_a"
+        as_user: "validator"
+        values:
+          component_id: "REC: init.id"
+          name: "Milestone A"
+          weight: 40.0
+          is_done: true
+      - step: "Add a pending milestone of weight 60"
+        action: "create"
+        model: "portfolio_component.milestone"
+        save_as: "ms_b"
+        as_user: "validator"
+        values:
+          component_id: "REC: init.id"
+          name: "Milestone B"
+          weight: 60.0
+      - step: "Progress is 40 and only the done milestone has a date"
+        action: "assert"
+        target: "init"
+        refresh: true
+        asserts:
+          progress:
+            type: "value"
+            expected: 40.0
+      - step: "Done milestone has a completion date"
+        action: "assert"
+        target: "ms_a"
+        asserts:
+          date_done:
+            type: "value"
+            operator: "is_truthy"
+      - step: "Pending milestone has no completion date"
+        action: "assert"
+        target: "ms_b"
+        asserts:
+          date_done:
+            type: "value"
+            operator: "is_falsy"
+      - step: "Complete the second milestone"
+        action: "write"
+        target: "ms_b"
+        as_user: "validator"
+        values:
+          is_done: true
+      - step: "Progress is 100"
+        action: "assert"
+        target: "init"
+        refresh: true
+        asserts:
+          progress:
+            type: "value"
+            expected: 100.0
+      - step: "Reopen the first milestone"
+        action: "write"
+        target: "ms_a"
+        as_user: "validator"
+        values:
+          is_done: false
+      - step: "Progress is 60 and the date is cleared"
+        action: "assert"
+        target: "ms_a"
+        refresh: true
+        asserts:
+          date_done:
+            type: "value"
+            operator: "is_falsy"
+      - step: "Progress follows the remaining done milestone"
+        action: "assert"
+        target: "init"
+        refresh: true
+        asserts:
+          progress:
+            type: "value"
+            expected: 60.0
+
+  - name: "Manual progress is taken over"
+    steps:
+      - step: "Create component with manual progress"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "init"
+        as_user: "validator"
+        values:
+          title: "Test component title"
+          portfolio_id: "REC: portfolio_open.id"
+          progress_method: "manual"
+          manual_progress: 25.0
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Progress is 25"
+        action: "assert"
+        target: "init"
+        asserts:
+          progress:
+            type: "value"
+            expected: 25.0
+
+  - name: "Python progress is computed by the button"
+    steps:
+      - step: "Create component with progress code"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "init"
+        as_user: "validator"
+        values:
+          title: "Test component title"
+          portfolio_id: "REC: portfolio_open.id"
+          progress_method: "python"
+          python_code: "result = 80.0"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Progress is zero before computing"
+        action: "assert"
+        target: "init"
+        asserts:
+          progress:
+            type: "value"
+            expected: 0.0
+      - step: "Compute progress"
+        action: "call"
+        target: "init"
+        method: "action_compute_progress"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          python_progress:
+            type: "value"
+            expected: 80.0
+          progress:
+            type: "value"
+            expected: 80.0
+
+  - name: "Progress code that fails is rejected"
+    steps:
+      - step: "Create component with failing progress code"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "init"
+        as_user: "validator"
+        values:
+          title: "Test component title"
+          portfolio_id: "REC: portfolio_open.id"
+          progress_method: "python"
+          python_code: "result = 1/0"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Compute progress"
+        action: "call"
+        target: "init"
+        method: "action_compute_progress"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "Error evaluating progress code"
+
+  - name: "Component that ended on time is green"
+    steps:
+      - step: "Create component whose period ended yesterday"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "init"
+        as_user: "validator"
+        values:
+          title: "Test component title"
+          portfolio_id: "REC: portfolio_open.id"
+          progress_method: "manual"
+          manual_progress: 100.0
+          date_start: "EVAL: date.today() - timedelta(days=60)"
+          date_end: "EVAL: date.today() - timedelta(days=1)"
+      - step: "Start component"
+        action: "call"
+        target: "init"
+        method: "action_open"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          health:
+            type: "value"
+            expected: "green"
+
+  - name: "Component without progress after its period is red"
+    steps:
+      - step: "Create component whose period ended yesterday"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "init"
+        as_user: "validator"
+        values:
+          title: "Test component title"
+          portfolio_id: "REC: portfolio_open.id"
+          progress_method: "manual"
+          manual_progress: 0.0
+          date_start: "EVAL: date.today() - timedelta(days=60)"
+          date_end: "EVAL: date.today() - timedelta(days=1)"
+      - step: "Start component"
+        action: "call"
+        target: "init"
+        method: "action_open"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          health:
+            type: "value"
+            expected: "red"
+
+  - name: "Component halfway through its period with a small gap is at risk"
+    steps:
+      - step: "Create a 100 day component that is 50 days old"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "init"
+        as_user: "validator"
+        values:
+          title: "Test component title"
+          portfolio_id: "REC: portfolio_open.id"
+          progress_method: "manual"
+          manual_progress: 35.0
+          date_start: "EVAL: date.today() - timedelta(days=50)"
+          date_end: "EVAL: date.today() + timedelta(days=50)"
+      - step: "Start component"
+        action: "call"
+        target: "init"
+        method: "action_open"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          health:
+            type: "value"
+            expected: "yellow"
+
+  - name: "Component that has not started yet is green"
+    steps:
+      - step: "Create component that starts next month"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "init"
+        as_user: "validator"
+        values:
+          title: "Test component title"
+          portfolio_id: "REC: portfolio_open.id"
+          progress_method: "manual"
+          manual_progress: 0.0
+          date_start: "EVAL: date.today() + timedelta(days=30)"
+          date_end: "EVAL: date.today() + timedelta(days=90)"
+      - step: "Start component"
+        action: "call"
+        target: "init"
+        method: "action_open"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          health:
+            type: "value"
+            expected: "green"
+
+  - name: "Health follows a progress update"
+    steps:
+      - step: "Create a 100 day component that is 50 days old"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "init"
+        as_user: "validator"
+        values:
+          title: "Test component title"
+          portfolio_id: "REC: portfolio_open.id"
+          progress_method: "manual"
+          manual_progress: 50.0
+          date_start: "EVAL: date.today() - timedelta(days=50)"
+          date_end: "EVAL: date.today() + timedelta(days=50)"
+      - step: "Start component"
+        action: "call"
+        target: "init"
+        method: "action_open"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          health:
+            type: "value"
+            expected: "green"
+      - step: "Progress falls far behind"
+        action: "write"
+        target: "init"
+        as_user: "validator"
+        values:
+          manual_progress: 5.0
+      - step: "Component is off track"
+        action: "assert"
+        target: "init"
+        refresh: true
+        asserts:
+          health:
+            type: "value"
+            expected: "red"
+
+  - name: "The daily cron recomputes the health of running components"
+    steps:
+      - step: "Create a 100 day component that is 50 days old"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "init"
+        as_user: "validator"
+        values:
+          title: "Test component title"
+          portfolio_id: "REC: portfolio_open.id"
+          progress_method: "manual"
+          manual_progress: 50.0
+          date_start: "EVAL: date.today() - timedelta(days=50)"
+          date_end: "EVAL: date.today() + timedelta(days=50)"
+      - step: "Start component"
+        action: "call"
+        target: "init"
+        method: "action_open"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          health:
+            type: "value"
+            expected: "green"
+      - step: "Force a stale health value"
+        action: "write"
+        target: "init"
+        as_user: "validator"
+        values:
+          health: "red"
+      - step: "Stale value is stored"
+        action: "assert"
+        target: "init"
+        refresh: true
+        asserts:
+          health:
+            type: "value"
+            expected: "red"
+      - step: "Run the cron"
+        action: "call"
+        target: "init"
+        method: "_cron_update_health"
+        as_user: "validator"
+      - step: "Health is recomputed"
+        action: "assert"
+        target: "init"
+        refresh: true
+        asserts:
+          health:
+            type: "value"
+            expected: "green"
+
+  - name: "Starting with milestone weights that do not add up is rejected"
+    steps:
+      - step: "Create component using milestones"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "init"
+        as_user: "validator"
+        values:
+          title: "Test component title"
+          portfolio_id: "REC: portfolio_open.id"
+          progress_method: "milestone"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Add a milestone of weight 40"
+        action: "create"
+        model: "portfolio_component.milestone"
+        as_user: "validator"
+        values:
+          component_id: "REC: init.id"
+          name: "Milestone A"
+          weight: 40.0
+      - step: "Add a milestone of weight 50"
+        action: "create"
+        model: "portfolio_component.milestone"
+        as_user: "validator"
+        values:
+          component_id: "REC: init.id"
+          name: "Milestone B"
+          weight: 50.0
+      - step: "Start component"
+        action: "call"
+        target: "init"
+        method: "action_open"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        expect_error:
+          type: "UserError"
+          message_contains: "Total milestone weight must be 100%."
+
+  - name: "Confirming with milestone weights that do not add up is rejected"
+    steps:
+      - step: "Create component using milestones"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "init"
+        as_user: "validator"
+        values:
+          title: "Test component title"
+          portfolio_id: "REC: portfolio_open.id"
+          progress_method: "milestone"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Add a milestone of weight 40"
+        action: "create"
+        model: "portfolio_component.milestone"
+        save_as: "ms_a"
+        as_user: "validator"
+        values:
+          component_id: "REC: init.id"
+          name: "Milestone A"
+          weight: 40.0
+      - step: "Add a milestone of weight 50"
+        action: "create"
+        model: "portfolio_component.milestone"
+        save_as: "ms_b"
+        as_user: "validator"
+        values:
+          component_id: "REC: init.id"
+          name: "Milestone B"
+          weight: 50.0
+      - step: "Confirm component with a total weight of 90"
+        action: "call"
+        target: "init"
+        method: "action_confirm"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "Total milestone weight must be 100%."
+      - step: "Component is still a draft"
+        action: "assert"
+        target: "init"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Correct the weight of the second milestone to 60"
+        action: "write"
+        target: "ms_b"
+        as_user: "validator"
+        values:
+          weight: 60.0
+      - step: "Confirm component with a total weight of 100"
+        action: "call"
+        target: "init"
+        method: "action_confirm"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+  - name: "Component with manual progress is confirmed without milestones"
+    steps:
+      - step: "Create component with manual progress"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "init"
+        as_user: "validator"
+        values:
+          title: "Test component title"
+          portfolio_id: "REC: portfolio_open.id"
+          progress_method: "manual"
+          manual_progress: 25.0
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Confirm component"
+        action: "call"
+        target: "init"
+        method: "action_confirm"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+  - name: "Work type defaults to project and drives the portfolio mode"
+    steps:
+      - step: "Create component"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "init"
+        as_user: "validator"
+        values:
+          title: "Test component title"
+          portfolio_id: "REC: portfolio_open.id"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Work type is a project and the mode is improve"
+        action: "assert"
+        target: "init"
+        asserts:
+          work_type:
+            type: "value"
+            expected: "project"
+          portfolio_mode:
+            type: "value"
+            expected: "improve"
+      - step: "Change the work type to service"
+        action: "write"
+        target: "init"
+        as_user: "validator"
+        values:
+          work_type: "service"
+      - step: "A service runs"
+        action: "assert"
+        target: "init"
+        asserts:
+          portfolio_mode:
+            type: "value"
+            expected: "run"
+      - step: "Override the mode by hand"
+        action: "write"
+        target: "init"
+        as_user: "validator"
+        values:
+          portfolio_mode: "improve"
+      - step: "The overridden mode is kept"
+        action: "assert"
+        target: "init"
+        asserts:
+          work_type:
+            type: "value"
+            expected: "service"
+          portfolio_mode:
+            type: "value"
+            expected: "improve"
+      - step: "Change the work type to process"
+        action: "write"
+        target: "init"
+        as_user: "validator"
+        values:
+          work_type: "process"
+      - step: "A change of work type fills the mode again"
+        action: "assert"
+        target: "init"
+        asserts:
+          portfolio_mode:
+            type: "value"
+            expected: "run"
+      - step: "Change the work type to experiment"
+        action: "write"
+        target: "init"
+        as_user: "validator"
+        values:
+          work_type: "experiment"
+      - step: "An experiment improves"
+        action: "assert"
+        target: "init"
+        asserts:
+          portfolio_mode:
+            type: "value"
+            expected: "improve"
+
+  - name: "Logic line requires a stage"
+    steps:
+      - step: "Create component"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "init"
+        as_user: "validator"
+        values:
+          title: "Test component title"
+          portfolio_id: "REC: portfolio_open.id"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Fill the form without a stage"
+        action: "form"
+        model: "portfolio_component.logic_line"
+        as_user: "validator"
+        expect_error:
+          type: "AssertionError"
+          message_contains: "is a required field"
+        values:
+          component_id: "REC: init"
+          description: "A line without a stage"
+
+  - name: "Health thresholds come from the portfolio"
+    steps:
+      - step: "Create a 100 day component that is 50 days old"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "comp"
+        as_user: "validator"
+        values:
+          title: "Test component title"
+          portfolio_id: "REC: portfolio_open.id"
+          progress_method: "manual"
+          manual_progress: 45.0
+          date_start: "EVAL: date.today() - timedelta(days=50)"
+          date_end: "EVAL: date.today() + timedelta(days=50)"
+      - step: "Start component"
+        action: "call"
+        target: "comp"
+        method: "action_open"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          health:
+            type: "value"
+            expected: "green"
+      - step: "Progress 35 is behind by 15 points"
+        action: "write"
+        target: "comp"
+        as_user: "validator"
+        values:
+          manual_progress: 35.0
+      - step: "Component is at risk"
+        action: "assert"
+        target: "comp"
+        refresh: true
+        asserts:
+          health:
+            type: "value"
+            expected: "yellow"
+      - step: "Progress 20 is behind by 30 points"
+        action: "write"
+        target: "comp"
+        as_user: "validator"
+        values:
+          manual_progress: 20.0
+      - step: "Component is off track"
+        action: "assert"
+        target: "comp"
+        refresh: true
+        asserts:
+          health:
+            type: "value"
+            expected: "red"
+      - step: "Relax the thresholds of the portfolio"
+        action: "write"
+        target: "portfolio_open"
+        as_user: "validator"
+        values:
+          health_yellow_threshold: 40.0
+          health_red_threshold: 60.0
+      - step: "The same progress is now on track"
+        action: "assert"
+        target: "comp"
+        refresh: true
+        asserts:
+          health:
+            type: "value"
+            expected: "green"
+
+  - name: "Proposal after the intake deadline is a late proposal"
+    steps:
+      - step: "Create a portfolio whose intake closed yesterday"
+        action: "create"
+        model: "portfolio"
+        save_as: "pf_closed"
+        as_user: "validator"
+        values:
+          title: "Closed intake"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          intake_deadline: "EVAL: date.today() - timedelta(days=1)"
+      - step: "Create a portfolio whose intake closes tomorrow"
+        action: "create"
+        model: "portfolio"
+        save_as: "pf_next_day"
+        as_user: "validator"
+        values:
+          title: "Intake closes tomorrow"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          intake_deadline: "EVAL: date.today() + timedelta(days=1)"
+      - step: "Propose to the closed portfolio"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "comp_late"
+        as_user: "validator"
+        values:
+          title: "Late component"
+          portfolio_id: "REC: pf_closed.id"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Propose to the open intake portfolio"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "comp_on_time"
+        as_user: "validator"
+        values:
+          title: "On time component"
+          portfolio_id: "REC: pf_next_day.id"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Propose to a portfolio without intake deadline"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "comp_no_deadline"
+        as_user: "validator"
+        values:
+          title: "No deadline component"
+          portfolio_id: "REC: portfolio_open.id"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Only the proposal after the deadline is late"
+        action: "assert"
+        target: "comp_late"
+        asserts:
+          is_late_proposal:
+            type: "value"
+            expected: true
+      - step: "A proposal before the deadline is not late"
+        action: "assert"
+        target: "comp_on_time"
+        asserts:
+          is_late_proposal:
+            type: "value"
+            expected: false
+      - step: "A portfolio without deadline has no late proposal"
+        action: "assert"
+        target: "comp_no_deadline"
+        asserts:
+          is_late_proposal:
+            type: "value"
+            expected: false
+      - step: "Move the deadline of the closed portfolio to tomorrow"
+        action: "write"
+        target: "pf_closed"
+        as_user: "validator"
+        values:
+          intake_deadline: "EVAL: date.today() + timedelta(days=1)"
+      - step: "The proposal is no longer late"
+        action: "assert"
+        target: "comp_late"
+        refresh: true
+        asserts:
+          is_late_proposal:
+            type: "value"
+            expected: false
+
+  - name: "Copy Run components copies only running work once"
+    steps:
+      - step: "Create a service with milestones"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "svc"
+        as_user: "validator"
+        values:
+          title: "Run service"
+          portfolio_id: "REC: portfolio_open.id"
+          work_type: "service"
+          progress_method: "milestone"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Add the only milestone"
+        action: "create"
+        model: "portfolio_component.milestone"
+        save_as: "svc_ms"
+        as_user: "validator"
+        values:
+          component_id: "REC: svc.id"
+          name: "Service milestone"
+          weight: 100.0
+      - step: "Add a logic line"
+        action: "create"
+        model: "portfolio_component.logic_line"
+        save_as: "svc_line"
+        as_user: "validator"
+        values:
+          component_id: "REC: svc.id"
+          stage: "input"
+          description: "Staff time"
+      - step: "Start the service"
+        action: "call"
+        target: "svc"
+        method: "action_open"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create a process that will be cancelled"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "proc"
+        as_user: "validator"
+        values:
+          title: "Run process"
+          portfolio_id: "REC: portfolio_open.id"
+          work_type: "process"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Cancel the process"
+        action: "call"
+        target: "proc"
+        method: "action_cancel"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+      - step: "Create a project"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "proj"
+        as_user: "validator"
+        values:
+          title: "Improve project"
+          portfolio_id: "REC: portfolio_open.id"
+          work_type: "project"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Start the project"
+        action: "call"
+        target: "proj"
+        method: "action_open"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create the next portfolio"
+        action: "create"
+        model: "portfolio"
+        save_as: "pf_next"
+        as_user: "validator"
+        values:
+          title: "Next year portfolio"
+          date_start: 2027-01-01
+          date_end: 2027-12-31
+          previous_portfolio_id: "REC: portfolio_open.id"
+      - step: "Copy the Run components"
+        action: "call"
+        target: "pf_next"
+        method: "action_copy_run_component"
+        as_user: "validator"
+      - step: "Exactly one component was copied"
+        action: "assert"
+        target: "pf_next"
+        refresh: true
+        asserts:
+          component_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "Find the copy of the service"
+        action: "search"
+        model: "portfolio_component"
+        domain:
+          - ["copied_from_id", "=", "REC: svc.id"]
+        save_as: "svc_copy"
+        expect_count: 1
+        as_user: "validator"
+      - step: "The copy is a draft in the next period"
+        action: "assert"
+        target: "svc_copy"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+          portfolio_id:
+            type: "m2o"
+            expected: "REC: pf_next"
+          title:
+            type: "value"
+            expected: "Run service"
+          portfolio_mode:
+            type: "value"
+            expected: "run"
+          date_start:
+            type: "value"
+            expected: "EVAL: date(2027, 1, 1)"
+          date_end:
+            type: "value"
+            expected: "EVAL: date(2027, 12, 31)"
+          milestone_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+          logic_line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "The source stays untouched"
+        action: "assert"
+        target: "svc"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+          portfolio_id:
+            type: "m2o"
+            expected: "REC: portfolio_open"
+      - step: "Copy the Run components again"
+        action: "call"
+        target: "pf_next"
+        method: "action_copy_run_component"
+        as_user: "validator"
+      - step: "Still exactly one component"
+        action: "assert"
+        target: "pf_next"
+        refresh: true
+        asserts:
+          component_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+
+  - name: "Copy Run components needs a previous portfolio"
+    steps:
+      - step: "Create a portfolio without previous portfolio"
+        action: "create"
+        model: "portfolio"
+        save_as: "pf_alone"
+        as_user: "validator"
+        values:
+          title: "Lonely portfolio"
+          date_start: 2027-01-01
+          date_end: 2027-12-31
+      - step: "Copy is rejected"
+        action: "call"
+        target: "pf_alone"
+        method: "action_copy_run_component"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "needs a previous portfolio"

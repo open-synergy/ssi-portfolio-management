@@ -18,6 +18,9 @@ class Portfolio(models.Model):
     parent portfolio, and the period of a sub-portfolio must stay within
     the period of its parent.
 
+    The components of the portfolio are listed on it, and the components
+    in the Run mode of the previous portfolio can be copied into it.
+
     It moves through the transaction lifecycle ``draft`` -> ``confirm``
     (approval) -> ``open`` -> ``done``, with ``cancel`` available from
     ``draft``, ``confirm`` and ``open``. The final approval opens the
@@ -192,6 +195,27 @@ class Portfolio(models.Model):
         "points.",
     )
 
+    component_ids = fields.One2many(
+        string="Components",
+        comodel_name="portfolio_component",
+        inverse_name="portfolio_id",
+        readonly=True,
+        help="Components that belong to this portfolio.",
+    )
+    previous_portfolio_id = fields.Many2one(
+        string="Previous Portfolio",
+        comodel_name="portfolio",
+        ondelete="restrict",
+        domain="[('company_id', '=', company_id), ('id', '!=', id)]",
+        readonly=True,
+        states={
+            "draft": [("readonly", False)],
+            "open": [("readonly", False)],
+        },
+        help="Portfolio of the previous period. The components in the Run "
+        "mode of that portfolio can be copied into this portfolio.",
+    )
+
     @api.depends(
         "child_ids.amount_envelope",
         "child_ids.state",
@@ -347,6 +371,50 @@ Solution: Lower the at-risk threshold or raise the off-track threshold
         """
         self.ensure_one()
         return self.health_yellow_threshold <= self.health_red_threshold
+
+    def action_copy_run_component(self):
+        """Copy the Run components of the previous portfolio into this one.
+
+        Every component of the previous portfolio that is in the Run mode
+        and is neither cancelled nor terminated becomes a draft component
+        of this portfolio, with its milestones and logic lines and the
+        period of this portfolio. A component that was already copied
+        into this portfolio is skipped, so the button can be pressed again
+        without creating duplicates. The values come from
+        ``portfolio_component._prepare_copy_run_component``.
+
+        :raises UserError: when the portfolio has no previous portfolio or
+            is not a draft or open portfolio
+        """
+        for portfolio in self:
+            portfolio._check_copy_run_component_allowed()
+            copied_ids = portfolio.component_ids.mapped("copied_from_id").ids
+            sources = portfolio.previous_portfolio_id.sudo().component_ids.filtered(
+                lambda r, done=copied_ids: r.portfolio_mode == "run"
+                and r.state not in ("cancel", "terminate")
+                and r.id not in done
+            )
+            for source in sources:
+                vals = source._prepare_copy_run_component(portfolio)
+                self.env["portfolio_component"].create(vals)
+
+    def _check_copy_run_component_allowed(self):
+        """Reject copying components when the portfolio cannot receive them.
+
+        :raises UserError: when the portfolio has no previous portfolio or
+            is not a draft or open portfolio
+        """
+        self.ensure_one()
+        if self.state not in ("draft", "open") or not self.previous_portfolio_id:
+            error_message = """
+Context: Copy Run components
+Database ID: %s
+Problem: The portfolio needs a previous portfolio and must be draft or open.
+Solution: Select the previous portfolio on a draft or open portfolio
+""" % (
+                self.id,
+            )
+            raise UserError(_(error_message))
 
     @ssi_decorator.pre_open_check()
     def _10_check_children_open(self):
