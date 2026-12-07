@@ -2,6 +2,8 @@
 # Copyright 2026 PT. Simetri Sinergi Indonesia
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+from dateutil.relativedelta import relativedelta
+
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.osv import expression
@@ -21,6 +23,11 @@ class Portfolio(models.Model):
 
     The components of the portfolio are listed on it, and the components
     in the Run mode of the previous portfolio can be copied into it.
+
+    The portfolio also holds the composition it aims at, the share of the
+    Run and Improve work, and compares it with the composition of the
+    latest completed decision cycle. A review interval tells when the
+    next periodic review of the decisions falls due.
 
     It moves through the transaction lifecycle ``draft`` -> ``confirm``
     (approval) -> ``open`` -> ``done``, with ``cancel`` available from
@@ -240,6 +247,99 @@ class Portfolio(models.Model):
         "mode of that portfolio can be copied into this portfolio.",
     )
 
+    target_run_percent = fields.Float(
+        string="Target Run (%)",
+        readonly=True,
+        states={
+            "draft": [("readonly", False)],
+            "open": [("readonly", False)],
+        },
+        help="Share of the allocation that the portfolio aims to spend "
+        "on the Run mode. When a target is set, the Run and Improve "
+        "targets must add up to 100%. Leave both at 0 for no target.",
+    )
+    target_improve_percent = fields.Float(
+        string="Target Improve (%)",
+        readonly=True,
+        states={
+            "draft": [("readonly", False)],
+            "open": [("readonly", False)],
+        },
+        help="Share of the allocation that the portfolio aims to spend "
+        "on the Improve mode. When a target is set, the Run and Improve "
+        "targets must add up to 100%. Leave both at 0 for no target.",
+    )
+    composition_tolerance = fields.Float(
+        string="Composition Tolerance (points)",
+        default=5.0,
+        readonly=True,
+        states={
+            "draft": [("readonly", False)],
+            "open": [("readonly", False)],
+        },
+        help="Number of percentage points that the actual composition "
+        "may differ from the target before the portfolio is flagged as "
+        "off its composition target.",
+    )
+    actual_run_percent = fields.Float(
+        string="Actual Run (%)",
+        compute="_compute_actual_run_percent",
+        compute_sudo=True,
+        help="Share of the allocation of the latest completed cycle that "
+        "goes to Run components. Only the lines decided Keep or Improve "
+        "count. It is 0 when nothing is allocated.",
+    )
+    actual_improve_percent = fields.Float(
+        string="Actual Improve (%)",
+        compute="_compute_actual_improve_percent",
+        compute_sudo=True,
+        help="Share of the allocation of the latest completed cycle that "
+        "goes to Improve components. Only the lines decided Keep or "
+        "Improve count. It is 0 when nothing is allocated.",
+    )
+    composition_deviation = fields.Float(
+        string="Composition Deviation (points)",
+        compute="_compute_composition_deviation",
+        compute_sudo=True,
+        help="Largest absolute difference, in percentage points, between "
+        "the target and the actual composition. It is 0 when there is "
+        "no target.",
+    )
+    is_composition_off = fields.Boolean(
+        string="Off Composition Target",
+        compute="_compute_is_composition_off",
+        compute_sudo=True,
+        help="Ticked when the composition deviation is above the "
+        "composition tolerance.",
+    )
+    review_interval_months = fields.Integer(
+        string="Review Interval (months)",
+        default=0,
+        readonly=True,
+        states={
+            "draft": [("readonly", False)],
+            "open": [("readonly", False)],
+        },
+        help="Number of months between two periodic reviews of the "
+        "decisions. 0 means the portfolio has no review schedule.",
+    )
+    date_last_decision = fields.Date(
+        string="Last Decision Date",
+        compute="_compute_date_last_decision",
+        store=True,
+        compute_sudo=True,
+        help="Decision date of the latest completed cycle of this " "portfolio.",
+    )
+    date_next_review = fields.Date(
+        string="Next Review Date",
+        compute="_compute_date_next_review",
+        store=True,
+        compute_sudo=True,
+        help="Date on which the next periodic review falls due: the "
+        "last decision date plus the review interval. Empty when there "
+        "is no review interval or no completed cycle.",
+    )
+
     @api.depends(
         "child_ids.amount_envelope",
         "child_ids.state",
@@ -252,6 +352,126 @@ class Portfolio(models.Model):
                 if child.state != "cancel":
                     result += child.amount_envelope
             record.amount_child_envelope = result
+
+    def _get_latest_done_cycle(self):
+        """Return the latest completed decision cycle of the portfolio.
+
+        The cycle with the latest decision date wins and, for cycles of
+        the same date, the one created last. Extension point: the glue
+        modules use it to read the latest decisions. The recordset is
+        read with ``sudo`` because the values are only used to compute
+        figures of the portfolio.
+
+        :return: a ``portfolio_cycle`` recordset with one record, or an
+            empty one when the portfolio has no completed cycle
+        """
+        self.ensure_one()
+        cycles = self.sudo().cycle_ids.filtered(lambda r: r.state == "done")
+        result = self.env["portfolio_cycle"].sudo()
+        if cycles:
+            result = max(cycles, key=lambda r: (r.date_decision, r.id))
+        return result
+
+    def _get_actual_percent(self, mode):
+        """Return the share of the allocation that goes to one mode.
+
+        The total is the allocation of the lines decided Keep or Improve
+        in the latest completed cycle, and the share is the part of it
+        whose component is in the given portfolio mode.
+
+        :param mode: portfolio mode, ``"run"`` or ``"improve"``
+        :return: percentage between 0 and 100, 0 when nothing is allocated
+        """
+        self.ensure_one()
+        lines = self._get_latest_done_cycle().line_ids.filtered(
+            lambda r: r.decision in ("keep", "improve")
+        )
+        total = sum(lines.mapped("amount_allocated"))
+        result = 0.0
+        if total:
+            part = sum(
+                lines.filtered(lambda r: r.component_id.portfolio_mode == mode).mapped(
+                    "amount_allocated"
+                )
+            )
+            result = part * 100.0 / total
+        return result
+
+    @api.depends(
+        "cycle_ids.state",
+        "cycle_ids.date_decision",
+        "cycle_ids.line_ids.decision",
+        "cycle_ids.line_ids.amount_allocated",
+        "cycle_ids.line_ids.component_id.portfolio_mode",
+    )
+    def _compute_actual_run_percent(self):
+        """Take the Run share of the latest completed cycle."""
+        for record in self:
+            record.actual_run_percent = record._get_actual_percent("run")
+
+    @api.depends(
+        "cycle_ids.state",
+        "cycle_ids.date_decision",
+        "cycle_ids.line_ids.decision",
+        "cycle_ids.line_ids.amount_allocated",
+        "cycle_ids.line_ids.component_id.portfolio_mode",
+    )
+    def _compute_actual_improve_percent(self):
+        """Take the Improve share of the latest completed cycle."""
+        for record in self:
+            record.actual_improve_percent = record._get_actual_percent("improve")
+
+    @api.depends(
+        "target_run_percent",
+        "target_improve_percent",
+        "actual_run_percent",
+        "actual_improve_percent",
+    )
+    def _compute_composition_deviation(self):
+        """Take the largest gap between the target and the actual shares."""
+        for record in self:
+            result = 0.0
+            if record.target_run_percent or record.target_improve_percent:
+                result = max(
+                    abs(record.target_run_percent - record.actual_run_percent),
+                    abs(record.target_improve_percent - record.actual_improve_percent),
+                )
+            record.composition_deviation = result
+
+    @api.depends("composition_deviation", "composition_tolerance")
+    def _compute_is_composition_off(self):
+        """Flag a deviation that is above the tolerance."""
+        for record in self:
+            result = (
+                float_compare(
+                    record.composition_deviation,
+                    record.composition_tolerance,
+                    precision_digits=2,
+                )
+                > 0
+            )
+            record.is_composition_off = result
+
+    @api.depends("cycle_ids.state", "cycle_ids.date_decision")
+    def _compute_date_last_decision(self):
+        """Take the decision date of the latest completed cycle."""
+        for record in self:
+            record.date_last_decision = record._get_latest_done_cycle().date_decision
+
+    @api.depends("date_last_decision", "review_interval_months")
+    def _compute_date_next_review(self):
+        """Add the review interval to the last decision date.
+
+        There is no next review without a completed cycle or without a
+        review interval.
+        """
+        for record in self:
+            result = False
+            if record.date_last_decision and record.review_interval_months > 0:
+                result = record.date_last_decision + relativedelta(
+                    months=record.review_interval_months
+                )
+            record.date_next_review = result
 
     @api.depends("cycle_ids")
     def _compute_cycle_count(self):
@@ -418,6 +638,47 @@ Solution: Lower the at-risk threshold or raise the off-track threshold
         """
         self.ensure_one()
         return self.health_yellow_threshold <= self.health_red_threshold
+
+    @api.constrains("target_run_percent", "target_improve_percent")
+    def _check_composition_target(self):
+        """Reject a composition target that does not add up to 100%.
+
+        :raises ValidationError: when the condition method returns False
+        """
+        for portfolio in self.sudo():
+            if not portfolio._check_composition_target_condition():
+                error_message = (
+                    _(
+                        """
+Context: Set composition target
+Database ID: %s
+Problem: The Run and Improve targets must add up to 100%%.
+Solution: Change the targets so that they add up to 100%%, or leave both at 0
+"""
+                    )
+                    % (portfolio.id,)
+                )
+                raise ValidationError(error_message)
+
+    def _check_composition_target_condition(self):
+        """Tell whether the composition target is consistent.
+
+        Extension point: override to relax or tighten the rule.
+
+        :return: True when there is no target, or when both targets are
+            between 0 and 100 and add up to 100
+        """
+        self.ensure_one()
+        run = self.target_run_percent
+        improve = self.target_improve_percent
+        result = True
+        if run or improve:
+            result = (
+                0.0 <= run <= 100.0
+                and 0.0 <= improve <= 100.0
+                and float_compare(run + improve, 100.0, precision_digits=2) == 0
+            )
+        return result
 
     def action_copy_run_component(self):
         """Copy the Run components of the previous portfolio into this one.

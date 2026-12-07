@@ -97,6 +97,14 @@
                                 groups="ssi_portfolio_management.portfolio_cycle_user_group"
                                 attrs="{'invisible': [('state', '!=', 'draft')]}"
                             />
+                        <button
+                                name="action_load_previous_decisions"
+                                type="object"
+                                string="Load Previous Decisions"
+                                class="oe_highlight"
+                                groups="ssi_portfolio_management.portfolio_cycle_user_group"
+                                attrs="{'invisible': ['|', ('state', '!=', 'draft'), ('cycle_type', '!=', 'review')]}"
+                            />
                     </div>
                     <field name="line_ids" colspan="4" nolabel="1">
                         <tree editable="bottom">

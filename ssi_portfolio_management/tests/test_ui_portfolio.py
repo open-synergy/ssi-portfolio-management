@@ -48,6 +48,10 @@ class TestUiPortfolio(HttpSavepointCase):
         # criterion, so the criterion name is a delta only the tour adds.
         cls.pf_criteria = cls._create_portfolio("Criteria")
 
+        # Pre-Condition 18-set-composition-target.md: Draft, without a
+        # target, so the target figures are a delta only the tour adds.
+        cls.pf_composition = cls._create_portfolio("Composition")
+
         # Pre-Condition 04-confirm.md: Draft.
         cls.pf_confirm = cls._create_portfolio("Confirm")
 
@@ -238,6 +242,17 @@ class TestUiPortfolio(HttpSavepointCase):
         self.start_tour(
             "/web",
             "ssi_portfolio_management_portfolio_reload_policy_template",
+            login="admin",
+        )
+
+    def test_set_composition_target(self):
+        """Run the set composition target tour for ``portfolio``.
+
+        IK: docs/portfolio/18-set-composition-target.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_portfolio_management_portfolio_set_composition_target",
             login="admin",
         )
 

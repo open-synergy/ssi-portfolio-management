@@ -123,6 +123,65 @@ class TestUiPortfolioCycle(HttpSavepointCase):
             )
         )
 
+        # Pre-Condition 17-load-previous-decisions.md: a running portfolio
+        # whose latest completed cycle decided one component, and a Draft
+        # review cycle without lines. The component title is a delta only
+        # the button can bring into the review cycle.
+        cls.review_portfolio = (
+            cls.env["portfolio"]
+            .with_user(cls.admin)
+            .create(
+                {
+                    "title": "Tour Rebalance Portfolio",
+                    "date_start": "2026-01-01",
+                    "date_end": "2026-12-31",
+                    "amount_envelope": 100.0,
+                    "user_id": cls.admin.id,
+                }
+            )
+        )
+        cls._run_transition(cls.review_portfolio, "action_open")
+        previous_component = cls._create_component(
+            "Previous Component", cls.review_portfolio
+        )
+        cls.cycle_earlier = (
+            cls.env["portfolio_cycle"]
+            .with_user(cls.admin)
+            .create(
+                {
+                    "title": "Tour Cycle Earlier",
+                    "portfolio_id": cls.review_portfolio.id,
+                    "date_decision": "2026-02-01",
+                    "user_id": cls.admin.id,
+                    "line_ids": [
+                        (
+                            0,
+                            0,
+                            {
+                                "component_id": previous_component.id,
+                                "decision": "keep",
+                                "amount_allocated": 10.0,
+                            },
+                        )
+                    ],
+                }
+            )
+        )
+        cls._run_transition(cls.cycle_earlier, "action_done")
+        cls.cycle_rebalance = (
+            cls.env["portfolio_cycle"]
+            .with_user(cls.admin)
+            .create(
+                {
+                    "title": "Tour Cycle Rebalance",
+                    "portfolio_id": cls.review_portfolio.id,
+                    "cycle_type": "review",
+                    "date_decision": "2026-09-01",
+                    "user_id": cls.admin.id,
+                }
+            )
+        )
+
         # Pre-Condition 04-confirm.md: Draft with a decided line.
         cls.cycle_confirm = cls._create_cycle("Confirm")
 
@@ -267,6 +326,17 @@ class TestUiPortfolioCycle(HttpSavepointCase):
         self.start_tour(
             "/web",
             "ssi_portfolio_management_portfolio_cycle_load_candidates",
+            login="admin",
+        )
+
+    def test_load_previous_decisions(self):
+        """Run the load previous decisions tour for ``portfolio_cycle``.
+
+        IK: docs/portfolio_cycle/17-load-previous-decisions.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_portfolio_management_portfolio_cycle_load_previous_decisions",
             login="admin",
         )
 

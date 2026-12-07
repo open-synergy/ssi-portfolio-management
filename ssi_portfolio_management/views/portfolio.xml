@@ -28,6 +28,14 @@
                 <field name="date_start" />
                 <field name="date_end" />
             </xpath>
+            <xpath expr="//filter[@name='dom_my_data']" position="after">
+                <filter
+                        name="review_due"
+                        string="Review Due"
+                        domain="[('state', '=', 'open'), ('date_next_review', '&lt;=', context_today().strftime('%Y-%m-%d'))]"
+                        help="Open portfolios whose next periodic review is due"
+                    />
+            </xpath>
             <xpath expr="//filter[@name='grp_responsible']" position="after">
                 <filter
                         name="grp_parent_id"
@@ -62,6 +70,7 @@
                 <field name="currency_id" invisible="1" />
                 <field name="amount_envelope" />
                 <field name="amount_child_envelope" />
+                <field name="date_next_review" />
             </xpath>
         </data>
     </field>
@@ -111,6 +120,26 @@
                     <group name="health_1" colspan="4" col="2">
                         <field name="health_yellow_threshold" />
                         <field name="health_red_threshold" />
+                    </group>
+                </page>
+                <page name="composition" string="Composition">
+                    <group name="composition_1" colspan="4" col="2">
+                        <group name="composition_target" string="Target">
+                            <field name="target_run_percent" />
+                            <field name="target_improve_percent" />
+                            <field name="composition_tolerance" />
+                        </group>
+                        <group name="composition_actual" string="Actual">
+                            <field name="actual_run_percent" />
+                            <field name="actual_improve_percent" />
+                            <field name="composition_deviation" />
+                            <field name="is_composition_off" />
+                        </group>
+                        <group name="composition_review" string="Periodic Review">
+                            <field name="review_interval_months" />
+                            <field name="date_last_decision" />
+                            <field name="date_next_review" />
+                        </group>
                     </group>
                 </page>
                 <page name="criteria" string="Scoring Criteria">

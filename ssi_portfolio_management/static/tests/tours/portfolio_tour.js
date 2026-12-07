@@ -251,6 +251,96 @@ odoo.define("ssi_portfolio_management.portfolio_tour", function (require) {
         )
     );
 
+    // IK: docs/portfolio/18-set-composition-target.md
+    tour.register(
+        "ssi_portfolio_management_portfolio_set_composition_target",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(
+            // Flow 1 -- Open the Portfolio Management > Portfolio > Portfolios menu.
+            openPortfolioList(),
+            // Flow 2 -- Open the portfolio that needs a composition target.
+            openPortfolioByTitle("Tour Portfolio Composition"),
+            [
+                // Flow 3 -- Click the Edit button.
+                {
+                    content: "Click Edit",
+                    trigger: ".o_form_button_edit",
+                    extra_trigger: ".o_form_view.o_form_readonly",
+                },
+                // Flow 4 -- Open the Composition tab.
+                {
+                    content: "Open the Composition tab",
+                    trigger: ".o_notebook .nav-link:contains(Composition)",
+                    extra_trigger: ".o_form_view.o_form_editable",
+                },
+                // Flow 5 -- Fill in the target.
+                {
+                    content: "Type the Target Run",
+                    trigger:
+                        ".tab-pane.active .o_field_widget[name='target_run_percent']",
+                    extra_trigger: ".o_notebook .nav-link.active:contains(Composition)",
+                    run: "text 60",
+                },
+                {
+                    content: "Type the Target Improve",
+                    trigger:
+                        ".tab-pane.active .o_field_widget[name='target_improve_percent']",
+                    run: "text 40",
+                },
+                // Flow 6 -- Fill in the periodic review.
+                {
+                    content: "Type the Review Interval",
+                    trigger:
+                        ".tab-pane.active .o_field_widget[name='review_interval_months']",
+                    run: "text 6",
+                },
+                // Flow 7 -- Click Save.
+                {
+                    content: "Save the record",
+                    trigger: ".o_form_button_save",
+                    extra_trigger: ".o_form_view.o_form_editable",
+                },
+                {
+                    content: "Record is saved",
+                    trigger: ".o_form_view.o_form_readonly",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+                // Post-Condition -- the targets are saved and the status is
+                // unchanged. A fresh portfolio shows 0.00 in both targets, so
+                // the figures below are only reachable after the save.
+                {
+                    content: "The Run target is saved",
+                    trigger:
+                        ".tab-pane.active .o_field_widget[name='target_run_percent']:contains(60.00)",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+                {
+                    content: "The Improve target is saved",
+                    trigger:
+                        ".tab-pane.active .o_field_widget[name='target_improve_percent']:contains(40.00)",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+                {
+                    content: "Status is still Draft",
+                    trigger:
+                        ".o_statusbar_status .o_arrow_button[data-value='draft'].btn-primary",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+            ]
+        )
+    );
+
     // IK: docs/portfolio/04-confirm.md
     tour.register(
         "ssi_portfolio_management_portfolio_confirm",
