@@ -1,0 +1,116 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_portfolio_management_project
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: id\n"
+
+#. module: ssi_portfolio_management_project
+#: code:addons/ssi_portfolio_management_project/models/portfolio_component.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create a project from a portfolio component\n"
+"Database ID: %s\n"
+"Problem: The component must be On Progress to create a project\n"
+"Solution: Start the component first, then create its project\n"
+msgstr ""
+"\n"
+"Konteks: Membuat proyek dari komponen portofolio\n"
+"ID Basis Data: %s\n"
+"Masalah: Komponen harus berstatus Dalam Proses untuk membuat proyek\n"
+"Solusi: Mulai komponen terlebih dahulu, lalu buat proyeknya\n"
+
+#. module: ssi_portfolio_management_project
+#: code:addons/ssi_portfolio_management_project/models/project_project.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Link a project to a portfolio component\n"
+"Database ID: %s\n"
+"Problem: The project and its portfolio component belong to different "
+"companies\n"
+"Solution: Select a component of the company of the project, or change the "
+"company\n"
+msgstr ""
+"\n"
+"Konteks: Menautkan proyek ke komponen portofolio\n"
+"ID Basis Data: %s\n"
+"Masalah: Proyek dan komponen portofolionya berasal dari perusahaan yang berbeda\n"
+"Solusi: Pilih komponen dari perusahaan proyek tersebut, atau ubah perusahaannya\n"
+
+#. module: ssi_portfolio_management_project
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_project.portfolio_component_view_form
+msgid "Create Project"
+msgstr "Buat Proyek"
+
+#. module: ssi_portfolio_management_project
+#: model:ir.model.fields,field_description:ssi_portfolio_management_project.field_portfolio_component__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management_project.field_project_project__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: ssi_portfolio_management_project
+#: model:ir.model.fields,field_description:ssi_portfolio_management_project.field_portfolio_component__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_project.field_project_project__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ssi_portfolio_management_project
+#: model:ir.model.fields,field_description:ssi_portfolio_management_project.field_portfolio_component____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management_project.field_project_project____last_update
+msgid "Last Modified on"
+msgstr "Terakhir Diubah pada"
+
+#. module: ssi_portfolio_management_project
+#: model:ir.model.fields,field_description:ssi_portfolio_management_project.field_portfolio_component__project_count
+msgid "Number of Projects"
+msgstr "Jumlah Proyek"
+
+#. module: ssi_portfolio_management_project
+#: model:ir.model.fields,help:ssi_portfolio_management_project.field_portfolio_component__project_count
+msgid "Number of projects that carry out this component."
+msgstr "Jumlah proyek yang melaksanakan komponen ini."
+
+#. module: ssi_portfolio_management_project
+#: model:ir.model,name:ssi_portfolio_management_project.model_portfolio_component
+#: model:ir.model.fields,field_description:ssi_portfolio_management_project.field_project_project__portfolio_component_id
+msgid "Portfolio Component"
+msgstr "Komponen Portofolio"
+
+#. module: ssi_portfolio_management_project
+#: model:ir.model.fields,help:ssi_portfolio_management_project.field_project_project__portfolio_component_id
+msgid ""
+"Portfolio component that this project carries out. The component must belong "
+"to the same company as the project and must be neither cancelled nor "
+"terminated."
+msgstr "Komponen portofolio yang dilaksanakan proyek ini. Komponen harus berasal dari perusahaan yang sama dengan proyek dan tidak boleh berstatus dibatalkan atau dihentikan."
+
+#. module: ssi_portfolio_management_project
+#: code:addons/ssi_portfolio_management_project/models/portfolio_component.py:0
+#: model:ir.model,name:ssi_portfolio_management_project.model_project_project
+#, python-format
+msgid "Project"
+msgstr "Proyek"
+
+#. module: ssi_portfolio_management_project
+#: code:addons/ssi_portfolio_management_project/models/portfolio_component.py:0
+#: model:ir.model.fields,field_description:ssi_portfolio_management_project.field_portfolio_component__project_ids
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_project.portfolio_component_view_form
+#, python-format
+msgid "Projects"
+msgstr "Proyek"
+
+#. module: ssi_portfolio_management_project
+#: model:ir.model.fields,help:ssi_portfolio_management_project.field_portfolio_component__project_ids
+msgid "Projects that carry out this component."
+msgstr "Proyek yang melaksanakan komponen ini."
