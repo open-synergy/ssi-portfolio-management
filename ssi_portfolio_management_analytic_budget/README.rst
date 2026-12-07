@@ -17,7 +17,12 @@ lowers its health. The analytic budget form lists the portfolio components that
 use its analytic account. Every component also carries a cost category (core
 service, quality improvement or new development), and the portfolio form shows
 the planned cost and the cost realization of its components in total and per
-category, leaving out the cancelled and rejected ones.
+category, leaving out the cancelled and rejected ones. The portfolio also holds a
+target share of the allocation for each cost category; the three targets must add
+up to 100. The Composition tab shows the actual share of each cost category in the
+latest completed decision cycle, counting only the lines decided Keep or Improve,
+together with its deviation from the target and a flag raised when the deviation is
+above the composition tolerance.
 
 The module is installed automatically when both applications are installed.
 
@@ -26,6 +31,7 @@ Work Instruction
 ================
 
 * `Create Component <docs/portfolio_component/01-create.html>`_
+* `Set Composition Target <docs/portfolio/18-set-composition-target.html>`_
 
 
 Installation

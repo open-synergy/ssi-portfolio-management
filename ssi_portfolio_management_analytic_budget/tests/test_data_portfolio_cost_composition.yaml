@@ -1,0 +1,346 @@
+setup:
+  steps:
+    - step: "Create validator user"
+      action: "create"
+      model: "res.users"
+      save_as: "validator"
+      values:
+        name: "Portfolio Cost Composition Validator"
+        login: "EVAL: 'val%s' % datetime.now().strftime('%H%M%S%f')"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_portfolio_management.portfolio_validator_group",
+                "REF: ssi_portfolio_management.portfolio_component_validator_group",
+                "REF: ssi_portfolio_management.portfolio_cycle_validator_group",
+              ],
+            ]
+    - step: "Create the portfolio with a cost category target"
+      action: "create"
+      model: "portfolio"
+      save_as: "portfolio_open"
+      as_user: "validator"
+      values:
+        title: "Cost composition portfolio"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+        amount_envelope: 1000.0
+        target_core_service_percent: 60.0
+        target_quality_improvement_percent: 30.0
+        target_new_development_percent: 10.0
+    - step: "Start the portfolio"
+      action: "call"
+      target: "portfolio_open"
+      method: "action_open"
+      as_user: "validator"
+      context:
+        bypass_policy_check: true
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create the core service component"
+      action: "create"
+      model: "portfolio_component"
+      save_as: "comp_core"
+      as_user: "validator"
+      values:
+        title: "Core service component"
+        portfolio_id: "REC: portfolio_open.id"
+        work_type: "service"
+        progress_method: "manual"
+        cost_category: "core_service"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Create the quality improvement component"
+      action: "create"
+      model: "portfolio_component"
+      save_as: "comp_qi"
+      as_user: "validator"
+      values:
+        title: "Quality improvement component"
+        portfolio_id: "REC: portfolio_open.id"
+        work_type: "project"
+        progress_method: "manual"
+        cost_category: "quality_improvement"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Create the new development component"
+      action: "create"
+      model: "portfolio_component"
+      save_as: "comp_nd"
+      as_user: "validator"
+      values:
+        title: "New development component"
+        portfolio_id: "REC: portfolio_open.id"
+        work_type: "project"
+        progress_method: "manual"
+        cost_category: "new_development"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Create the component that will be stopped"
+      action: "create"
+      model: "portfolio_component"
+      save_as: "comp_stop"
+      as_user: "validator"
+      values:
+        title: "Stopped component"
+        portfolio_id: "REC: portfolio_open.id"
+        work_type: "project"
+        progress_method: "manual"
+        cost_category: "core_service"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+
+scenarios:
+  - name: "The cost composition follows the latest completed cycle"
+    steps:
+      - step: "Without a completed cycle nothing is allocated"
+        action: "assert"
+        target: "portfolio_open"
+        refresh: true
+        asserts:
+          actual_core_service_percent:
+            type: "value"
+            expected: 0.0
+          actual_quality_improvement_percent:
+            type: "value"
+            expected: 0.0
+          actual_new_development_percent:
+            type: "value"
+            expected: 0.0
+          cost_composition_deviation:
+            type: "value"
+            expected: 60.0
+          is_cost_composition_off:
+            type: "value"
+            expected: true
+      - step: "Create the cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc1"
+        as_user: "validator"
+        values:
+          title: "Cost composition cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-01-15
+      - step: "Keep the core service component with 50"
+        action: "create"
+        model: "portfolio_cycle.line"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp_core.id"
+          decision: "keep"
+          amount_allocated: 50.0
+      - step: "Improve the quality improvement component with 30"
+        action: "create"
+        model: "portfolio_cycle.line"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp_qi.id"
+          decision: "improve"
+          amount_allocated: 30.0
+      - step: "Keep the new development component with 20"
+        action: "create"
+        model: "portfolio_cycle.line"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp_nd.id"
+          decision: "keep"
+          amount_allocated: 20.0
+      - step: "Stop the fourth component, its allocation is not counted"
+        action: "create"
+        model: "portfolio_cycle.line"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp_stop.id"
+          decision: "stop"
+          amount_allocated: 100.0
+      - step: "A cycle that is not completed does not count"
+        action: "assert"
+        target: "portfolio_open"
+        refresh: true
+        asserts:
+          actual_core_service_percent:
+            type: "value"
+            expected: 0.0
+      - step: "Complete the cycle"
+        action: "call"
+        target: "cyc1"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "The composition is 50/30/20 and off the 60/30/10 target"
+        action: "assert"
+        target: "portfolio_open"
+        refresh: true
+        asserts:
+          actual_core_service_percent:
+            type: "value"
+            expected: 50.0
+          actual_quality_improvement_percent:
+            type: "value"
+            expected: 30.0
+          actual_new_development_percent:
+            type: "value"
+            expected: 20.0
+          cost_composition_deviation:
+            type: "value"
+            expected: 10.0
+          is_cost_composition_off:
+            type: "value"
+            expected: true
+      - step: "A deviation equal to the tolerance is not off"
+        action: "write"
+        target: "portfolio_open"
+        as_user: "validator"
+        values:
+          composition_tolerance: 10.0
+      - step: "The portfolio is within the tolerance"
+        action: "assert"
+        target: "portfolio_open"
+        refresh: true
+        asserts:
+          cost_composition_deviation:
+            type: "value"
+            expected: 10.0
+          is_cost_composition_off:
+            type: "value"
+            expected: false
+
+  - name: "Without a cost category target there is no deviation"
+    steps:
+      - step: "Create the cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc1"
+        as_user: "validator"
+        values:
+          title: "Cost composition cycle"
+          portfolio_id: "REC: portfolio_open.id"
+          cycle_type: "regular"
+          date_decision: 2026-02-10
+      - step: "Keep the core service component with 10"
+        action: "create"
+        model: "portfolio_cycle.line"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp_core.id"
+          decision: "keep"
+          amount_allocated: 10.0
+      - step: "Complete the cycle"
+        action: "call"
+        target: "cyc1"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Empty the target"
+        action: "write"
+        target: "portfolio_open"
+        as_user: "validator"
+        values:
+          target_core_service_percent: 0.0
+          target_quality_improvement_percent: 0.0
+          target_new_development_percent: 0.0
+      - step: "The actual share stays and the deviation is 0"
+        action: "assert"
+        target: "portfolio_open"
+        refresh: true
+        asserts:
+          actual_core_service_percent:
+            type: "value"
+            expected: 100.0
+          cost_composition_deviation:
+            type: "value"
+            expected: 0.0
+          is_cost_composition_off:
+            type: "value"
+            expected: false
+
+  - name: "The cost category target must add up to 100 or stay empty"
+    steps:
+      - step: "A target of 60, 30 and 20 is rejected on create"
+        action: "create"
+        model: "portfolio"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must add up to 100"
+        values:
+          title: "Wrong cost target"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          target_core_service_percent: 60.0
+          target_quality_improvement_percent: 30.0
+          target_new_development_percent: 20.0
+      - step: "A target of 60, 30 and 20 is rejected on write"
+        action: "write"
+        target: "portfolio_open"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must add up to 100"
+        values:
+          target_core_service_percent: 60.0
+          target_quality_improvement_percent: 30.0
+          target_new_development_percent: 20.0
+      - step: "A target outside 0 and 100 is rejected"
+        action: "write"
+        target: "portfolio_open"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must add up to 100"
+        values:
+          target_core_service_percent: 120.0
+          target_quality_improvement_percent: -20.0
+          target_new_development_percent: 0.0
+      - step: "A target of 100, 0 and 0 is accepted"
+        action: "write"
+        target: "portfolio_open"
+        as_user: "validator"
+        values:
+          target_core_service_percent: 100.0
+          target_quality_improvement_percent: 0.0
+          target_new_development_percent: 0.0
+      - step: "An empty target is accepted and holds nothing back"
+        action: "write"
+        target: "portfolio_open"
+        as_user: "validator"
+        values:
+          target_core_service_percent: 0.0
+          target_quality_improvement_percent: 0.0
+          target_new_development_percent: 0.0
+      - step: "Without a target there is no deviation"
+        action: "assert"
+        target: "portfolio_open"
+        refresh: true
+        asserts:
+          cost_composition_deviation:
+            type: "value"
+            expected: 0.0
+          is_cost_composition_off:
+            type: "value"
+            expected: false
