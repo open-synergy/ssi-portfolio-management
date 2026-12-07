@@ -14,6 +14,32 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ssi_portfolio_management_analytic_budget
+#: code:addons/ssi_portfolio_management_analytic_budget/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set cost category composition target\n"
+"Database ID: %s\n"
+"Problem: The Core Service, Quality Improvement and New Development targets must add up to 100%%.\n"
+"Solution: Change the targets so that they add up to 100%%, or leave all three at 0\n"
+msgstr ""
+
+#. module: ssi_portfolio_management_analytic_budget
+#: model:ir.model.fields,field_description:ssi_portfolio_management_analytic_budget.field_portfolio__actual_core_service_percent
+msgid "Actual Core Service (%)"
+msgstr ""
+
+#. module: ssi_portfolio_management_analytic_budget
+#: model:ir.model.fields,field_description:ssi_portfolio_management_analytic_budget.field_portfolio__actual_new_development_percent
+msgid "Actual New Development (%)"
+msgstr ""
+
+#. module: ssi_portfolio_management_analytic_budget
+#: model:ir.model.fields,field_description:ssi_portfolio_management_analytic_budget.field_portfolio__actual_quality_improvement_percent
+msgid "Actual Quality Improvement (%)"
+msgstr ""
+
+#. module: ssi_portfolio_management_analytic_budget
 #: model:ir.model.fields,field_description:ssi_portfolio_management_analytic_budget.field_portfolio_component__analytic_account_id
 msgid "Analytic Account"
 msgstr ""
@@ -65,6 +91,21 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_portfolio_management_analytic_budget.field_portfolio_component__cost_category
 #: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_analytic_budget.portfolio_component_view_search
 msgid "Cost Category"
+msgstr ""
+
+#. module: ssi_portfolio_management_analytic_budget
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_analytic_budget.portfolio_view_form
+msgid "Cost Category Actual"
+msgstr ""
+
+#. module: ssi_portfolio_management_analytic_budget
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_analytic_budget.portfolio_view_form
+msgid "Cost Category Target"
+msgstr ""
+
+#. module: ssi_portfolio_management_analytic_budget
+#: model:ir.model.fields,field_description:ssi_portfolio_management_analytic_budget.field_portfolio__cost_composition_deviation
+msgid "Cost Composition Deviation (points)"
 msgstr ""
 
 #. module: ssi_portfolio_management_analytic_budget
@@ -152,6 +193,14 @@ msgid ""
 msgstr ""
 
 #. module: ssi_portfolio_management_analytic_budget
+#: model:ir.model.fields,help:ssi_portfolio_management_analytic_budget.field_portfolio__cost_composition_deviation
+msgid ""
+"Largest absolute difference, in percentage points, between the target and "
+"the actual share of a cost category. It is 0 when there is no cost category "
+"target."
+msgstr ""
+
+#. module: ssi_portfolio_management_analytic_budget
 #: model:ir.model.fields,field_description:ssi_portfolio_management_analytic_budget.field_analytic_budget_budget____last_update
 #: model:ir.model.fields,field_description:ssi_portfolio_management_analytic_budget.field_portfolio____last_update
 #: model:ir.model.fields,field_description:ssi_portfolio_management_analytic_budget.field_portfolio_component____last_update
@@ -162,6 +211,11 @@ msgstr ""
 #: model:ir.model.fields.selection,name:ssi_portfolio_management_analytic_budget.selection__portfolio_component__cost_category__new_development
 #: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_analytic_budget.portfolio_component_view_search
 msgid "New Development"
+msgstr ""
+
+#. module: ssi_portfolio_management_analytic_budget
+#: model:ir.model.fields,field_description:ssi_portfolio_management_analytic_budget.field_portfolio__is_cost_composition_off
+msgid "Off Cost Composition Target"
 msgstr ""
 
 #. module: ssi_portfolio_management_analytic_budget
@@ -248,6 +302,57 @@ msgid "Quality Improvement"
 msgstr ""
 
 #. module: ssi_portfolio_management_analytic_budget
+#: model:ir.model.fields,help:ssi_portfolio_management_analytic_budget.field_portfolio__actual_core_service_percent
+msgid ""
+"Share of the allocation of the latest completed cycle that goes to Core "
+"Service components. Only the lines decided Keep or Improve count. It is 0 "
+"when nothing is allocated."
+msgstr ""
+
+#. module: ssi_portfolio_management_analytic_budget
+#: model:ir.model.fields,help:ssi_portfolio_management_analytic_budget.field_portfolio__actual_new_development_percent
+msgid ""
+"Share of the allocation of the latest completed cycle that goes to New "
+"Development components. Only the lines decided Keep or Improve count. It is "
+"0 when nothing is allocated."
+msgstr ""
+
+#. module: ssi_portfolio_management_analytic_budget
+#: model:ir.model.fields,help:ssi_portfolio_management_analytic_budget.field_portfolio__actual_quality_improvement_percent
+msgid ""
+"Share of the allocation of the latest completed cycle that goes to Quality "
+"Improvement components. Only the lines decided Keep or Improve count. It is "
+"0 when nothing is allocated."
+msgstr ""
+
+#. module: ssi_portfolio_management_analytic_budget
+#: model:ir.model.fields,help:ssi_portfolio_management_analytic_budget.field_portfolio__target_core_service_percent
+msgid ""
+"Share of the allocation that the portfolio aims to spend on components of "
+"the Core Service cost category. When one of the cost category targets is "
+"set, the three targets must add up to 100%. Leave all three at 0 for no "
+"target."
+msgstr ""
+
+#. module: ssi_portfolio_management_analytic_budget
+#: model:ir.model.fields,help:ssi_portfolio_management_analytic_budget.field_portfolio__target_new_development_percent
+msgid ""
+"Share of the allocation that the portfolio aims to spend on components of "
+"the New Development cost category. When one of the cost category targets is "
+"set, the three targets must add up to 100%. Leave all three at 0 for no "
+"target."
+msgstr ""
+
+#. module: ssi_portfolio_management_analytic_budget
+#: model:ir.model.fields,help:ssi_portfolio_management_analytic_budget.field_portfolio__target_quality_improvement_percent
+msgid ""
+"Share of the allocation that the portfolio aims to spend on components of "
+"the Quality Improvement cost category. When one of the cost category targets"
+" is set, the three targets must add up to 100%. Leave all three at 0 for no "
+"target."
+msgstr ""
+
+#. module: ssi_portfolio_management_analytic_budget
 #: model:ir.model.fields,help:ssi_portfolio_management_analytic_budget.field_portfolio_component__amount_cost_realization
 msgid "Sum of the cost realization of the analytic budgets of the component."
 msgstr ""
@@ -255,4 +360,26 @@ msgstr ""
 #. module: ssi_portfolio_management_analytic_budget
 #: model:ir.model.fields,help:ssi_portfolio_management_analytic_budget.field_portfolio_component__amount_planned_cost
 msgid "Sum of the planned cost of the analytic budgets of the component."
+msgstr ""
+
+#. module: ssi_portfolio_management_analytic_budget
+#: model:ir.model.fields,field_description:ssi_portfolio_management_analytic_budget.field_portfolio__target_core_service_percent
+msgid "Target Core Service (%)"
+msgstr ""
+
+#. module: ssi_portfolio_management_analytic_budget
+#: model:ir.model.fields,field_description:ssi_portfolio_management_analytic_budget.field_portfolio__target_new_development_percent
+msgid "Target New Development (%)"
+msgstr ""
+
+#. module: ssi_portfolio_management_analytic_budget
+#: model:ir.model.fields,field_description:ssi_portfolio_management_analytic_budget.field_portfolio__target_quality_improvement_percent
+msgid "Target Quality Improvement (%)"
+msgstr ""
+
+#. module: ssi_portfolio_management_analytic_budget
+#: model:ir.model.fields,help:ssi_portfolio_management_analytic_budget.field_portfolio__is_cost_composition_off
+msgid ""
+"Ticked when the cost composition deviation is above the composition "
+"tolerance of the portfolio."
 msgstr ""
