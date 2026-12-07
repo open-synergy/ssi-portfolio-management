@@ -25,6 +25,23 @@ after every non-cancelled sub-portfolio is approved or done, so a tree is
 approved from the leaves up. An open portfolio can be finished, and a draft,
 waiting or open portfolio can be cancelled.
 
+A portfolio holds components, the pieces of work that are proposed to it. A
+component has an owner, a department, a period, a work type and a progress
+method. Progress is measured by weighted milestones, by a manual figure or by
+Python code. The work type drives the portfolio mode: services and processes
+are run work, every other type is improvement work. While a component is
+running its health is compared with the schedule of its period, using the
+yellow and red thresholds of the portfolio. A component remembers the day it
+was proposed and is flagged as a late proposal when that day is after the
+intake deadline of the portfolio. Components follow their own approval
+workflow and, once approved, are started explicitly.
+
+A portfolio can point to a previous portfolio. The Copy Run Components button
+then copies the run components of the previous portfolio that are still
+alive, together with their milestones and logic lines, as new draft
+components. Components that were already copied are skipped, so the button can
+be pressed again safely.
+
 This module does not depend on the strategic management modules. The link to
 strategy plans is provided by a separate glue module.
 
@@ -45,6 +62,24 @@ Portfolio
 * `Reset Document Number <docs/portfolio/13-reset-number.html>`_
 * `Restart Approval Process <docs/portfolio/14-restart-approval.html>`_
 * `Reload Template Policy <docs/portfolio/15-reload-policy-template.html>`_
+* `Copy Run Components <docs/portfolio/16-copy-run-component.html>`_
+
+Portfolio Component
+-------------------
+
+* `Create Portfolio Component <docs/portfolio_component/01-create.html>`_
+* `Edit Portfolio Component <docs/portfolio_component/02-edit.html>`_
+* `Confirm Portfolio Component <docs/portfolio_component/04-confirm.html>`_
+* `Approve Portfolio Component <docs/portfolio_component/05-approve.html>`_
+* `Reject Portfolio Component <docs/portfolio_component/06-reject.html>`_
+* `Start Portfolio Component <docs/portfolio_component/07-start.html>`_
+* `Finish Portfolio Component <docs/portfolio_component/09-finish.html>`_
+* `Cancel Portfolio Component <docs/portfolio_component/10-cancel.html>`_
+* `Terminate Portfolio Component <docs/portfolio_component/11-terminate.html>`_
+* `Restart Portfolio Component <docs/portfolio_component/12-restart.html>`_
+* `Reset Document Number <docs/portfolio_component/13-reset-number.html>`_
+* `Restart Approval Process <docs/portfolio_component/14-restart-approval.html>`_
+* `Reload Template Policy <docs/portfolio_component/15-reload-policy-template.html>`_
 
 
 Installation
