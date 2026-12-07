@@ -113,6 +113,23 @@
                         <field name="health_red_threshold" />
                     </group>
                 </page>
+                <page name="criteria" string="Scoring Criteria">
+                    <field name="criterion_ids" colspan="4" nolabel="1">
+                        <tree editable="bottom">
+                            <field name="sequence" widget="handle" />
+                            <field name="name" />
+                            <field name="weight" />
+                            <field name="description" />
+                        </tree>
+                        <form>
+                            <group name="criterion_form_1" colspan="4" col="2">
+                                <field name="name" />
+                                <field name="weight" />
+                                <field name="description" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
                 <page name="component" string="Components">
                     <div name="component_action">
                         <button

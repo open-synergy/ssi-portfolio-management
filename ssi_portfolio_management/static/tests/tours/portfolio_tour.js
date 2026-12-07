@@ -171,6 +171,86 @@ odoo.define("ssi_portfolio_management.portfolio_tour", function (require) {
         )
     );
 
+    // IK: docs/portfolio/17-set-scoring-criteria.md
+    tour.register(
+        "ssi_portfolio_management_portfolio_set_scoring_criteria",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(
+            // Flow 1 -- Open the Portfolio Management > Portfolio > Portfolios menu.
+            openPortfolioList(),
+            // Flow 2 -- Open the draft portfolio that needs criteria.
+            openPortfolioByTitle("Tour Portfolio Criteria"),
+            [
+                // Flow 3 -- Click the Edit button.
+                {
+                    content: "Click Edit",
+                    trigger: ".o_form_button_edit",
+                    extra_trigger: ".o_form_view.o_form_readonly",
+                },
+                // Flow 4 -- Open the Scoring Criteria tab.
+                {
+                    content: "Open the Scoring Criteria tab",
+                    trigger: ".o_notebook .nav-link:contains(Scoring Criteria)",
+                    extra_trigger: ".o_form_view.o_form_editable",
+                },
+                // Flow 5 -- Click Add a line and fill in the criterion.
+                {
+                    content: "Click Add a line",
+                    trigger: ".tab-pane.active .o_field_x2many_list_row_add a",
+                    extra_trigger:
+                        ".o_notebook .nav-link.active:contains(Scoring Criteria)",
+                },
+                {
+                    content: "Type the Name",
+                    trigger:
+                        ".tab-pane.active .o_selected_row .o_field_widget[name='name']",
+                    run: "text Tour Criterion Alpha",
+                },
+                {
+                    content: "Type the Weight",
+                    trigger:
+                        ".tab-pane.active .o_selected_row .o_field_widget[name='weight']",
+                    run: "text 100",
+                },
+                // Flow 7 -- Click Save.
+                {
+                    content: "Save the record",
+                    trigger: ".o_form_button_save",
+                    extra_trigger: ".o_form_view.o_form_editable",
+                },
+                {
+                    content: "Record is saved",
+                    trigger: ".o_form_view.o_form_readonly",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+                // Post-Condition -- the criterion is listed on the tab and
+                // the status remains Draft. The criterion name is never on
+                // this form before the row is added and saved.
+                {
+                    content: "The criterion is listed",
+                    trigger:
+                        ".tab-pane.active .o_data_row:contains(Tour Criterion Alpha)",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+                {
+                    content: "Status is still Draft",
+                    trigger:
+                        ".o_statusbar_status .o_arrow_button[data-value='draft'].btn-primary",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+            ]
+        )
+    );
+
     // IK: docs/portfolio/04-confirm.md
     tour.register(
         "ssi_portfolio_management_portfolio_confirm",

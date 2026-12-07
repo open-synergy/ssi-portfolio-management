@@ -48,6 +48,21 @@ The decision of a component is the one of the completed cycle with the latest
 decision date. A component can only be started when that decision is keep or
 improve.
 
+Components are scored before they are decided. While a portfolio is a draft it
+holds scoring criteria, each with a weight, and the weights must add up to 100
+before the portfolio can be confirmed. A portfolio without criteria is not
+scored. In a decision cycle every line gets a score from 0 to 100 for each
+criterion, and the Load Candidates and Load Scores buttons create the missing
+scores. The total score of a line is the sum of each score multiplied by the
+weight of its criterion. The lines are ranked from the highest total score, a
+tie going to the smaller requested amount, and the requested amounts are added
+up down the ranking: a line whose cumulative amount fits in the envelope of the
+portfolio is above the envelope line, the others are below it. A cycle of a
+portfolio with criteria cannot be confirmed while a line is missing a score. The
+criteria are locked once the portfolio leaves draft and the scores are locked
+once the cycle leaves draft. The rank only helps to prioritise: the decision on
+each line is still entered by hand.
+
 A portfolio can point to a previous portfolio. The Copy Run Components button
 then copies the run components of the previous portfolio that are still
 alive, together with their milestones and logic lines, as new draft
@@ -75,6 +90,7 @@ Portfolio
 * `Restart Approval Process <docs/portfolio/14-restart-approval.html>`_
 * `Reload Template Policy <docs/portfolio/15-reload-policy-template.html>`_
 * `Copy Run Components <docs/portfolio/16-copy-run-component.html>`_
+* `Set Scoring Criteria <docs/portfolio/17-set-scoring-criteria.html>`_
 
 Portfolio Decision Cycle
 ------------------------
@@ -89,6 +105,7 @@ Portfolio Decision Cycle
 * `Reset Document Number <docs/portfolio_cycle/13-reset-number.html>`_
 * `Restart Approval Process <docs/portfolio_cycle/14-restart-approval.html>`_
 * `Reload Template Policy <docs/portfolio_cycle/15-reload-policy-template.html>`_
+* `Score Components <docs/portfolio_cycle/16-score-components.html>`_
 
 Portfolio Component
 -------------------
