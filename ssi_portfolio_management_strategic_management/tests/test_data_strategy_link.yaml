@@ -112,6 +112,7 @@ setup:
       values:
         title: "Objective Q"
         plan_id: "REC: plan_q.id"
+        department_id: "REC: dept_b.id"
         perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
     - step: "Create KPI of plan Q"
       action: "create"
