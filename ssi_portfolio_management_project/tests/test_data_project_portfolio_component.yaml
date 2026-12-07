@@ -1,0 +1,252 @@
+setup:
+  steps:
+    - step: "Create validator user"
+      action: "create"
+      model: "res.users"
+      save_as: "validator"
+      values:
+        name: "Portfolio Project Validator"
+        login: "EVAL: 'val%s' % datetime.now().strftime('%H%M%S%f')"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: project.group_project_manager",
+                "REF: ssi_portfolio_management.portfolio_validator_group",
+                "REF: ssi_portfolio_management.portfolio_component_validator_group",
+                "REF: ssi_portfolio_management.portfolio_cycle_validator_group",
+              ],
+            ]
+    - step: "Create the running portfolio"
+      action: "create"
+      model: "portfolio"
+      save_as: "portfolio_open"
+      as_user: "validator"
+      values:
+        title: "Project portfolio"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Start the running portfolio"
+      action: "call"
+      target: "portfolio_open"
+      method: "action_open"
+      as_user: "validator"
+      context:
+        bypass_policy_check: true
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create the component that will run"
+      action: "create"
+      model: "portfolio_component"
+      save_as: "comp_open"
+      as_user: "validator"
+      values:
+        title: "Source component"
+        portfolio_id: "REC: portfolio_open.id"
+        work_type: "project"
+        progress_method: "manual"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Confirm the component that will run"
+      action: "call"
+      target: "comp_open"
+      method: "action_confirm"
+      as_user: "validator"
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the component that will run"
+      action: "call"
+      target: "comp_open"
+      method: "action_approve_approval"
+      as_user: "validator"
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+        approved:
+          type: "value"
+          expected: true
+    - step: "Decide Keep on the component in a cycle of the portfolio"
+      action: "create"
+      model: "portfolio_cycle"
+      save_as: "cyc_open"
+      as_user: "validator"
+      values:
+        title: "Project decision cycle"
+        portfolio_id: "REC: portfolio_open.id"
+        date_decision: 2026-06-01
+        line_ids:
+          - - 0
+            - 0
+            - component_id: "REC: comp_open.id"
+              decision: "keep"
+    - step: "Complete the cycle"
+      action: "call"
+      target: "cyc_open"
+      method: "action_done"
+      as_user: "validator"
+      context:
+        bypass_policy_check: true
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "done"
+    - step: "Start the component"
+      action: "call"
+      target: "comp_open"
+      method: "action_open"
+      as_user: "validator"
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create a component that stays a draft"
+      action: "create"
+      model: "portfolio_component"
+      save_as: "comp_draft"
+      as_user: "validator"
+      values:
+        title: "Draft component"
+        portfolio_id: "REC: portfolio_open.id"
+        work_type: "project"
+        progress_method: "manual"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+
+scenarios:
+  - name: "A running component creates its project"
+    steps:
+      - step: "The component has no project yet"
+        action: "assert"
+        target: "comp_open"
+        refresh: true
+        asserts:
+          project_count:
+            type: "value"
+            expected: 0
+          project_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 0
+      - step: "Create the project from the component"
+        action: "call"
+        target: "comp_open"
+        method: "action_create_project"
+        as_user: "validator"
+      - step: "The component shows one project"
+        action: "assert"
+        target: "comp_open"
+        refresh: true
+        asserts:
+          project_count:
+            type: "value"
+            expected: 1
+          project_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "Find the new project"
+        action: "search"
+        model: "project.project"
+        domain:
+          - ["portfolio_component_id", "=", "REC: comp_open.id"]
+        save_as: "new_project"
+        expect_count: 1
+        as_user: "validator"
+      - step: "The project is named after the component and linked to it"
+        action: "assert"
+        target: "new_project"
+        asserts:
+          name:
+            type: "value"
+            operator: "contains"
+            expected: "Source component"
+          portfolio_component_id:
+            type: "m2o"
+            expected: "REC: comp_open"
+
+  - name: "A component that is not running cannot create a project"
+    steps:
+      - step: "Create the project from a draft component"
+        action: "call"
+        target: "comp_draft"
+        method: "action_create_project"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "must be On Progress"
+      - step: "The draft component has no project"
+        action: "assert"
+        target: "comp_draft"
+        refresh: true
+        asserts:
+          project_count:
+            type: "value"
+            expected: 0
+
+  - name: "An existing project is linked to the component"
+    steps:
+      - step: "Create a project without a component"
+        action: "create"
+        model: "project.project"
+        save_as: "free_project"
+        as_user: "validator"
+        values:
+          name: "Free project"
+      - step: "The project has no component and the component no project"
+        action: "assert"
+        target: "comp_open"
+        refresh: true
+        asserts:
+          project_count:
+            type: "value"
+            expected: 0
+      - step: "Link the project to the component"
+        action: "write"
+        target: "free_project"
+        as_user: "validator"
+        values:
+          portfolio_component_id: "REC: comp_open.id"
+      - step: "The project is listed on the component"
+        action: "assert"
+        target: "comp_open"
+        refresh: true
+        asserts:
+          project_count:
+            type: "value"
+            expected: 1
+          project_ids:
+            type: "o2m"
+            check: "contains"
+            expected_records:
+              - "REC: free_project"
+
+  - name: "A project of another company is rejected"
+    steps:
+      - step: "Create another company"
+        action: "create"
+        model: "res.company"
+        save_as: "other_company"
+        values:
+          name: "Other project company"
+      - step: "Create a project of the other company on the component"
+        action: "create"
+        model: "project.project"
+        values:
+          name: "Other company project"
+          company_id: "REC: other_company.id"
+          portfolio_component_id: "REC: comp_open.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "different companies"
