@@ -141,3 +141,18 @@ scenarios:
           portfolio_id: "REC: portfolio_draft.id"
           name: "Risk"
           weight: 0.0
+
+  - name: "A criterion can be deleted while the portfolio is a draft"
+    steps:
+      - step: "Delete criterion B"
+        action: "unlink"
+        target: "crit_b"
+        as_user: "validator"
+      - step: "Only criterion A is left"
+        action: "search"
+        model: "portfolio.criterion"
+        domain:
+          - ["portfolio_id", "=", "REC: portfolio_draft.id"]
+        save_as: "left"
+        expect_count: 1
+        as_user: "validator"

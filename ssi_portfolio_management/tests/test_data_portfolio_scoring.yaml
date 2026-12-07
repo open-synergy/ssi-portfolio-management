@@ -287,6 +287,18 @@ scenarios:
         save_as: "scores_a"
         expect_count: 3
         as_user: "validator"
+      - step: "Delete the scores of criterion A in the draft cycle"
+        action: "unlink"
+        target: "scores_a"
+        as_user: "validator"
+      - step: "Only the scores of criterion B are left"
+        action: "search"
+        model: "portfolio_cycle.score"
+        domain:
+          - ["cycle_id", "=", "REC: cyc.id"]
+        save_as: "scores_left"
+        expect_count: 3
+        as_user: "validator"
 
   - name: "Load scores completes the missing scores and is repeatable"
     steps:

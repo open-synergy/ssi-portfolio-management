@@ -155,13 +155,9 @@ class PortfolioCycleLine(models.Model):
         :return: sum of the requested amounts of this line and of the
             lines that rank above it
         """
-        self.ensure_one()
-        result = 0.0
-        for line in self._get_ranked_lines():
-            result += line.amount_requested
-            if line == self:
-                break
-        return result
+        ranked = self._get_ranked_lines()
+        position = list(ranked).index(self)
+        return sum(ranked[: position + 1].mapped("amount_requested"))
 
     @api.depends(
         "score_total",
