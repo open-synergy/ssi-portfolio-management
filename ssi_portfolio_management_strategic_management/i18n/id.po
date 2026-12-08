@@ -1,0 +1,703 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_portfolio_management_strategic_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change objective composition targets\n"
+"Database ID: %s\n"
+"Problem: The targets can only be changed while the portfolio is a draft or "
+"open.\n"
+"Solution: Restart the portfolio to draft before changing its targets\n"
+msgstr ""
+"\n"
+"Konteks: Mengubah target komposisi sasaran\n"
+"ID Basis Data: %s\n"
+"Masalah: Target hanya dapat diubah selama portofolio berstatus draf atau "
+"dibuka.\n"
+"Solusi: Mulai ulang portofolio ke draf sebelum mengubah targetnya\n"
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/portfolio_cycle.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set cycle strategy review\n"
+"Database ID: %s\n"
+"Problem: The review must be a review of the plan of the portfolio.\n"
+"Solution: Select a review of the plan that the portfolio serves\n"
+msgstr ""
+"\n"
+"Konteks: Menetapkan tinjauan strategi siklus\n"
+"ID Basis Data: %s\n"
+"Masalah: Tinjauan harus merupakan tinjauan atas rencana portofolio.\n"
+"Solusi: Pilih tinjauan atas rencana yang dilayani portofolio\n"
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/portfolio_objective_target.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set objective composition target\n"
+"Database ID: %s\n"
+"Problem: An objective can have only one target in a portfolio.\n"
+"Solution: Change the existing target of the objective instead\n"
+msgstr ""
+"\n"
+"Konteks: Menetapkan target komposisi sasaran\n"
+"ID Basis Data: %s\n"
+"Masalah: Sebuah sasaran hanya dapat memiliki satu target dalam portofolio.\n"
+"Solusi: Ubah target sasaran yang sudah ada\n"
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/portfolio_objective_target.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set objective composition target\n"
+"Database ID: %s\n"
+"Problem: The objective must belong to the plan of the portfolio.\n"
+"Solution: Select an objective of the plan that the portfolio serves\n"
+msgstr ""
+"\n"
+"Konteks: Menetapkan target komposisi sasaran\n"
+"ID Basis Data: %s\n"
+"Masalah: Sasaran harus merupakan bagian dari rencana portofolio.\n"
+"Solusi: Pilih sasaran dari rencana yang dilayani portofolio\n"
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/portfolio_objective_target.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set objective composition target\n"
+"Database ID: %s\n"
+"Problem: The target of an objective must be between 0 and 100.\n"
+"Solution: Enter a target between 0 and 100\n"
+msgstr ""
+"\n"
+"Konteks: Menetapkan target komposisi sasaran\n"
+"ID Basis Data: %s\n"
+"Masalah: Target sebuah sasaran harus berada di antara 0 dan 100.\n"
+"Solusi: Masukkan target di antara 0 dan 100\n"
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/portfolio_objective_target.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set objective composition target\n"
+"Database ID: %s\n"
+"Problem: The targets of the objectives cannot add up to more than 100.\n"
+"Solution: Lower the target of an objective so that the total fits in 100\n"
+msgstr ""
+"\n"
+"Konteks: Menetapkan target komposisi sasaran\n"
+"ID Basis Data: %s\n"
+"Masalah: Total target para sasaran tidak boleh lebih dari 100.\n"
+"Solusi: Turunkan target sebuah sasaran agar totalnya tidak melebihi 100\n"
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/strategy_review.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Start rebalancing\n"
+"Database ID: %s\n"
+"Problem: A rebalancing can only be started from a confirmed or done review.\n"
+"Solution: Confirm the review before starting the rebalancing\n"
+msgstr ""
+"\n"
+"Konteks: Memulai penyeimbangan ulang\n"
+"ID Basis Data: %s\n"
+"Masalah: Penyeimbangan ulang hanya dapat dimulai dari tinjauan yang "
+"dikonfirmasi atau selesai.\n"
+"Solusi: Konfirmasi tinjauan sebelum memulai penyeimbangan ulang\n"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__deviation
+msgid ""
+"Absolute difference, in percentage points, between the target and the actual "
+"share."
+msgstr "Selisih mutlak, dalam poin persentase, antara target dan porsi aktual."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__actual_percent
+msgid "Actual (%)"
+msgstr "Aktual (%)"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__strategy_review_line__health__yellow
+msgid "At Risk"
+msgstr "Berisiko"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__portfolio_component__contribution_status__candidate
+msgid "Candidate"
+msgstr "Kandidat"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__capability_ids
+msgid "Capabilities"
+msgstr "Kapabilitas"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component__capability_ids
+msgid "Capabilities of the organization that this component builds."
+msgstr "Kapabilitas organisasi yang dibangun oleh komponen ini."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_res_company
+msgid "Companies"
+msgstr "Perusahaan"
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/strategy_review_action.py:0
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_action__component_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_line__component_id
+#, python-format
+msgid "Component"
+msgstr "Komponen"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__contribution_evidence
+msgid "Contribution Evidence"
+msgstr "Bukti Kontribusi"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__contribution_status
+msgid "Contribution Status"
+msgstr "Status Kontribusi"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_strategic_management.strategy_review_view_form
+msgid "Cycles"
+msgstr "Siklus"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_strategy_review__cycle_ids
+msgid "Decision cycles of portfolios that follow up this review."
+msgstr "Siklus keputusan portofolio yang menindaklanjuti tinjauan ini."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__deviation
+msgid "Deviation (points)"
+msgstr "Deviasi (poin)"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_logic_line__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_milestone__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_cycle__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_res_company__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_capability__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_plan__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_action__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_line__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_milestone__evidence_level_id
+msgid "Evidence Level"
+msgstr "Tingkat Bukti"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component__contribution_evidence
+msgid ""
+"Evidence that supports or refutes the contribution of this component to its "
+"objectives and KPIs."
+msgstr ""
+"Bukti yang mendukung atau membantah kontribusi komponen ini terhadap sasaran "
+"dan KPI-nya."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_line__health
+msgid "Health"
+msgstr "Kesehatan"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_strategy_review_line__health
+msgid "Health of the component at the time of the snapshot."
+msgstr "Kesehatan komponen pada saat snapshot."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component__contribution_status
+msgid ""
+"How far the link between this component and its objectives and KPIs is "
+"supported by evidence: Hypothesis = assumed, Candidate = first evidence "
+"found, Proven = confirmed, Rejected = refuted."
+msgstr ""
+"Sejauh mana keterkaitan antara komponen ini dengan sasaran dan KPI-nya "
+"didukung oleh bukti: Hipotesis = diasumsikan, Kandidat = bukti pertama "
+"ditemukan, Terbukti = dikonfirmasi, Ditolak = dibantah."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__portfolio_component__contribution_status__hypothesis
+msgid "Hypothesis"
+msgstr "Hipotesis"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_logic_line__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_milestone__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_cycle__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_res_company__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_capability__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_plan__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_action__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_logic_line__kpi_id
+msgid "KPI"
+msgstr "KPI"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component_logic_line__kpi_id
+msgid ""
+"KPI that measures this stage. It must be one of the KPIs of the component."
+msgstr "KPI yang mengukur tahapan ini. Harus salah satu dari KPI komponen."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__kpi_ids
+msgid "KPIs"
+msgstr "KPI"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component__kpi_ids
+msgid "KPIs of the selected objectives that this component is meant to move."
+msgstr "KPI dari sasaran terpilih yang hendak digerakkan oleh komponen ini."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_strategy_review_action__action_type
+msgid "Kind of correction that is decided."
+msgstr "Jenis koreksi yang diputuskan."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_logic_line____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_milestone____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_cycle____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_res_company____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_capability____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_plan____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_action____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_line____last_update
+msgid "Last Modified on"
+msgstr "Terakhir Diubah pada"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component_milestone__evidence_level_id
+msgid "Level of the evidence that the milestone has been completed."
+msgstr "Tingkat bukti bahwa tonggak (milestone) telah diselesaikan."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__strategy_review_action__action_type__new_initiative
+msgid "New Component"
+msgstr "Komponen Baru"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review__cycle_count
+msgid "Number of Cycles"
+msgstr "Jumlah Siklus"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_strategy_review__cycle_count
+msgid "Number of decision cycles that follow up this review."
+msgstr "Jumlah siklus keputusan yang menindaklanjuti tinjauan ini."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__objective_id
+msgid "Objective"
+msgstr "Sasaran"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio__objective_target_ids
+msgid "Objective Composition Targets"
+msgstr "Target Komposisi Sasaran"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__objective_id
+msgid ""
+"Objective of the plan of the portfolio that the target is about. An "
+"objective can be listed only once in a portfolio."
+msgstr ""
+"Sasaran dari rencana portofolio yang menjadi subjek target. Sebuah sasaran "
+"hanya dapat didaftarkan satu kali dalam portofolio."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__objective_ids
+msgid "Objectives"
+msgstr "Sasaran"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component__objective_ids
+msgid "Objectives of the plan that this component is meant to move."
+msgstr "Sasaran dari rencana yang hendak digerakkan oleh komponen ini."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio__is_objective_composition_off
+msgid "Off Objective Composition Target"
+msgstr "Menyimpang dari Target Komposisi Sasaran"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__strategy_review_line__health__red
+msgid "Off Track"
+msgstr "Menyimpang dari Jadwal"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__strategy_review_line__health__green
+msgid "On Track"
+msgstr "Sesuai Jadwal"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_logic_line__outcome_id
+msgid "Outcome"
+msgstr "Hasil"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component_logic_line__outcome_id
+msgid ""
+"Outcome that this stage leads to. It must belong to one of the objectives of "
+"the component."
+msgstr ""
+"Hasil yang dituju oleh tahapan ini. Harus termasuk dalam salah satu sasaran "
+"komponen."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__outcome_ids
+msgid "Outcomes"
+msgstr "Hasil"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component__outcome_ids
+msgid "Outcomes of the selected objectives that this component leads to."
+msgstr "Hasil dari sasaran terpilih yang dituju oleh komponen ini."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio__plan_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__plan_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_cycle__plan_id
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_strategic_management.portfolio_component_view_search
+msgid "Plan"
+msgstr "Rencana"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_portfolio
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__portfolio_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__portfolio_id
+msgid "Portfolio"
+msgstr "Portofolio"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_portfolio_objective_target
+msgid "Portfolio - Objective Composition Target"
+msgstr "Portofolio - Target Komposisi Sasaran"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_portfolio_component
+#: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__strategy_review_line__line_type__initiative
+msgid "Portfolio Component"
+msgstr "Komponen Portofolio"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_portfolio_component_logic_line
+msgid "Portfolio Component - Logic Line"
+msgstr "Komponen Portofolio - Baris Logika"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_portfolio_component_milestone
+msgid "Portfolio Component - Milestone"
+msgstr "Komponen Portofolio - Tonggak (Milestone)"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_capability__component_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_plan__component_ids
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_strategic_management.strategy_capability_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_strategic_management.strategy_plan_view_form
+msgid "Portfolio Components"
+msgstr "Komponen Portofolio"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_portfolio_cycle
+msgid "Portfolio Cycle"
+msgstr "Siklus Portofolio"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_strategic_management.res_company_view_form
+msgid "Portfolio Management"
+msgstr "Manajemen Portofolio"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:res.groups,name:ssi_portfolio_management_strategic_management.portfolio_plan_setting_group
+msgid "Portfolio Plan Requirement"
+msgstr "Persyaratan Rencana Portofolio"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_res_company__portfolio_plan_required
+msgid "Portfolio Requires Strategy Plan"
+msgstr "Portofolio Mensyaratkan Rencana Strategi"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_strategy_review_line__component_id
+msgid "Portfolio component that is reviewed."
+msgstr "Komponen portofolio yang ditinjau."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_strategy_review_action__component_id
+msgid ""
+"Portfolio component that this action is about. Required to revise or stop a "
+"component."
+msgstr ""
+"Komponen portofolio yang menjadi subjek tindakan ini. Wajib diisi untuk "
+"merevisi atau menghentikan komponen."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_strategy_capability__component_ids
+msgid "Portfolio components that build this capability."
+msgstr "Komponen portofolio yang membangun kapabilitas ini."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_strategy_plan__component_ids
+msgid "Portfolio components that serve this plan."
+msgstr "Komponen portofolio yang melayani rencana ini."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component__portfolio_id
+msgid "Portfolio that this component belongs to."
+msgstr "Portofolio tempat komponen ini berada."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__portfolio_id
+msgid "Portfolio that this target belongs to."
+msgstr "Portofolio tempat target ini berada."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_plan__portfolio_ids
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_strategic_management.strategy_plan_view_form
+msgid "Portfolios"
+msgstr "Portofolio"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_strategy_plan__portfolio_ids
+msgid "Portfolios that serve this plan."
+msgstr "Portofolio yang melayani rencana ini."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_line__progress
+msgid "Progress (%)"
+msgstr "Kemajuan (%)"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_strategy_review_line__progress
+msgid "Progress of the component at the time of the snapshot."
+msgstr "Kemajuan komponen pada saat snapshot."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__portfolio_component__contribution_status__proven
+msgid "Proven"
+msgstr "Terbukti"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review__cycle_ids
+msgid "Rebalancing Cycles"
+msgstr "Siklus Penyeimbangan Ulang"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__portfolio_component__contribution_status__rejected
+msgid "Rejected"
+msgstr "Ditolak"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__strategy_review_action__action_type__revise_initiative
+msgid "Revise Component"
+msgstr "Revisi Komponen"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__actual_percent
+msgid ""
+"Share of the allocation of the latest completed cycle that serves this "
+"objective. Only the lines decided Keep or Improve count, and the allocation "
+"of a component is divided equally over its objectives. It is 0 when nothing "
+"is allocated."
+msgstr ""
+"Porsi alokasi siklus terakhir yang telah selesai yang melayani sasaran ini. "
+"Hanya baris dengan keputusan Pertahankan (Keep) atau Perbaikan (Improve) "
+"yang dihitung, dan alokasi sebuah komponen dibagi rata ke seluruh "
+"sasarannya. Bernilai 0 bila tidak ada yang dialokasikan."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio__objective_target_ids
+msgid ""
+"Share of the allocation that the portfolio aims to spend on each objective "
+"of its plan. They can be changed while the portfolio is a draft or in "
+"progress, and they cannot add up to more than 100%."
+msgstr ""
+"Porsi alokasi yang ditargetkan portofolio untuk dibelanjakan pada setiap "
+"sasaran rencananya. Dapat diubah selama portofolio berstatus draf atau dalam "
+"proses, dan totalnya tidak boleh lebih dari 100%."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__target_percent
+msgid ""
+"Share of the allocation that the portfolio aims to spend on this objective, "
+"between 0 and 100. The targets of a portfolio cannot add up to more than 100."
+msgstr ""
+"Porsi alokasi yang ditargetkan portofolio untuk dibelanjakan pada sasaran "
+"ini, di antara 0 dan 100. Total target sebuah portofolio tidak boleh lebih "
+"dari 100."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_strategic_management.strategy_review_view_form
+msgid "Start Rebalancing"
+msgstr "Mulai Penyeimbangan Ulang"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__strategy_review_action__action_type__stop_initiative
+msgid "Stop Component"
+msgstr "Hentikan Komponen"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_strategic_management.portfolio_component_view_form
+msgid "Strategy"
+msgstr "Strategi"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_strategy_capability
+msgid "Strategy Capability"
+msgstr "Kapabilitas Strategi"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_strategy_plan
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_strategic_management.res_company_view_form
+msgid "Strategy Plan"
+msgstr "Rencana Strategi"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_strategy_review
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_cycle__review_id
+msgid "Strategy Review"
+msgstr "Tinjauan Strategi"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_strategy_review_action
+msgid "Strategy Review - Corrective Action"
+msgstr "Tinjauan Strategi - Tindakan Korektif"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_strategy_review_line
+msgid "Strategy Review - Line"
+msgstr "Tinjauan Strategi - Baris"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component__plan_id
+msgid ""
+"Strategy plan that owns this component. It is the plan of the portfolio of "
+"the component."
+msgstr ""
+"Rencana strategi yang memiliki komponen ini. Yaitu rencana dari portofolio "
+"komponen."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_cycle__plan_id
+msgid "Strategy plan that the portfolio of this cycle serves."
+msgstr "Rencana strategi yang dilayani portofolio siklus ini."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio__plan_id
+msgid ""
+"Strategy plan that this portfolio serves. The period of the portfolio must "
+"stay within the period of the plan."
+msgstr ""
+"Rencana strategi yang dilayani portofolio ini. Periode portofolio harus "
+"berada dalam periode rencana."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_cycle__review_id
+msgid ""
+"Strategy review that this cycle follows up. It must be a review of the plan "
+"of the portfolio."
+msgstr ""
+"Tinjauan strategi yang ditindaklanjuti siklus ini. Harus merupakan tinjauan "
+"atas rencana portofolio."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__target_percent
+msgid "Target (%)"
+msgstr "Target (%)"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio__is_objective_composition_off
+msgid ""
+"Ticked when the actual share of an objective differs from its target by more "
+"than the composition tolerance."
+msgstr ""
+"Dicentang bila porsi aktual sebuah sasaran berbeda dari targetnya melebihi "
+"toleransi komposisi."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_action__action_type
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_line__line_type
+msgid "Type"
+msgstr "Jenis"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_strategy_review_line__line_type
+msgid "What this line reviews: an objective or a KPI."
+msgstr "Yang ditinjau baris ini: sebuah sasaran atau sebuah KPI."
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_res_company__portfolio_plan_required
+msgid ""
+"When checked, a portfolio of this company cannot be confirmed before it has "
+"a strategy plan."
+msgstr ""
+"Bila dicentang, portofolio perusahaan ini tidak dapat dikonfirmasi sebelum "
+"memiliki rencana strategi."
