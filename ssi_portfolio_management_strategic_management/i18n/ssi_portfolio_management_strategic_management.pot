@@ -1,0 +1,396 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_portfolio_management_strategic_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__strategy_review_line__health__yellow
+msgid "At Risk"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__portfolio_component__contribution_status__candidate
+msgid "Candidate"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__capability_ids
+msgid "Capabilities"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component__capability_ids
+msgid "Capabilities of the organization that this component builds."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/strategy_review_action.py:0
+#: code:addons/ssi_portfolio_management_strategic_management/models/strategy_review_action.py:0
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_action__component_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_line__component_id
+#, python-format
+msgid "Component"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__contribution_evidence
+msgid "Contribution Evidence"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__contribution_status
+msgid "Contribution Status"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_logic_line__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_milestone__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_res_company__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_capability__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_plan__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_action__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_milestone__evidence_level_id
+msgid "Evidence Level"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component__contribution_evidence
+msgid ""
+"Evidence that supports or refutes the contribution of this component to its "
+"objectives and KPIs."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_line__health
+msgid "Health"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_strategy_review_line__health
+msgid "Health of the component at the time of the snapshot."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component__contribution_status
+msgid ""
+"How far the link between this component and its objectives and KPIs is "
+"supported by evidence: Hypothesis = assumed, Candidate = first evidence "
+"found, Proven = confirmed, Rejected = refuted."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__portfolio_component__contribution_status__hypothesis
+msgid "Hypothesis"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_logic_line__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_milestone__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_res_company__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_capability__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_plan__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_action__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_line__id
+msgid "ID"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_logic_line__kpi_id
+msgid "KPI"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component_logic_line__kpi_id
+msgid ""
+"KPI that measures this stage. It must be one of the KPIs of the component."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__kpi_ids
+msgid "KPIs"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component__kpi_ids
+msgid "KPIs of the selected objectives that this component is meant to move."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_strategy_review_action__action_type
+msgid "Kind of correction that is decided."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_logic_line____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_milestone____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_res_company____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_capability____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_plan____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_action____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_line____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component_milestone__evidence_level_id
+msgid "Level of the evidence that the milestone has been completed."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__strategy_review_action__action_type__new_initiative
+msgid "New Component"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__objective_ids
+msgid "Objectives"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component__objective_ids
+msgid "Objectives of the plan that this component is meant to move."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__strategy_review_line__health__red
+msgid "Off Track"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__strategy_review_line__health__green
+msgid "On Track"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_logic_line__outcome_id
+msgid "Outcome"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component_logic_line__outcome_id
+msgid ""
+"Outcome that this stage leads to. It must belong to one of the objectives of"
+" the component."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__outcome_ids
+msgid "Outcomes"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component__outcome_ids
+msgid "Outcomes of the selected objectives that this component leads to."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio__plan_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__plan_id
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_strategic_management.portfolio_component_view_search
+msgid "Plan"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_portfolio
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__portfolio_id
+msgid "Portfolio"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_portfolio_component
+#: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__strategy_review_line__line_type__initiative
+msgid "Portfolio Component"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_portfolio_component_logic_line
+msgid "Portfolio Component - Logic Line"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_portfolio_component_milestone
+msgid "Portfolio Component - Milestone"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_capability__component_ids
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_plan__component_ids
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_strategic_management.strategy_capability_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_strategic_management.strategy_plan_view_form
+msgid "Portfolio Components"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_strategic_management.res_company_view_form
+msgid "Portfolio Management"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:res.groups,name:ssi_portfolio_management_strategic_management.portfolio_plan_setting_group
+msgid "Portfolio Plan Requirement"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_res_company__portfolio_plan_required
+msgid "Portfolio Requires Strategy Plan"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_strategy_review_line__component_id
+msgid "Portfolio component that is reviewed."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_strategy_review_action__component_id
+msgid ""
+"Portfolio component that this action is about. Required to revise or stop a "
+"component."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_strategy_capability__component_ids
+msgid "Portfolio components that build this capability."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_strategy_plan__component_ids
+msgid "Portfolio components that serve this plan."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component__portfolio_id
+msgid "Portfolio that this component belongs to."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_plan__portfolio_ids
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_strategic_management.strategy_plan_view_form
+msgid "Portfolios"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_strategy_plan__portfolio_ids
+msgid "Portfolios that serve this plan."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_line__progress
+msgid "Progress (%)"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_strategy_review_line__progress
+msgid "Progress of the component at the time of the snapshot."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__portfolio_component__contribution_status__proven
+msgid "Proven"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__portfolio_component__contribution_status__rejected
+msgid "Rejected"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__strategy_review_action__action_type__revise_initiative
+msgid "Revise Component"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__strategy_review_action__action_type__stop_initiative
+msgid "Stop Component"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_strategic_management.portfolio_component_view_form
+msgid "Strategy"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_strategy_capability
+msgid "Strategy Capability"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_strategy_plan
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_strategic_management.res_company_view_form
+msgid "Strategy Plan"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_strategy_review
+msgid "Strategy Review"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_strategy_review_action
+msgid "Strategy Review - Corrective Action"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_strategy_review_line
+msgid "Strategy Review - Line"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component__plan_id
+msgid ""
+"Strategy plan that owns this component. It is the plan of the portfolio of "
+"the component."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio__plan_id
+msgid ""
+"Strategy plan that this portfolio serves. The period of the portfolio must "
+"stay within the period of the plan."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_action__action_type
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_line__line_type
+msgid "Type"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_strategy_review_line__line_type
+msgid "What this line reviews: an objective or a KPI."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_res_company__portfolio_plan_required
+msgid ""
+"When checked, a portfolio of this company cannot be confirmed before it has "
+"a strategy plan."
+msgstr ""
