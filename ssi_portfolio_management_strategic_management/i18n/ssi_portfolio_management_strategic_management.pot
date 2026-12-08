@@ -14,6 +14,95 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change objective composition targets\n"
+"Database ID: %s\n"
+"Problem: The targets can only be changed while the portfolio is a draft or open.\n"
+"Solution: Restart the portfolio to draft before changing its targets\n"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/portfolio_cycle.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set cycle strategy review\n"
+"Database ID: %s\n"
+"Problem: The review must be a review of the plan of the portfolio.\n"
+"Solution: Select a review of the plan that the portfolio serves\n"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/portfolio_objective_target.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set objective composition target\n"
+"Database ID: %s\n"
+"Problem: An objective can have only one target in a portfolio.\n"
+"Solution: Change the existing target of the objective instead\n"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/portfolio_objective_target.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set objective composition target\n"
+"Database ID: %s\n"
+"Problem: The objective must belong to the plan of the portfolio.\n"
+"Solution: Select an objective of the plan that the portfolio serves\n"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/portfolio_objective_target.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set objective composition target\n"
+"Database ID: %s\n"
+"Problem: The target of an objective must be between 0 and 100.\n"
+"Solution: Enter a target between 0 and 100\n"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/portfolio_objective_target.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set objective composition target\n"
+"Database ID: %s\n"
+"Problem: The targets of the objectives cannot add up to more than 100.\n"
+"Solution: Lower the target of an objective so that the total fits in 100\n"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/strategy_review.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Start rebalancing\n"
+"Database ID: %s\n"
+"Problem: A rebalancing can only be started from a confirmed or done review.\n"
+"Solution: Confirm the review before starting the rebalancing\n"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__deviation
+msgid ""
+"Absolute difference, in percentage points, between the target and the actual"
+" share."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__actual_percent
+msgid "Actual (%)"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
 #: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__strategy_review_line__health__yellow
 msgid "At Risk"
 msgstr ""
@@ -58,10 +147,37 @@ msgid "Contribution Status"
 msgstr ""
 
 #. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_strategic_management.strategy_review_view_form
+msgid "Cycles"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_strategy_review__cycle_ids
+msgid "Decision cycles of portfolios that follow up this review."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__deviation
+msgid "Deviation (points)"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio__display_name
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__display_name
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_logic_line__display_name
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_milestone__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_cycle__display_name
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__display_name
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_res_company__display_name
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_capability__display_name
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_plan__display_name
@@ -111,6 +227,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__id
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_logic_line__id
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_milestone__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_cycle__id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__id
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_res_company__id
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_capability__id
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_plan__id
@@ -151,6 +269,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component____last_update
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_logic_line____last_update
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component_milestone____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_cycle____last_update
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target____last_update
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_res_company____last_update
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_capability____last_update
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_plan____last_update
@@ -158,6 +278,16 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_action____last_update
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review_line____last_update
 msgid "Last Modified on"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__write_date
+msgid "Last Updated on"
 msgstr ""
 
 #. module: ssi_portfolio_management_strategic_management
@@ -171,6 +301,33 @@ msgid "New Component"
 msgstr ""
 
 #. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review__cycle_count
+msgid "Number of Cycles"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_strategy_review__cycle_count
+msgid "Number of decision cycles that follow up this review."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__objective_id
+msgid "Objective"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio__objective_target_ids
+msgid "Objective Composition Targets"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__objective_id
+msgid ""
+"Objective of the plan of the portfolio that the target is about. An "
+"objective can be listed only once in a portfolio."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__objective_ids
 msgid "Objectives"
 msgstr ""
@@ -178,6 +335,11 @@ msgstr ""
 #. module: ssi_portfolio_management_strategic_management
 #: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component__objective_ids
 msgid "Objectives of the plan that this component is meant to move."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio__is_objective_composition_off
+msgid "Off Objective Composition Target"
 msgstr ""
 
 #. module: ssi_portfolio_management_strategic_management
@@ -215,6 +377,7 @@ msgstr ""
 #. module: ssi_portfolio_management_strategic_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio__plan_id
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__plan_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_cycle__plan_id
 #: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_strategic_management.portfolio_component_view_search
 msgid "Plan"
 msgstr ""
@@ -222,7 +385,13 @@ msgstr ""
 #. module: ssi_portfolio_management_strategic_management
 #: model:ir.model,name:ssi_portfolio_management_strategic_management.model_portfolio
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_component__portfolio_id
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__portfolio_id
 msgid "Portfolio"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_portfolio_objective_target
+msgid "Portfolio - Objective Composition Target"
 msgstr ""
 
 #. module: ssi_portfolio_management_strategic_management
@@ -247,6 +416,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_strategic_management.strategy_capability_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_strategic_management.strategy_plan_view_form
 msgid "Portfolio Components"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model,name:ssi_portfolio_management_strategic_management.model_portfolio_cycle
+msgid "Portfolio Cycle"
 msgstr ""
 
 #. module: ssi_portfolio_management_strategic_management
@@ -292,6 +466,11 @@ msgid "Portfolio that this component belongs to."
 msgstr ""
 
 #. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__portfolio_id
+msgid "Portfolio that this target belongs to."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_plan__portfolio_ids
 #: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_strategic_management.strategy_plan_view_form
 msgid "Portfolios"
@@ -318,6 +497,11 @@ msgid "Proven"
 msgstr ""
 
 #. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_strategy_review__cycle_ids
+msgid "Rebalancing Cycles"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
 #: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__portfolio_component__contribution_status__rejected
 msgid "Rejected"
 msgstr ""
@@ -325,6 +509,36 @@ msgstr ""
 #. module: ssi_portfolio_management_strategic_management
 #: model:ir.model.fields.selection,name:ssi_portfolio_management_strategic_management.selection__strategy_review_action__action_type__revise_initiative
 msgid "Revise Component"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__actual_percent
+msgid ""
+"Share of the allocation of the latest completed cycle that serves this "
+"objective. Only the lines decided Keep or Improve count, and the allocation "
+"of a component is divided equally over its objectives. It is 0 when nothing "
+"is allocated."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio__objective_target_ids
+msgid ""
+"Share of the allocation that the portfolio aims to spend on each objective "
+"of its plan. They can be changed while the portfolio is a draft or in "
+"progress, and they cannot add up to more than 100%."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__target_percent
+msgid ""
+"Share of the allocation that the portfolio aims to spend on this objective, "
+"between 0 and 100. The targets of a portfolio cannot add up to more than "
+"100."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_strategic_management.strategy_review_view_form
+msgid "Start Rebalancing"
 msgstr ""
 
 #. module: ssi_portfolio_management_strategic_management
@@ -350,6 +564,7 @@ msgstr ""
 
 #. module: ssi_portfolio_management_strategic_management
 #: model:ir.model,name:ssi_portfolio_management_strategic_management.model_strategy_review
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_cycle__review_id
 msgid "Strategy Review"
 msgstr ""
 
@@ -371,10 +586,34 @@ msgid ""
 msgstr ""
 
 #. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_cycle__plan_id
+msgid "Strategy plan that the portfolio of this cycle serves."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
 #: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio__plan_id
 msgid ""
 "Strategy plan that this portfolio serves. The period of the portfolio must "
 "stay within the period of the plan."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_cycle__review_id
+msgid ""
+"Strategy review that this cycle follows up. It must be a review of the plan "
+"of the portfolio."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management.field_portfolio_objective_target__target_percent
+msgid "Target (%)"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio__is_objective_composition_off
+msgid ""
+"Ticked when the actual share of an objective differs from its target by more"
+" than the composition tolerance."
 msgstr ""
 
 #. module: ssi_portfolio_management_strategic_management
