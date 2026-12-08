@@ -5,6 +5,8 @@
 from . import (
     res_company,
     portfolio,
+    portfolio_objective_target,
+    portfolio_cycle,
     portfolio_component,
     portfolio_component_milestone,
     portfolio_component_logic_line,

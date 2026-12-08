@@ -4,6 +4,7 @@
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.tools import float_compare
 
 from odoo.addons.ssi_decorator import ssi_decorator
 
@@ -28,6 +29,102 @@ class Portfolio(models.Model):
         help="Strategy plan that this portfolio serves. The period of "
         "the portfolio must stay within the period of the plan.",
     )
+
+    objective_target_ids = fields.One2many(
+        string="Objective Composition Targets",
+        comodel_name="portfolio.objective_target",
+        inverse_name="portfolio_id",
+        readonly=True,
+        states={
+            "draft": [("readonly", False)],
+            "open": [("readonly", False)],
+        },
+        help="Share of the allocation that the portfolio aims to spend "
+        "on each objective of its plan. They can be changed while the "
+        "portfolio is a draft or in progress, and they cannot add up to "
+        "more than 100%.",
+    )
+    is_objective_composition_off = fields.Boolean(
+        string="Off Objective Composition Target",
+        compute="_compute_is_objective_composition_off",
+        compute_sudo=True,
+        help="Ticked when the actual share of an objective differs from "
+        "its target by more than the composition tolerance.",
+    )
+
+    @api.depends("objective_target_ids.deviation", "composition_tolerance")
+    def _compute_is_objective_composition_off(self):
+        """Flag an objective whose deviation is above the tolerance."""
+        for record in self:
+            result = False
+            for target in record.objective_target_ids:
+                if (
+                    float_compare(
+                        target.deviation,
+                        record.composition_tolerance,
+                        precision_digits=2,
+                    )
+                    > 0
+                ):
+                    result = True
+            record.is_objective_composition_off = result
+
+    def _get_objective_actual_percent(self, objective):
+        """Return the share of the allocation that serves one objective.
+
+        The total is the allocation of the lines decided Keep or Improve
+        in the latest completed cycle. The allocation of a component is
+        divided equally over its objectives, so a component without an
+        objective serves none of them but still counts in the total.
+
+        :param objective: ``strategy_objective`` record to look at
+        :return: percentage between 0 and 100, 0 when nothing is allocated
+        """
+        result = 0.0
+        for record in self:
+            lines = record._get_latest_done_cycle().line_ids.filtered(
+                lambda r: r.decision in ("keep", "improve")
+            )
+            total = sum(lines.mapped("amount_allocated"))
+            part = 0.0
+            for line in lines:
+                objectives = line.component_id.objective_ids
+                if objective in objectives:
+                    part += line.amount_allocated / len(objectives)
+            if total:
+                result = part * 100.0 / total
+        return result
+
+    def _check_objective_target_editable(self):
+        """Reject changing the targets of portfolios that are closed.
+
+        The targets can be changed while the portfolio is a draft or in
+        progress only.
+
+        :raises UserError: when a portfolio is neither a draft nor open
+        """
+        for record in self:
+            if record.state not in ("draft", "open"):
+                raise UserError(
+                    _(
+                        """
+Context: Change objective composition targets
+Database ID: %s
+Problem: The targets can only be changed while the portfolio is a draft or open.
+Solution: Restart the portfolio to draft before changing its targets
+"""
+                    )
+                    % (record.id,)
+                )
+
+    @api.constrains("plan_id")
+    def _check_objective_target_plan(self):
+        """Reject a plan that does not fit the objectives of the targets.
+
+        :raises ValidationError: when a target of the portfolio is about
+            an objective that is not an objective of the new plan
+        """
+        self.sudo().mapped("objective_target_ids")._check_objective_plan()
 
     @api.constrains("plan_id", "date_start", "date_end")
     def _check_period_within_plan(self):

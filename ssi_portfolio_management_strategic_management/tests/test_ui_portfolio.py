@@ -3,19 +3,99 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 # HttpSavepointCase -- NOT HttpCase. In 14.0 only SavepointCase prepares
-# ``cls.env`` in ``setUpClass``; the tour needs no fixture, but the base class
-# stays the one of the other tour tests of the repository.
+# ``cls.env`` in ``setUpClass``, which is where the Pre-Condition of the
+# work instructions below is built.
 from odoo.tests import HttpSavepointCase, tagged
 
 
 @tagged("post_install", "-at_install")
 class TestUiPortfolioStrategy(HttpSavepointCase):
-    """Tour test for the plan field of the portfolio.
+    """Tour tests for the work instructions that this module extends.
 
-    The tour needs no fixture: it opens the create form and checks what
-    this module adds. ``base.user_admin`` is a member of the validator
-    groups of the portfolio and of the strategy modules.
+    ``base.user_admin`` is a member of the validator groups of the
+    portfolio and of the strategy modules, so it can run the tours. The
+    records get an explicit ``user_id`` so that the record rules cannot
+    hide them from the tour session.
     """
+
+    @classmethod
+    def setUpClass(cls):
+        """Create the portfolio that gets a target for an objective.
+
+        The portfolio is a draft that serves a plan, and the plan has
+        one objective (Pre-Condition ``18-set-composition-target.md``).
+        The titles are unique because they are the only stable keys of
+        the rows in the lists.
+        """
+        super().setUpClass()
+        cls.admin = cls.env.ref("base.user_admin")
+        plan, cls.objective = cls._create_plan_with_objective("Target")
+        cls.portfolio = (
+            cls.env["portfolio"]
+            .with_user(cls.admin)
+            .create(
+                {
+                    "title": "Tour Portfolio Objective Target",
+                    "plan_id": plan.id,
+                    "date_start": "2026-01-01",
+                    "date_end": "2026-12-31",
+                    "user_id": cls.admin.id,
+                }
+            )
+        )
+
+    @classmethod
+    def _create_plan_with_objective(cls, label):
+        """Create a plan with one objective for a tour.
+
+        :param label: short name used in the unique titles
+        :return: tuple of the ``strategy_plan`` and its
+            ``strategy_objective``
+        """
+        plan_type = (
+            cls.env["strategy_plan_type"]
+            .with_user(cls.admin)
+            .create(
+                {
+                    "name": "Tour Type %s" % label,
+                    "code": "TOUR%s" % label.upper()[:4],
+                    "methodology": "bsc",
+                    "cascade_level": "department",
+                }
+            )
+        )
+        plan = (
+            cls.env["strategy_plan"]
+            .with_user(cls.admin)
+            .create(
+                {
+                    "title": "Tour Plan %s" % label,
+                    "type_id": plan_type.id,
+                    "date_start": "2026-01-01",
+                    "date_end": "2026-12-31",
+                    "user_id": cls.admin.id,
+                }
+            )
+        )
+        department = cls.env["hr.department"].create(
+            {"name": "Tour Department %s" % label}
+        )
+        objective = (
+            cls.env["strategy_objective"]
+            .with_user(cls.admin)
+            .create(
+                {
+                    "title": "Tour Objective %s" % label,
+                    "plan_id": plan.id,
+                    "department_id": department.id,
+                    "perspective_id": cls.env.ref(
+                        "ssi_strategic_management.strategy_perspective_financial"
+                    ).id,
+                    "user_id": cls.admin.id,
+                }
+            )
+        )
+        return plan, objective
 
     def test_create(self):
         """Run the create tour for the work instruction.
@@ -25,5 +105,16 @@ class TestUiPortfolioStrategy(HttpSavepointCase):
         self.start_tour(
             "/web",
             "ssi_portfolio_management_strategic_management_portfolio_create",
+            login="admin",
+        )
+
+    def test_set_composition_target(self):
+        """Run the set composition target tour for the work instruction.
+
+        IK: docs/portfolio/18-set-composition-target.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_portfolio_management_strategic_management_portfolio_set_composition_target",
             login="admin",
         )
