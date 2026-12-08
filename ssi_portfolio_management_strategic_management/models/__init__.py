@@ -3,6 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from . import (
+    res_company,
     portfolio,
     portfolio_component,
     portfolio_component_milestone,

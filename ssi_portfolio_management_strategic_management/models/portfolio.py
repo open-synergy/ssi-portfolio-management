@@ -3,7 +3,9 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
+
+from odoo.addons.ssi_decorator import ssi_decorator
 
 
 class Portfolio(models.Model):
@@ -93,3 +95,27 @@ Solution: Select the plan of the parent portfolio
         if not self.parent_id:
             return True
         return self.plan_id == self.parent_id.plan_id
+
+    @ssi_decorator.pre_confirm_check()
+    def _30_check_plan_required(self):
+        """Reject confirming a portfolio without plan when it is required.
+
+        The company decides through ``portfolio_plan_required``. The
+        check runs in the ``pre_confirm_check`` slot, so a rejected
+        portfolio stays a draft.
+
+        :raises UserError: when the company requires a plan and the
+            portfolio has none
+        """
+        self.ensure_one()
+        if not self.company_id.portfolio_plan_required or self.plan_id:
+            return
+        error_message = """
+Context: Confirm portfolio
+Database ID: %s
+Problem: The company requires a strategy plan for every portfolio.
+Solution: Select the plan that the portfolio serves before confirming
+""" % (
+            self.id,
+        )
+        raise UserError(_(error_message))

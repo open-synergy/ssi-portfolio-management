@@ -15,7 +15,9 @@
         "web_tour",
     ],
     "data": [
+        "security/res_groups/res_company.xml",
         "security/ir_model_access/strategy.xml",
+        "views/res_company.xml",
         "views/portfolio.xml",
         "views/portfolio_component.xml",
         "views/strategy_plan.xml",

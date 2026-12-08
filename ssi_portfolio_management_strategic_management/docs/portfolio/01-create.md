@@ -29,3 +29,6 @@ grouped by **Plan**, and the plan form lists the portfolios that serve it on its
 - Saving a sub-portfolio fails **when** its **Plan** is not the plan of its **Parent
   Portfolio**. Select the plan of the parent portfolio.
 - A portfolio without a plan is not checked.
+- Confirming a portfolio fails **when** the company setting **Portfolio Requires
+  Strategy Plan** is on and the portfolio has no **Plan**. The portfolio stays a draft.
+  Select the plan, then confirm again. The setting is off by default.

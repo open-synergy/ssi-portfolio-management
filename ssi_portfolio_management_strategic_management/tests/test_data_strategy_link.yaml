@@ -745,3 +745,106 @@ scenarios:
             type: "o2m"
             check: "count"
             expected_count: 2
+
+  - name: "The plan is optional when the company setting is off"
+    steps:
+      - step: "Get the company"
+        action: "ref"
+        xml_id: "base.main_company"
+        save_as: "company"
+      - step: "The setting is off by default"
+        action: "assert"
+        target: "company"
+        asserts:
+          portfolio_plan_required:
+            type: "value"
+            expected: false
+      - step: "Create a portfolio without a plan"
+        action: "create"
+        model: "portfolio"
+        save_as: "portfolio_no_plan"
+        as_user: "validator"
+        values:
+          title: "Portfolio without plan"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Confirm the portfolio without a plan"
+        action: "call"
+        target: "portfolio_no_plan"
+        method: "action_confirm"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+  - name: "A portfolio with a plan is confirmed when the company requires a plan"
+    steps:
+      - step: "Get the company"
+        action: "ref"
+        xml_id: "base.main_company"
+        save_as: "company"
+      - step: "Require a plan in the company"
+        action: "write"
+        target: "company"
+        as_user: "base.user_admin"
+        values:
+          portfolio_plan_required: true
+      - step: "Create a portfolio of plan P"
+        action: "create"
+        model: "portfolio"
+        save_as: "portfolio_with_plan"
+        as_user: "validator"
+        values:
+          title: "Portfolio with plan"
+          plan_id: "REC: plan_p.id"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Confirm the portfolio with a plan"
+        action: "call"
+        target: "portfolio_with_plan"
+        method: "action_confirm"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+  - name: "A portfolio without a plan is rejected when the company requires a plan"
+    steps:
+      - step: "Get the company"
+        action: "ref"
+        xml_id: "base.main_company"
+        save_as: "company"
+      - step: "Require a plan in the company"
+        action: "write"
+        target: "company"
+        as_user: "base.user_admin"
+        values:
+          portfolio_plan_required: true
+      - step: "Create a portfolio without a plan"
+        action: "create"
+        model: "portfolio"
+        save_as: "portfolio_rejected"
+        as_user: "validator"
+        values:
+          title: "Rejected portfolio"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+      - step: "Confirm the portfolio without a plan"
+        action: "call"
+        target: "portfolio_rejected"
+        method: "action_confirm"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains: "The company requires a strategy plan"
+      - step: "The portfolio stays a draft"
+        action: "assert"
+        target: "portfolio_rejected"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"

@@ -28,6 +28,11 @@ another plan, leaves the objectives, KPIs and outcomes empty. A component
 without a plan is not checked, so portfolios that do not serve a plan keep
 working as they do without this module.
 
+The plan is optional by default. A company can make it mandatory through the
+*Portfolio Requires Strategy Plan* setting on the company form (*Portfolio
+Management* tab, visible to the *Portfolio Plan Requirement* group). When it is
+on, a portfolio of that company cannot be confirmed without a plan.
+
 The snapshot of a strategy review lists the components of the plan again,
 with their progress and health at that moment, filtered by department when the
 review has one. The review line and the corrective action point to the
