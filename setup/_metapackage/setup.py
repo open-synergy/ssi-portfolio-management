@@ -12,6 +12,7 @@ setuptools.setup(
         'odoo14-addon-ssi_portfolio_management_analytic_budget',
         'odoo14-addon-ssi_portfolio_management_operating_unit',
         'odoo14-addon-ssi_portfolio_management_project',
+        'odoo14-addon-ssi_portfolio_management_strategic_management',
     ],
     classifiers=[
         'Programming Language :: Python',
