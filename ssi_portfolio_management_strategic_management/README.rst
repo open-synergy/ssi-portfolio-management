@@ -39,6 +39,24 @@ review has one. The review line and the corrective action point to the
 component, and the actions *Revise Component* and *Stop Component* require
 one.
 
+The composition of a portfolio can also be aimed at the objectives of its
+plan. On the *Composition* tab, the portfolio lists a target share for each
+objective of its plan. The targets of a portfolio add up to 100 at most, an
+objective has one target only, and the targets can be changed while the
+portfolio is a draft or open. The actual share of an objective is read from the
+latest completed decision cycle: the allocation of a component that is kept or
+improved is divided equally over its objectives, and a component without an
+objective counts in the total only. The deviation is the gap between the
+target and the actual share, and the portfolio is flagged when one of the gaps
+is above its composition tolerance.
+
+A confirmed or done strategy review starts the rebalancing of its plan with the
+*Start Rebalancing* button. It opens one review cycle for every portfolio of
+the plan that is in progress (and, when the review has a department, for the
+portfolios of that department), tied to the review and loaded with the
+latest decisions of the portfolio. Pressing the button again creates nothing
+new, and the *Cycles* smart button of the review lists them.
+
 The module is installed automatically when both ``ssi_portfolio_management``
 and ``ssi_strategic_management`` are installed.
 
@@ -78,6 +96,8 @@ Work Instruction
 * `Create Portfolio Component <docs/portfolio_component/01-create.html>`_
 * `Create Strategy Review <docs/strategy_review/01-create.html>`_
 * `Create Strategy Review Corrective Action <docs/strategy_review_action/01-create.html>`_
+* `Set Composition Target <docs/portfolio/18-set-composition-target.html>`_
+* `Start Rebalancing <docs/strategy_review/17-start-rebalancing.html>`_
 
 
 Installation

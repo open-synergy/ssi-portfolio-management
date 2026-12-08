@@ -17,8 +17,10 @@
     "data": [
         "security/res_groups/res_company.xml",
         "security/ir_model_access/strategy.xml",
+        "security/ir_model_access/portfolio_objective_target.xml",
         "views/res_company.xml",
         "views/portfolio.xml",
+        "views/portfolio_cycle.xml",
         "views/portfolio_component.xml",
         "views/strategy_plan.xml",
         "views/strategy_capability.xml",

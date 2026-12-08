@@ -1,0 +1,909 @@
+setup:
+  steps:
+    - step: "Create validator user"
+      action: "create"
+      model: "res.users"
+      save_as: "validator"
+      values:
+        name: "Portfolio Composition Validator"
+        login: "EVAL: 'pcv%s' % datetime.now().strftime('%H%M%S%f')"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_portfolio_management.portfolio_validator_group",
+                "REF: ssi_portfolio_management.portfolio_component_validator_group",
+                "REF: ssi_portfolio_management.portfolio_cycle_validator_group",
+                "REF: ssi_strategic_management.strategy_plan_validator_group",
+                "REF: ssi_strategic_management.strategy_objective_validator_group",
+                "REF: ssi_strategic_management.strategy_review_validator_group",
+              ],
+            ]
+    - step: "Create department A"
+      action: "create"
+      model: "hr.department"
+      save_as: "dept_a"
+      values:
+        name: "Composition Department A"
+    - step: "Create department B"
+      action: "create"
+      model: "hr.department"
+      save_as: "dept_b"
+      values:
+        name: "Composition Department B"
+    - step: "Create plan type"
+      action: "create"
+      model: "strategy_plan_type"
+      save_as: "plan_type"
+      as_user: "base.user_admin"
+      values:
+        name: "Composition plan type"
+        code: "EVAL: 'CP%s' % datetime.now().strftime('%H%M%S%f')"
+        methodology: "bsc"
+        cascade_level: "department"
+    - step: "Create plan P"
+      action: "create"
+      model: "strategy_plan"
+      save_as: "plan_p"
+      as_user: "validator"
+      values:
+        title: "Composition plan P"
+        type_id: "REC: plan_type.id"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Create second plan of the same year"
+      action: "create"
+      model: "strategy_plan"
+      save_as: "plan_p2"
+      as_user: "validator"
+      values:
+        title: "Composition plan P2"
+        type_id: "REC: plan_type.id"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Create plan Q of the next year"
+      action: "create"
+      model: "strategy_plan"
+      save_as: "plan_q"
+      as_user: "validator"
+      values:
+        title: "Composition plan Q"
+        type_id: "REC: plan_type.id"
+        date_start: 2027-01-01
+        date_end: 2027-12-31
+    - step: "Create objective O1 of plan P"
+      action: "create"
+      model: "strategy_objective"
+      save_as: "obj_1"
+      as_user: "validator"
+      values:
+        title: "Objective O1"
+        plan_id: "REC: plan_p.id"
+        department_id: "REC: dept_a.id"
+        perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+    - step: "Create objective O2 of plan P"
+      action: "create"
+      model: "strategy_objective"
+      save_as: "obj_2"
+      as_user: "validator"
+      values:
+        title: "Objective O2"
+        plan_id: "REC: plan_p.id"
+        department_id: "REC: dept_a.id"
+        perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+    - step: "Create objective of plan Q"
+      action: "create"
+      model: "strategy_objective"
+      save_as: "obj_q"
+      as_user: "validator"
+      values:
+        title: "Objective Q"
+        plan_id: "REC: plan_q.id"
+        department_id: "REC: dept_b.id"
+        perspective_id: "REF: ssi_strategic_management.strategy_perspective_financial"
+    - step: "Create portfolio of department A"
+      action: "create"
+      model: "portfolio"
+      save_as: "portfolio_a"
+      as_user: "validator"
+      values:
+        title: "Composition portfolio A"
+        amount_envelope: 1000.0
+        plan_id: "REC: plan_p.id"
+        department_id: "REC: dept_a.id"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Start the portfolio of department A"
+      action: "call"
+      target: "portfolio_a"
+      method: "action_open"
+      as_user: "validator"
+      context:
+        bypass_policy_check: true
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create portfolio of department B"
+      action: "create"
+      model: "portfolio"
+      save_as: "portfolio_b"
+      as_user: "validator"
+      values:
+        title: "Composition portfolio B"
+        plan_id: "REC: plan_p.id"
+        department_id: "REC: dept_b.id"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Start the portfolio of department B"
+      action: "call"
+      target: "portfolio_b"
+      method: "action_open"
+      as_user: "validator"
+      context:
+        bypass_policy_check: true
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create a draft portfolio of the plan"
+      action: "create"
+      model: "portfolio"
+      save_as: "portfolio_draft"
+      as_user: "validator"
+      values:
+        title: "Composition portfolio draft"
+        plan_id: "REC: plan_p.id"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Create a portfolio without a plan"
+      action: "create"
+      model: "portfolio"
+      save_as: "portfolio_np"
+      as_user: "validator"
+      values:
+        title: "Composition portfolio without plan"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Start the portfolio without a plan"
+      action: "call"
+      target: "portfolio_np"
+      method: "action_open"
+      as_user: "validator"
+      context:
+        bypass_policy_check: true
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create component A of objective O1"
+      action: "create"
+      model: "portfolio_component"
+      save_as: "comp_a"
+      as_user: "validator"
+      values:
+        title: "Component A"
+        portfolio_id: "REC: portfolio_a.id"
+        department_id: "REC: dept_a.id"
+        work_type: "project"
+        progress_method: "manual"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+        objective_ids:
+          - [6, 0, ["REC: obj_1.id"]]
+    - step: "Create component B of objectives O1 and O2"
+      action: "create"
+      model: "portfolio_component"
+      save_as: "comp_b"
+      as_user: "validator"
+      values:
+        title: "Component B"
+        portfolio_id: "REC: portfolio_a.id"
+        department_id: "REC: dept_a.id"
+        work_type: "project"
+        progress_method: "manual"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+        objective_ids:
+          - [6, 0, ["REC: obj_1.id", "REC: obj_2.id"]]
+    - step: "Create component C without an objective"
+      action: "create"
+      model: "portfolio_component"
+      save_as: "comp_c"
+      as_user: "validator"
+      values:
+        title: "Component C"
+        portfolio_id: "REC: portfolio_a.id"
+        department_id: "REC: dept_a.id"
+        work_type: "project"
+        progress_method: "manual"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+
+scenarios:
+  - name: "The actual share per objective follows the latest completed cycle"
+    steps:
+      - step: "Target 50.0 for obj_1"
+        action: "create"
+        model: "portfolio.objective_target"
+        save_as: "t1"
+        as_user: "validator"
+        values:
+          portfolio_id: "REC: portfolio_a.id"
+          objective_id: "REC: obj_1.id"
+          target_percent: 50.0
+      - step: "Target 50.0 for obj_2"
+        action: "create"
+        model: "portfolio.objective_target"
+        save_as: "t2"
+        as_user: "validator"
+        values:
+          portfolio_id: "REC: portfolio_a.id"
+          objective_id: "REC: obj_2.id"
+          target_percent: 50.0
+      - step: "Without a completed cycle nothing is allocated"
+        action: "assert"
+        target: "t1"
+        refresh: true
+        asserts:
+          actual_percent:
+            type: "value"
+            expected: 0.0
+          deviation:
+            type: "value"
+            expected: 50.0
+      - step: "The portfolio is off its objective target"
+        action: "assert"
+        target: "portfolio_a"
+        refresh: true
+        asserts:
+          is_objective_composition_off:
+            type: "value"
+            expected: true
+      - step: "Create cycle First cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc1"
+        as_user: "validator"
+        values:
+          title: "First cycle"
+          portfolio_id: "REC: portfolio_a.id"
+          cycle_type: "regular"
+          date_decision: 2026-01-15
+      - step: "Decide comp_a in First cycle"
+        action: "create"
+        model: "portfolio_cycle.line"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp_a.id"
+          decision: "keep"
+          amount_allocated: 60.0
+      - step: "Decide comp_b in First cycle"
+        action: "create"
+        model: "portfolio_cycle.line"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp_b.id"
+          decision: "improve"
+          amount_allocated: 40.0
+      - step: "Decide comp_c in First cycle"
+        action: "create"
+        model: "portfolio_cycle.line"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp_c.id"
+          decision: "stop"
+          amount_allocated: 50.0
+      - step: "Complete cycle First cycle"
+        action: "call"
+        target: "cyc1"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "O1 gets its own and half of the shared allocation"
+        action: "assert"
+        target: "t1"
+        refresh: true
+        asserts:
+          actual_percent:
+            type: "value"
+            expected: 80.0
+          deviation:
+            type: "value"
+            expected: 30.0
+      - step: "O2 gets half of the shared allocation"
+        action: "assert"
+        target: "t2"
+        refresh: true
+        asserts:
+          actual_percent:
+            type: "value"
+            expected: 20.0
+          deviation:
+            type: "value"
+            expected: 30.0
+      - step: "The deviation is above the tolerance"
+        action: "assert"
+        target: "portfolio_a"
+        refresh: true
+        asserts:
+          is_objective_composition_off:
+            type: "value"
+            expected: true
+      - step: "Raise the tolerance to the deviation"
+        action: "write"
+        target: "portfolio_a"
+        as_user: "validator"
+        values:
+          composition_tolerance: 30.0
+      - step: "A deviation equal to the tolerance is not off"
+        action: "assert"
+        target: "portfolio_a"
+        refresh: true
+        asserts:
+          is_objective_composition_off:
+            type: "value"
+            expected: false
+      - step: "Create cycle Second cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc2"
+        as_user: "validator"
+        values:
+          title: "Second cycle"
+          portfolio_id: "REC: portfolio_a.id"
+          cycle_type: "regular"
+          date_decision: 2026-06-01
+      - step: "Decide comp_a in Second cycle"
+        action: "create"
+        model: "portfolio_cycle.line"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc2.id"
+          component_id: "REC: comp_a.id"
+          decision: "keep"
+          amount_allocated: 100.0
+      - step: "Decide comp_c in Second cycle"
+        action: "create"
+        model: "portfolio_cycle.line"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cyc2.id"
+          component_id: "REC: comp_c.id"
+          decision: "keep"
+          amount_allocated: 100.0
+      - step: "Complete cycle Second cycle"
+        action: "call"
+        target: "cyc2"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "A component without objective counts in the total only"
+        action: "assert"
+        target: "t1"
+        refresh: true
+        asserts:
+          actual_percent:
+            type: "value"
+            expected: 50.0
+          deviation:
+            type: "value"
+            expected: 0.0
+      - step: "O2 receives nothing from the latest cycle"
+        action: "assert"
+        target: "t2"
+        refresh: true
+        asserts:
+          actual_percent:
+            type: "value"
+            expected: 0.0
+          deviation:
+            type: "value"
+            expected: 50.0
+
+  - name: "A portfolio without a plan has no objective target"
+    steps:
+      - step: "Without targets the portfolio is not off"
+        action: "assert"
+        target: "portfolio_np"
+        refresh: true
+        asserts:
+          is_objective_composition_off:
+            type: "value"
+            expected: false
+      - step: "An objective cannot be targeted without a plan"
+        action: "create"
+        model: "portfolio.objective_target"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "The objective must belong to the plan of the portfolio."
+        as_user: "validator"
+        values:
+          portfolio_id: "REC: portfolio_np.id"
+          objective_id: "REC: obj_1.id"
+          target_percent: 10.0
+
+  - name: "The targets stay inside their limits"
+    steps:
+      - step: "Target 70.0 for obj_1"
+        action: "create"
+        model: "portfolio.objective_target"
+        save_as: "t1"
+        as_user: "validator"
+        values:
+          portfolio_id: "REC: portfolio_a.id"
+          objective_id: "REC: obj_1.id"
+          target_percent: 70.0
+      - step: "Targets above 100 are rejected"
+        action: "create"
+        model: "portfolio.objective_target"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "cannot add up to more than 100"
+        as_user: "validator"
+        values:
+          portfolio_id: "REC: portfolio_a.id"
+          objective_id: "REC: obj_2.id"
+          target_percent: 40.0
+      - step: "A negative target is rejected"
+        action: "create"
+        model: "portfolio.objective_target"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must be between 0 and 100"
+        as_user: "validator"
+        values:
+          portfolio_id: "REC: portfolio_a.id"
+          objective_id: "REC: obj_2.id"
+          target_percent: -5.0
+      - step: "A target above 100 is rejected"
+        action: "create"
+        model: "portfolio.objective_target"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must be between 0 and 100"
+        as_user: "validator"
+        values:
+          portfolio_id: "REC: portfolio_a.id"
+          objective_id: "REC: obj_2.id"
+          target_percent: 120.0
+      - step: "A second target for the same objective is rejected"
+        action: "create"
+        model: "portfolio.objective_target"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "can have only one target in a portfolio"
+        as_user: "validator"
+        values:
+          portfolio_id: "REC: portfolio_a.id"
+          objective_id: "REC: obj_1.id"
+          target_percent: 10.0
+      - step: "An objective of another plan is rejected"
+        action: "create"
+        model: "portfolio.objective_target"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "The objective must belong to the plan of the portfolio."
+        as_user: "validator"
+        values:
+          portfolio_id: "REC: portfolio_a.id"
+          objective_id: "REC: obj_q.id"
+          target_percent: 10.0
+      - step: "A target of 30 for the other objective fits in 100"
+        action: "create"
+        model: "portfolio.objective_target"
+        save_as: "t2"
+        as_user: "validator"
+        values:
+          portfolio_id: "REC: portfolio_a.id"
+          objective_id: "REC: obj_2.id"
+          target_percent: 30.0
+      - step: "Raising it above the room left is rejected"
+        action: "write"
+        target: "t2"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "cannot add up to more than 100"
+        values:
+          target_percent: 40.0
+      - step: "Another plan of the portfolio is rejected while it has targets"
+        action: "write"
+        target: "portfolio_a"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "The objective must belong to the plan of the portfolio."
+        values:
+          plan_id: "REC: plan_p2.id"
+
+  - name: "The targets can be changed while the portfolio is a draft or open only"
+    steps:
+      - step: "Target 40.0 for obj_1"
+        action: "create"
+        model: "portfolio.objective_target"
+        save_as: "t1"
+        as_user: "validator"
+        values:
+          portfolio_id: "REC: portfolio_a.id"
+          objective_id: "REC: obj_1.id"
+          target_percent: 40.0
+      - step: "A target of an open portfolio can be changed"
+        action: "write"
+        target: "t1"
+        as_user: "validator"
+        values:
+          target_percent: 45.0
+      - step: "A target of an open portfolio can be deleted"
+        action: "unlink"
+        target: "t1"
+        as_user: "validator"
+      - step: "Target 40.0 for obj_1"
+        action: "create"
+        model: "portfolio.objective_target"
+        save_as: "t2"
+        as_user: "validator"
+        values:
+          portfolio_id: "REC: portfolio_b.id"
+          objective_id: "REC: obj_1.id"
+          target_percent: 40.0
+      - step: "Finish the portfolio"
+        action: "call"
+        target: "portfolio_b"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "A target of a finished portfolio cannot be created"
+        action: "create"
+        model: "portfolio.objective_target"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains:
+            "The targets can only be changed while the portfolio is a draft or open."
+        values:
+          portfolio_id: "REC: portfolio_b.id"
+          objective_id: "REC: obj_2.id"
+          target_percent: 10.0
+      - step: "A target of a finished portfolio cannot be changed"
+        action: "write"
+        target: "t2"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains:
+            "The targets can only be changed while the portfolio is a draft or open."
+        values:
+          target_percent: 10.0
+      - step: "A target of a finished portfolio cannot be deleted"
+        action: "unlink"
+        target: "t2"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains:
+            "The targets can only be changed while the portfolio is a draft or open."
+
+  - name: "Start Rebalancing opens one review cycle per open portfolio of the plan"
+    steps:
+      - step: "Create cycle Earlier decisions"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "old"
+        as_user: "validator"
+        values:
+          title: "Earlier decisions"
+          portfolio_id: "REC: portfolio_a.id"
+          cycle_type: "regular"
+          date_decision: 2026-02-01
+      - step: "Decide comp_a in Earlier decisions"
+        action: "create"
+        model: "portfolio_cycle.line"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: old.id"
+          component_id: "REC: comp_a.id"
+          decision: "keep"
+          amount_allocated: 60.0
+      - step: "Decide comp_b in Earlier decisions"
+        action: "create"
+        model: "portfolio_cycle.line"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: old.id"
+          component_id: "REC: comp_b.id"
+          decision: "improve"
+          amount_allocated: 40.0
+      - step: "Complete cycle Earlier decisions"
+        action: "call"
+        target: "old"
+        method: "action_done"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Create the review of the plan"
+        action: "create"
+        model: "strategy_review"
+        save_as: "review"
+        as_user: "validator"
+        values:
+          title: "Review for rebalancing"
+          plan_id: "REC: plan_p.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+      - step: "A draft review cannot start a rebalancing"
+        action: "call"
+        target: "review"
+        method: "action_start_rebalancing"
+        as_user: "validator"
+        expect_error:
+          type: "UserError"
+          message_contains:
+            "A rebalancing can only be started from a confirmed or done review."
+      - step: "Take the snapshot"
+        action: "call"
+        target: "review"
+        method: "action_take_snapshot"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+      - step: "Confirm the review"
+        action: "call"
+        target: "review"
+        method: "action_confirm"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Start the rebalancing"
+        action: "call"
+        target: "review"
+        method: "action_start_rebalancing"
+        as_user: "validator"
+      - step: "Two cycles are tied to the review"
+        action: "search"
+        model: "portfolio_cycle"
+        domain:
+          - ["review_id", "=", "REC: review.id"]
+        save_as: "review_cycles"
+        expect_count: 2
+        as_user: "validator"
+      - step: "Find the cycle of department A"
+        action: "search"
+        model: "portfolio_cycle"
+        domain:
+          - ["review_id", "=", "REC: review.id"]
+          - ["portfolio_id", "=", "REC: portfolio_a.id"]
+        save_as: "cycle_a"
+        expect_count: 1
+        as_user: "validator"
+      - step: "The cycle is a draft review cycle with the latest decisions"
+        action: "assert"
+        target: "cycle_a"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+          cycle_type:
+            type: "value"
+            expected: "review"
+          review_id:
+            type: "m2o"
+            expected: "REC: review"
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+      - step: "Find the loaded line of component A"
+        action: "search"
+        model: "portfolio_cycle.line"
+        domain:
+          - ["cycle_id", "=", "REC: cycle_a.id"]
+          - ["component_id", "=", "REC: comp_a.id"]
+        save_as: "line_a"
+        expect_count: 1
+        as_user: "validator"
+      - step: "The line holds the latest decision"
+        action: "assert"
+        target: "line_a"
+        asserts:
+          decision:
+            type: "value"
+            expected: "keep"
+          amount_allocated:
+            type: "value"
+            expected: 60.0
+      - step: "The portfolio of department B has no earlier decision to load"
+        action: "search"
+        model: "portfolio_cycle"
+        domain:
+          - ["review_id", "=", "REC: review.id"]
+          - ["portfolio_id", "=", "REC: portfolio_b.id"]
+        save_as: "cycle_b"
+        expect_count: 1
+        as_user: "validator"
+      - step: "Its cycle starts empty"
+        action: "assert"
+        target: "cycle_b"
+        refresh: true
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 0
+      - step: "The draft portfolio and the portfolio without plan get no cycle"
+        action: "search"
+        model: "portfolio_cycle"
+        domain:
+          - ["review_id", "=", "REC: review.id"]
+          - ["portfolio_id", "in", ["REC: portfolio_draft.id", "REC: portfolio_np.id"]]
+        save_as: "no_cycles"
+        expect_count: 0
+        as_user: "validator"
+      - step: "Start the rebalancing again"
+        action: "call"
+        target: "review"
+        method: "action_start_rebalancing"
+        as_user: "validator"
+      - step: "The second click creates nothing"
+        action: "search"
+        model: "portfolio_cycle"
+        domain:
+          - ["review_id", "=", "REC: review.id"]
+        save_as: "review_cycles_again"
+        expect_count: 2
+        as_user: "validator"
+      - step: "The review counts its cycles"
+        action: "assert"
+        target: "review"
+        refresh: true
+        asserts:
+          cycle_count:
+            type: "value"
+            expected: 2
+      - step: "Open the cycles of the review"
+        action: "call"
+        target: "review"
+        method: "action_view_cycle"
+        as_user: "validator"
+      - step: "The earlier cycle is not changed"
+        action: "assert"
+        target: "old"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+          review_id:
+            type: "value"
+            operator: "is_falsy"
+
+  - name: "A review of a department only follows up the portfolios of that department"
+    steps:
+      - step: "Create the review of department A"
+        action: "create"
+        model: "strategy_review"
+        save_as: "review_dept"
+        as_user: "validator"
+        values:
+          title: "Review of department A"
+          plan_id: "REC: plan_p.id"
+          department_id: "REC: dept_a.id"
+          date_start: 2026-01-01
+          date_end: 2026-03-31
+      - step: "Take the snapshot"
+        action: "call"
+        target: "review_dept"
+        method: "action_take_snapshot"
+        as_user: "validator"
+        refresh: true
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+      - step: "Confirm the review"
+        action: "call"
+        target: "review_dept"
+        method: "action_confirm"
+        as_user: "validator"
+        context:
+          bypass_policy_check: true
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Start the rebalancing"
+        action: "call"
+        target: "review_dept"
+        method: "action_start_rebalancing"
+        as_user: "validator"
+      - step: "Only the portfolio of department A gets a cycle"
+        action: "search"
+        model: "portfolio_cycle"
+        domain:
+          - ["review_id", "=", "REC: review_dept.id"]
+          - ["portfolio_id", "=", "REC: portfolio_a.id"]
+        save_as: "dept_cycle"
+        expect_count: 1
+        as_user: "validator"
+      - step: "The portfolio of department B gets none"
+        action: "search"
+        model: "portfolio_cycle"
+        domain:
+          - ["review_id", "=", "REC: review_dept.id"]
+          - ["portfolio_id", "=", "REC: portfolio_b.id"]
+        save_as: "other_cycle"
+        expect_count: 0
+        as_user: "validator"
+
+  - name: "The review of a cycle must be a review of the plan of its portfolio"
+    steps:
+      - step: "Create a review of the other plan"
+        action: "create"
+        model: "strategy_review"
+        save_as: "review_q"
+        as_user: "validator"
+        values:
+          title: "Review of plan Q"
+          plan_id: "REC: plan_q.id"
+          date_start: 2027-01-01
+          date_end: 2027-03-31
+      - step: "A cycle cannot follow up the review of another plan"
+        action: "create"
+        model: "portfolio_cycle"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "The review must be a review of the plan of the portfolio."
+        values:
+          title: "Wrong review"
+          portfolio_id: "REC: portfolio_a.id"
+          cycle_type: "review"
+          date_decision: 2026-05-01
+          review_id: "REC: review_q.id"

@@ -87,4 +87,25 @@
     <field name="perm_write" eval="0" />
     <field name="perm_unlink" eval="0" />
 </record>
+<record id="strategy_objective_portfolio_viewer_access" model="ir.model.access">
+    <field name="name">strategy_objective - portfolio viewer</field>
+    <field name="model_id" ref="ssi_strategic_management.model_strategy_objective" />
+    <field name="group_id" ref="ssi_portfolio_management.portfolio_viewer_group" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="0" />
+    <field name="perm_write" eval="0" />
+    <field name="perm_unlink" eval="0" />
+</record>
+<record id="strategy_review_portfolio_cycle_viewer_access" model="ir.model.access">
+    <field name="name">strategy_review - portfolio cycle viewer</field>
+    <field name="model_id" ref="ssi_strategic_management.model_strategy_review" />
+    <field
+            name="group_id"
+            ref="ssi_portfolio_management.portfolio_cycle_viewer_group"
+        />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="0" />
+    <field name="perm_write" eval="0" />
+    <field name="perm_unlink" eval="0" />
+</record>
 </odoo>

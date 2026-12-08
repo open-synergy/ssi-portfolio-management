@@ -38,6 +38,35 @@
             <xpath expr="//field[@name='department_id']" position="after">
                 <field name="plan_id" />
             </xpath>
+            <xpath expr="//page[@name='composition']" position="inside">
+                <group name="objective_composition_1" colspan="4" col="2">
+                    <group name="objective_composition_state">
+                        <field name="is_objective_composition_off" />
+                    </group>
+                </group>
+                <field name="objective_target_ids" colspan="4" nolabel="1">
+                    <tree editable="bottom">
+                        <field
+                                name="objective_id"
+                                domain="[('plan_id', '=', parent.plan_id)]"
+                            />
+                        <field name="target_percent" />
+                        <field name="actual_percent" />
+                        <field name="deviation" />
+                    </tree>
+                    <form>
+                        <group name="objective_target_form_1" colspan="4" col="2">
+                            <field
+                                    name="objective_id"
+                                    domain="[('plan_id', '=', parent.plan_id)]"
+                                />
+                            <field name="target_percent" />
+                            <field name="actual_percent" />
+                            <field name="deviation" />
+                        </group>
+                    </form>
+                </field>
+            </xpath>
         </data>
     </field>
 </record>
