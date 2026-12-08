@@ -160,8 +160,7 @@ odoo.define("ssi_portfolio_management_strategic_management.portfolio_tour", func
             {
                 content: "Save the record",
                 trigger: ".o_form_button_save",
-                extra_trigger:
-                    ".o_form_view.o_form_editable .o_data_row:contains(Tour Objective Target)",
+                extra_trigger: ".o_form_view.o_form_editable",
             },
             {
                 content: "Record is saved",
@@ -177,6 +176,16 @@ odoo.define("ssi_portfolio_management_strategic_management.portfolio_tour", func
                 content: "The line of the objective is saved",
                 trigger:
                     ".tab-pane.active .o_field_x2many[name='objective_target_ids'] .o_data_row:contains(Tour Objective Target)",
+                run: function () {
+                    // Assertion only.
+                },
+            },
+            {
+                // Column 1 of the line is the Target (column 0 is the
+                // Objective); Actual and Deviation are further right.
+                content: "The target of the line is saved",
+                trigger:
+                    ".tab-pane.active .o_field_x2many[name='objective_target_ids'] .o_data_row:contains(Tour Objective Target) .o_data_cell:eq(1):contains(50.00)",
                 run: function () {
                     // Assertion only.
                 },

@@ -671,7 +671,7 @@ scenarios:
           type: "UserError"
           message_contains:
             "A rebalancing can only be started from a confirmed or done review."
-      - step: "Take the snapshot"
+      - step: "Take the snapshot: 2 objective lines and 3 component lines"
         action: "call"
         target: "review"
         method: "action_take_snapshot"
@@ -681,7 +681,7 @@ scenarios:
           line_ids:
             type: "o2m"
             check: "count"
-            expected_count: 2
+            expected_count: 5
       - step: "Confirm the review"
         action: "call"
         target: "review"
@@ -835,7 +835,7 @@ scenarios:
           department_id: "REC: dept_a.id"
           date_start: 2026-01-01
           date_end: 2026-03-31
-      - step: "Take the snapshot"
+      - step: "Take the snapshot: 2 objective lines and 3 component lines"
         action: "call"
         target: "review_dept"
         method: "action_take_snapshot"
@@ -845,7 +845,7 @@ scenarios:
           line_ids:
             type: "o2m"
             check: "count"
-            expected_count: 2
+            expected_count: 5
       - step: "Confirm the review"
         action: "call"
         target: "review_dept"
