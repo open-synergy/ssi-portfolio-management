@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="portfolio_view_search" model="ir.ui.view">
+    <field name="name">portfolio - search (strategic management)</field>
+    <field name="model">portfolio</field>
+    <field name="inherit_id" ref="ssi_portfolio_management.portfolio_view_search" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='parent_id']" position="after">
+                <field name="plan_id" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="portfolio_view_tree" model="ir.ui.view">
+    <field name="name">portfolio - tree (strategic management)</field>
+    <field name="model">portfolio</field>
+    <field name="inherit_id" ref="ssi_portfolio_management.portfolio_view_tree" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='parent_id']" position="after">
+                <field name="plan_id" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="portfolio_view_form" model="ir.ui.view">
+    <field name="name">portfolio - form (strategic management)</field>
+    <field name="model">portfolio</field>
+    <field name="inherit_id" ref="ssi_portfolio_management.portfolio_view_form" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='department_id']" position="after">
+                <field name="plan_id" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+</odoo>

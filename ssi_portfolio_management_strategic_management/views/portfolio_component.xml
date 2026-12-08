@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="portfolio_component_view_search" model="ir.ui.view">
+    <field name="name">portfolio_component - search (strategic management)</field>
+    <field name="model">portfolio_component</field>
+    <field
+            name="inherit_id"
+            ref="ssi_portfolio_management.portfolio_component_view_search"
+        />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='department_id']" position="after">
+                <field name="plan_id" />
+            </xpath>
+            <xpath expr="//filter[@name='grp_department_id']" position="after">
+                <filter
+                        name="grp_plan_id"
+                        string="Plan"
+                        context="{'group_by':'plan_id'}"
+                    />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="portfolio_component_view_tree" model="ir.ui.view">
+    <field name="name">portfolio_component - tree (strategic management)</field>
+    <field name="model">portfolio_component</field>
+    <field
+            name="inherit_id"
+            ref="ssi_portfolio_management.portfolio_component_view_tree"
+        />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='department_id']" position="after">
+                <field name="plan_id" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="portfolio_component_view_form" model="ir.ui.view">
+    <field name="name">portfolio_component - form (strategic management)</field>
+    <field name="model">portfolio_component</field>
+    <field
+            name="inherit_id"
+            ref="ssi_portfolio_management.portfolio_component_view_form"
+        />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='department_id']" position="after">
+                <field name="plan_id" />
+            </xpath>
+            <xpath expr="//page[@name='progress']" position="after">
+                <page name="strategy" string="Strategy">
+                    <group name="strategy_1" colspan="4" col="2">
+                        <field name="objective_ids" widget="many2many_tags" />
+                        <field name="kpi_ids" widget="many2many_tags" />
+                        <field name="outcome_ids" widget="many2many_tags" />
+                        <field name="capability_ids" widget="many2many_tags" />
+                        <field name="contribution_status" />
+                        <field name="contribution_evidence" />
+                    </group>
+                </page>
+            </xpath>
+            <xpath
+                    expr="//field[@name='logic_line_ids']/tree/field[@name='description']"
+                    position="after"
+                >
+                <field name="kpi_id" />
+                <field name="outcome_id" />
+            </xpath>
+            <xpath
+                    expr="//group[@name='logic_line_form_1']/field[@name='description']"
+                    position="after"
+                >
+                <field name="kpi_id" />
+                <field name="outcome_id" />
+            </xpath>
+            <xpath
+                    expr="//field[@name='milestone_ids']/tree/field[@name='evidence']"
+                    position="after"
+                >
+                <field name="evidence_level_id" />
+            </xpath>
+            <xpath
+                    expr="//group[@name='milestone_form_1']/field[@name='evidence']"
+                    position="after"
+                >
+                <field name="evidence_level_id" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+</odoo>
