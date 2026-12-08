@@ -97,24 +97,6 @@ class TestUiPortfolioStrategy(HttpSavepointCase):
         )
         return plan, objective
 
-    @classmethod
-    def _run_transition(cls, record, method):
-        """Advance a fixture record to the next state.
-
-        The policy fields guarding each button are computed against the
-        state written by the previous transition, so the cache is
-        dropped before every call.
-
-        :param record: the record to advance
-        :param method: name of the workflow method, e.g.
-            ``"action_confirm"``
-        """
-        record.invalidate_cache()
-        getattr(
-            record.with_user(cls.admin).with_context(bypass_policy_check=True),
-            method,
-        )()
-
     def test_create(self):
         """Run the create tour for the work instruction.
 
