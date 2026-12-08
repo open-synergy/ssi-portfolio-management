@@ -1,0 +1,121 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_portfolio_management_strategic_management_analytic_budget
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ssi_portfolio_management_strategic_management_analytic_budget
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management_analytic_budget.field_strategy_plan__company_currency_id
+msgid "Company Currency"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management_analytic_budget
+#: model_terms:ir.ui.view,arch_db:ssi_portfolio_management_strategic_management_analytic_budget.strategy_plan_view_form
+msgid "Cost"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management_analytic_budget
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management_analytic_budget.field_strategy_plan__amount_realized_core_service
+msgid "Cost Realization: Core Service"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management_analytic_budget
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management_analytic_budget.field_strategy_plan__amount_realized_new_development
+msgid "Cost Realization: New Development"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management_analytic_budget
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management_analytic_budget.field_strategy_plan__amount_realized_quality_improvement
+msgid "Cost Realization: Quality Improvement"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management_analytic_budget
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management_analytic_budget.field_strategy_plan__amount_realized_core_service
+msgid ""
+"Cost realization of the components of this plan whose cost category is Core "
+"Service. Cancelled and rejected components are left out."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management_analytic_budget
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management_analytic_budget.field_strategy_plan__amount_realized_new_development
+msgid ""
+"Cost realization of the components of this plan whose cost category is New "
+"Development. Cancelled and rejected components are left out."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management_analytic_budget
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management_analytic_budget.field_strategy_plan__amount_realized_quality_improvement
+msgid ""
+"Cost realization of the components of this plan whose cost category is "
+"Quality Improvement. Cancelled and rejected components are left out."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management_analytic_budget
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management_analytic_budget.field_strategy_plan__company_currency_id
+msgid "Currency of the company that owns the plan."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management_analytic_budget
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management_analytic_budget.field_strategy_plan__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management_analytic_budget
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management_analytic_budget.field_strategy_plan__id
+msgid "ID"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management_analytic_budget
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management_analytic_budget.field_strategy_plan____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management_analytic_budget
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management_analytic_budget.field_strategy_plan__amount_planned_core_service
+msgid "Planned Cost: Core Service"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management_analytic_budget
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management_analytic_budget.field_strategy_plan__amount_planned_new_development
+msgid "Planned Cost: New Development"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management_analytic_budget
+#: model:ir.model.fields,field_description:ssi_portfolio_management_strategic_management_analytic_budget.field_strategy_plan__amount_planned_quality_improvement
+msgid "Planned Cost: Quality Improvement"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management_analytic_budget
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management_analytic_budget.field_strategy_plan__amount_planned_core_service
+msgid ""
+"Planned cost of the components of this plan whose cost category is Core "
+"Service. Cancelled and rejected components are left out."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management_analytic_budget
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management_analytic_budget.field_strategy_plan__amount_planned_new_development
+msgid ""
+"Planned cost of the components of this plan whose cost category is New "
+"Development. Cancelled and rejected components are left out."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management_analytic_budget
+#: model:ir.model.fields,help:ssi_portfolio_management_strategic_management_analytic_budget.field_strategy_plan__amount_planned_quality_improvement
+msgid ""
+"Planned cost of the components of this plan whose cost category is Quality "
+"Improvement. Cancelled and rejected components are left out."
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management_analytic_budget
+#: model:ir.model,name:ssi_portfolio_management_strategic_management_analytic_budget.model_strategy_plan
+msgid "Strategy Plan"
+msgstr ""
