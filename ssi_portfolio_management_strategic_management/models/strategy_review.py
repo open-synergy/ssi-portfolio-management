@@ -42,9 +42,9 @@ class StrategyReview(models.Model):
         :return: an ``ir.actions.act_window`` dict
         """
         self.ensure_one()
-        waction = self.env.ref(
+        waction = self.env["ir.actions.actions"]._for_xml_id(
             "ssi_portfolio_management.portfolio_cycle_action"
-        ).read()[0]
+        )
         waction.update({"domain": [("review_id", "=", self.id)]})
         return waction
 
@@ -123,9 +123,9 @@ Solution: Confirm the review before starting the rebalancing
             cycle = cycles.create(self._prepare_rebalancing_cycle(portfolio))
             cycle.action_load_previous_decisions()
             cycles |= cycle
-        waction = self.env.ref(
+        waction = self.env["ir.actions.actions"]._for_xml_id(
             "ssi_portfolio_management.portfolio_cycle_action"
-        ).read()[0]
+        )
         waction.update({"domain": [("id", "in", cycles.ids)]})
         return waction
 
