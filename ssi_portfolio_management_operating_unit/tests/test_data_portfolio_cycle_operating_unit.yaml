@@ -1,0 +1,579 @@
+setup:
+  steps:
+    - step: "Create the partner of the operating unit A"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_a"
+      values:
+        name: "EVAL: 'Cycle OU A %s' % datetime.now().strftime('%H%M%S%f')"
+    - step: "Create the partner of the operating unit B"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_b"
+      values:
+        name: "EVAL: 'Cycle OU B %s' % datetime.now().strftime('%H%M%S%f')"
+    - step: "Create the operating unit A"
+      action: "create"
+      model: "operating.unit"
+      save_as: "ou_a"
+      values:
+        name: "EVAL: 'Cycle Unit A %s' % datetime.now().strftime('%H%M%S%f')"
+        code: "EVAL: 'CA%s' % datetime.now().strftime('%H%M%S%f')"
+        company_id: "REF: base.main_company"
+        partner_id: "REC: partner_a.id"
+    - step: "Create the operating unit B"
+      action: "create"
+      model: "operating.unit"
+      save_as: "ou_b"
+      values:
+        name: "EVAL: 'Cycle Unit B %s' % datetime.now().strftime('%H%M%S%f')"
+        code: "EVAL: 'CB%s' % datetime.now().strftime('%H%M%S%f')"
+        company_id: "REF: base.main_company"
+        partner_id: "REC: partner_b.id"
+    - step: "Create the validator whose default operating unit is B"
+      action: "create"
+      model: "res.users"
+      save_as: "validator"
+      values:
+        name: "Portfolio Cycle Operating Unit Validator"
+        login: "EVAL: 'val%s' % datetime.now().strftime('%H%M%S%f')"
+        company_id: "REF: base.main_company"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: operating_unit.group_multi_operating_unit",
+                "REF: ssi_portfolio_management.portfolio_validator_group",
+                "REF: ssi_portfolio_management.portfolio_component_validator_group",
+                "REF: ssi_portfolio_management.portfolio_cycle_validator_group",
+              ],
+            ]
+        assigned_operating_unit_ids:
+          - [6, 0, ["REC: ou_a.id", "REC: ou_b.id"]]
+        default_operating_unit_id: "REC: ou_b.id"
+    - step: "Create the cycle validator of the operating unit group, assigned to A"
+      action: "create"
+      model: "res.users"
+      save_as: "ou_validator"
+      values:
+        name: "Portfolio Cycle Operating Unit Group Validator"
+        login: "EVAL: 'ouv%s' % datetime.now().strftime('%H%M%S%f')"
+        company_id: "REF: base.main_company"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_portfolio_management.portfolio_validator_group",
+                "REF: ssi_portfolio_management.portfolio_component_validator_group",
+                "REF: ssi_portfolio_management.portfolio_cycle_validator_group",
+                "REF: ssi_portfolio_management_operating_unit.portfolio_ou_group",
+                "REF:
+                ssi_portfolio_management_operating_unit.portfolio_component_ou_group",
+                "REF: ssi_portfolio_management_operating_unit.portfolio_cycle_ou_group",
+              ],
+            ]
+        assigned_operating_unit_ids:
+          - [6, 0, ["REC: ou_a.id"]]
+        default_operating_unit_id: "REC: ou_a.id"
+    - step: "Create the viewer of the operating unit group, assigned to A"
+      action: "create"
+      model: "res.users"
+      save_as: "ou_user"
+      values:
+        name: "Portfolio Cycle Operating Unit Viewer"
+        login: "EVAL: 'ouu%s' % datetime.now().strftime('%H%M%S%f')"
+        company_id: "REF: base.main_company"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_portfolio_management.portfolio_cycle_viewer_group",
+                "REF: ssi_portfolio_management_operating_unit.portfolio_cycle_ou_group",
+              ],
+            ]
+        assigned_operating_unit_ids:
+          - [6, 0, ["REC: ou_a.id"]]
+        default_operating_unit_id: "REC: ou_a.id"
+    - step: "Create the viewer of the company group, assigned to A"
+      action: "create"
+      model: "res.users"
+      save_as: "company_user"
+      values:
+        name: "Portfolio Cycle Company Viewer"
+        login: "EVAL: 'cmu%s' % datetime.now().strftime('%H%M%S%f')"
+        company_id: "REF: base.main_company"
+        groups_id:
+          - [
+              6,
+              0,
+              [
+                "REF: base.group_user",
+                "REF: ssi_portfolio_management.portfolio_cycle_viewer_group",
+                "REF: ssi_portfolio_management.portfolio_cycle_company_group",
+              ],
+            ]
+        assigned_operating_unit_ids:
+          - [6, 0, ["REC: ou_a.id"]]
+        default_operating_unit_id: "REC: ou_a.id"
+    - step: "Create the portfolio Cycle portfolio A"
+      action: "create"
+      model: "portfolio"
+      save_as: "pf_a"
+      as_user: "validator"
+      values:
+        title: "Cycle portfolio A"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+        amount_envelope: 100.0
+        operating_unit_id: "REC: ou_a.id"
+    - step: "Create the portfolio Cycle portfolio B"
+      action: "create"
+      model: "portfolio"
+      save_as: "pf_b"
+      as_user: "validator"
+      values:
+        title: "Cycle portfolio B"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+        amount_envelope: 100.0
+        operating_unit_id: "REC: ou_b.id"
+    - step: "Create the portfolio Cycle portfolio without unit"
+      action: "create"
+      model: "portfolio"
+      save_as: "pf_none"
+      as_user: "validator"
+      values:
+        title: "Cycle portfolio without unit"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+        amount_envelope: 100.0
+        operating_unit_id: false
+    - step: "Create the criterion Fit A"
+      action: "create"
+      model: "portfolio.criterion"
+      save_as: "crit_a"
+      as_user: "validator"
+      values:
+        portfolio_id: "REC: pf_a.id"
+        name: "Fit A"
+        weight: 100.0
+    - step: "Create the criterion Fit B"
+      action: "create"
+      model: "portfolio.criterion"
+      save_as: "crit_b"
+      as_user: "validator"
+      values:
+        portfolio_id: "REC: pf_b.id"
+        name: "Fit B"
+        weight: 100.0
+    - step: "Start the portfolio pf_a"
+      action: "call"
+      target: "pf_a"
+      method: "action_open"
+      as_user: "validator"
+      context:
+        bypass_policy_check: true
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Start the portfolio pf_b"
+      action: "call"
+      target: "pf_b"
+      method: "action_open"
+      as_user: "validator"
+      context:
+        bypass_policy_check: true
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Start the portfolio pf_none"
+      action: "call"
+      target: "pf_none"
+      method: "action_open"
+      as_user: "validator"
+      context:
+        bypass_policy_check: true
+      refresh: true
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create the component Cycle component A"
+      action: "create"
+      model: "portfolio_component"
+      save_as: "comp_a"
+      as_user: "validator"
+      values:
+        title: "Cycle component A"
+        portfolio_id: "REC: pf_a.id"
+        progress_method: "manual"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+    - step: "Create the component Cycle component B"
+      action: "create"
+      model: "portfolio_component"
+      save_as: "comp_b"
+      as_user: "validator"
+      values:
+        title: "Cycle component B"
+        portfolio_id: "REC: pf_b.id"
+        progress_method: "manual"
+        date_start: 2026-01-01
+        date_end: 2026-12-31
+
+scenarios:
+  - name: "Cycle takes the operating unit of its portfolio"
+    steps:
+      - step: "Create the cycle Taken unit A"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cy1"
+        as_user: "validator"
+        values:
+          title: "Taken unit A"
+          portfolio_id: "REC: pf_a.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "The cycle takes A, not the default unit B of the user"
+        action: "assert"
+        target: "cy1"
+        refresh: true
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_a"
+      - step: "Create the cycle Taken unit B"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cy2"
+        as_user: "validator"
+        values:
+          title: "Taken unit B"
+          portfolio_id: "REC: pf_b.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "The cycle of the portfolio B takes B"
+        action: "assert"
+        target: "cy2"
+        refresh: true
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_b"
+      - step: "Selecting the portfolio on the form fills the operating unit"
+        action: "form"
+        model: "portfolio_cycle"
+        as_user: "validator"
+        save: false
+        values:
+          portfolio_id: "REC: pf_a"
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_a"
+
+  - name: "Cycle of another operating unit than its portfolio is rejected"
+    steps:
+      - step: "A cycle of the unit B cannot be created in the unit A"
+        action: "create"
+        model: "portfolio_cycle"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must be the operating unit of its portfolio"
+        values:
+          title: "Rejected cycle"
+          portfolio_id: "REC: pf_a.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+          operating_unit_id: "REC: ou_b.id"
+      - step: "Create the cycle Accepted cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cy"
+        as_user: "validator"
+        values:
+          title: "Accepted cycle"
+          portfolio_id: "REC: pf_a.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "The operating unit cannot be changed to B"
+        action: "write"
+        target: "cy"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must be the operating unit of its portfolio"
+        values:
+          operating_unit_id: "REC: ou_b.id"
+      - step: "The portfolio cannot be changed to one of the unit B"
+        action: "write"
+        target: "cy"
+        as_user: "validator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must be the operating unit of its portfolio"
+        values:
+          portfolio_id: "REC: pf_b.id"
+      - step: "The same operating unit can be written again"
+        action: "write"
+        target: "cy"
+        as_user: "validator"
+        values:
+          operating_unit_id: "REC: ou_a.id"
+      - step: "The operating unit is still A"
+        action: "assert"
+        target: "cy"
+        refresh: true
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_a"
+      - step: "A cycle of a portfolio without a unit may take any unit"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cy_free"
+        as_user: "validator"
+        values:
+          title: "Free unit cycle"
+          portfolio_id: "REC: pf_none.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+          operating_unit_id: "REC: ou_b.id"
+      - step: "A portfolio without a unit does not restrict the cycle"
+        action: "assert"
+        target: "cy_free"
+        refresh: true
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_b"
+
+  - name: "Users of the operating unit group see the cycles of their unit only"
+    steps:
+      - step: "Create the cycle OU Scope Alpha"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cy_a"
+        as_user: "validator"
+        values:
+          title: "OU Scope Alpha"
+          portfolio_id: "REC: pf_a.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Create the line of OU Scope Alpha"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "cy_a_line"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cy_a.id"
+          component_id: "REC: comp_a.id"
+          score_ids:
+            - [0, 0, {criterion_id: "REC: crit_a.id", score: 50.0}]
+      - step: "Create the cycle OU Scope Beta"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cy_b"
+        as_user: "validator"
+        values:
+          title: "OU Scope Beta"
+          portfolio_id: "REC: pf_b.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "Create the line of OU Scope Beta"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "cy_b_line"
+        as_user: "validator"
+        values:
+          cycle_id: "REC: cy_b.id"
+          component_id: "REC: comp_b.id"
+          score_ids:
+            - [0, 0, {criterion_id: "REC: crit_b.id", score: 50.0}]
+      - step: "The operating unit user finds only the cycle of A"
+        action: "search"
+        model: "portfolio_cycle"
+        domain:
+          - ["title", "like", "OU Scope"]
+        save_as: "s1"
+        expect_count: 1
+        as_user: "ou_user"
+      - step: "The cycle of B is hidden"
+        action: "search"
+        model: "portfolio_cycle"
+        domain:
+          - ["title", "=", "OU Scope Beta"]
+        save_as: "s2"
+        expect_count: 0
+        as_user: "ou_user"
+      - step: "The operating unit user finds only the line of A"
+        action: "search"
+        model: "portfolio_cycle.line"
+        domain:
+          - ["cycle_id.title", "like", "OU Scope"]
+        save_as: "s3"
+        expect_count: 1
+        as_user: "ou_user"
+      - step: "The line of B is hidden"
+        action: "search"
+        model: "portfolio_cycle.line"
+        domain:
+          - ["cycle_id.title", "=", "OU Scope Beta"]
+        save_as: "s4"
+        expect_count: 0
+        as_user: "ou_user"
+      - step: "The operating unit user finds only the score of A"
+        action: "search"
+        model: "portfolio_cycle.score"
+        domain:
+          - ["cycle_id.title", "like", "OU Scope"]
+        save_as: "s5"
+        expect_count: 1
+        as_user: "ou_user"
+      - step: "The score of B is hidden"
+        action: "search"
+        model: "portfolio_cycle.score"
+        domain:
+          - ["cycle_id.title", "=", "OU Scope Beta"]
+        save_as: "s6"
+        expect_count: 0
+        as_user: "ou_user"
+      - step: "The company user finds both cycles"
+        action: "search"
+        model: "portfolio_cycle"
+        domain:
+          - ["title", "like", "OU Scope"]
+        save_as: "s7"
+        expect_count: 2
+        as_user: "company_user"
+      - step: "The company user finds both lines"
+        action: "search"
+        model: "portfolio_cycle.line"
+        domain:
+          - ["cycle_id.title", "like", "OU Scope"]
+        save_as: "s8"
+        expect_count: 2
+        as_user: "company_user"
+      - step: "The company user finds both scores"
+        action: "search"
+        model: "portfolio_cycle.score"
+        domain:
+          - ["cycle_id.title", "like", "OU Scope"]
+        save_as: "s9"
+        expect_count: 2
+        as_user: "company_user"
+
+  - name: "Actions of the cycle work for a user of the operating unit group"
+    steps:
+      - step: "Create the cycle Action cycle one"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "cyc1"
+        as_user: "ou_validator"
+        values:
+          title: "Action cycle one"
+          portfolio_id: "REC: pf_a.id"
+          cycle_type: "regular"
+          date_decision: 2026-03-01
+      - step: "The cycle of the operating unit user takes A"
+        action: "assert"
+        target: "cyc1"
+        refresh: true
+        asserts:
+          operating_unit_id:
+            type: "m2o"
+            expected: "REC: ou_a"
+      - step: "Create a line without a score"
+        action: "create"
+        model: "portfolio_cycle.line"
+        save_as: "line1"
+        as_user: "ou_validator"
+        values:
+          cycle_id: "REC: cyc1.id"
+          component_id: "REC: comp_a.id"
+      - step: "Load the missing scores"
+        action: "call"
+        target: "cyc1"
+        method: "action_load_scores"
+        as_user: "ou_validator"
+      - step: "The line has the score of the criterion"
+        action: "assert"
+        target: "line1"
+        refresh: true
+        asserts:
+          score_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "Load the candidates, none is left to add"
+        action: "call"
+        target: "cyc1"
+        method: "action_load_candidates"
+        as_user: "ou_validator"
+        refresh: true
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "Decide Keep with an allocation of 40"
+        action: "write"
+        target: "line1"
+        as_user: "ou_validator"
+        values:
+          decision: "keep"
+          amount_requested: 50.0
+          amount_allocated: 40.0
+          reason: "The component is on plan"
+      - step: "Confirm the cycle"
+        action: "call"
+        target: "cyc1"
+        method: "action_confirm"
+        as_user: "ou_validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the cycle"
+        action: "call"
+        target: "cyc1"
+        method: "action_approve_approval"
+        as_user: "ou_validator"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Create the cycle Action review cycle"
+        action: "create"
+        model: "portfolio_cycle"
+        save_as: "rev"
+        as_user: "ou_validator"
+        values:
+          title: "Action review cycle"
+          portfolio_id: "REC: pf_a.id"
+          cycle_type: "review"
+          date_decision: 2026-09-01
+      - step: "Load the previous decisions"
+        action: "call"
+        target: "rev"
+        method: "action_load_previous_decisions"
+        as_user: "ou_validator"
+        refresh: true
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1

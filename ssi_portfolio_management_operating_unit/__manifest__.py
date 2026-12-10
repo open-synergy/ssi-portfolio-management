@@ -17,10 +17,13 @@
     "data": [
         "security/res_groups/portfolio.xml",
         "security/res_groups/portfolio_component.xml",
+        "security/res_groups/portfolio_cycle.xml",
         "security/ir_rule/portfolio.xml",
         "security/ir_rule/portfolio_component.xml",
+        "security/ir_rule/portfolio_cycle.xml",
         "views/portfolio.xml",
         "views/portfolio_component.xml",
+        "views/portfolio_cycle.xml",
         "views/assets.xml",
     ],
 }
