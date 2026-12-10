@@ -41,6 +41,49 @@ class TestPortfolioCycle(YamlTransactionCase):  # pylint: disable=too-few-public
         self.assertEqual(action["domain"], [("portfolio_id", "=", portfolio.id)])
         self.assertEqual(action["context"], {"default_portfolio_id": portfolio.id})
 
+    def test_portfolio_action_view_cycle_non_admin(self):
+        """Assert the cycle action opens for a non-admin portfolio user.
+
+        Pure Python - trigger P1 (L-01: the ``call`` action discards the
+        return value, so YAML cannot assert it at all).
+        """
+        user = self.env["res.users"].create(
+            {
+                "name": "Portfolio cycle viewer",
+                "login": "portfolio_cycle_viewer_%s" % self.env.cr.dbname,
+                "groups_id": [
+                    (
+                        6,
+                        0,
+                        [
+                            self.env.ref("base.group_user").id,
+                            self.env.ref(
+                                "ssi_portfolio_management.portfolio_user_group"
+                            ).id,
+                            self.env.ref(
+                                "ssi_portfolio_management."
+                                "portfolio_cycle_viewer_group"
+                            ).id,
+                        ],
+                    )
+                ],
+            }
+        )
+        self.assertFalse(user.has_group("base.group_system"))
+        portfolio = self.env["portfolio"].create(
+            {
+                "title": "Non admin cycle portfolio",
+                "date_start": "2026-01-01",
+                "date_end": "2026-12-31",
+                "user_id": user.id,
+            }
+        )
+        action = portfolio.with_user(user).action_view_cycle()
+        self.assertEqual(action["res_model"], "portfolio_cycle")
+        self.assertEqual(action["type"], "ir.actions.act_window")
+        self.assertEqual(action["domain"], [("portfolio_id", "=", portfolio.id)])
+        self.assertEqual(action["context"], {"default_portfolio_id": portfolio.id})
+
     def _create_cycle(self, title):
         """Create a draft cycle on a fresh portfolio.
 
