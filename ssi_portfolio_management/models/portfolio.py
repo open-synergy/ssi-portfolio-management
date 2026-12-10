@@ -485,9 +485,9 @@ class Portfolio(models.Model):
         :return: an ``ir.actions.act_window`` dict
         """
         self.ensure_one()
-        waction = self.env.ref(
+        waction = self.env["ir.actions.actions"]._for_xml_id(
             "ssi_portfolio_management.portfolio_cycle_action"
-        ).read()[0]
+        )
         waction.update(
             {
                 "domain": [("portfolio_id", "=", self.id)],
