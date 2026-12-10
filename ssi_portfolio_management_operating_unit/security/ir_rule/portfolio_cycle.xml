@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="portfolio_cycle_ou_rule" model="ir.rule">
+    <field name="name">portfolio_cycle - Responsible to operating unit data</field>
+    <field name="model_id" ref="ssi_portfolio_management.model_portfolio_cycle" />
+    <field name="groups" eval="[(4, ref('portfolio_cycle_ou_group'))]" />
+    <field
+            name="domain_force"
+        >[('operating_unit_id','in',[g.id for g in user.operating_unit_ids])]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<!-- The lines and the scores of a cycle are scoped through the operating
+     unit of their cycle. The base module has no record rule on them, so the
+     Company group gets an explicit rule that keeps its view unrestricted:
+     the group rules are joined with OR and the Company group implies the
+     Operating Unit group. -->
+<record id="portfolio_cycle_line_ou_rule" model="ir.rule">
+    <field name="name">portfolio_cycle.line - Responsible to operating unit data</field>
+    <field name="model_id" ref="ssi_portfolio_management.model_portfolio_cycle_line" />
+    <field name="groups" eval="[(4, ref('portfolio_cycle_ou_group'))]" />
+    <field
+            name="domain_force"
+        >[('cycle_id.operating_unit_id','in',[g.id for g in user.operating_unit_ids])]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="portfolio_cycle_line_company_rule" model="ir.rule">
+    <field name="name">portfolio_cycle.line - Responsible to company data</field>
+    <field name="model_id" ref="ssi_portfolio_management.model_portfolio_cycle_line" />
+    <field
+            name="groups"
+            eval="[(4, ref('ssi_portfolio_management.portfolio_cycle_company_group'))]"
+        />
+    <field name="domain_force">[(1,'=',1)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="portfolio_cycle_score_ou_rule" model="ir.rule">
+    <field
+            name="name"
+        >portfolio_cycle.score - Responsible to operating unit data</field>
+    <field name="model_id" ref="ssi_portfolio_management.model_portfolio_cycle_score" />
+    <field name="groups" eval="[(4, ref('portfolio_cycle_ou_group'))]" />
+    <field
+            name="domain_force"
+        >[('cycle_id.operating_unit_id','in',[g.id for g in user.operating_unit_ids])]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="portfolio_cycle_score_company_rule" model="ir.rule">
+    <field name="name">portfolio_cycle.score - Responsible to company data</field>
+    <field name="model_id" ref="ssi_portfolio_management.model_portfolio_cycle_score" />
+    <field
+            name="groups"
+            eval="[(4, ref('ssi_portfolio_management.portfolio_cycle_company_group'))]"
+        />
+    <field name="domain_force">[(1,'=',1)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+</odoo>

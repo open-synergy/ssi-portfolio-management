@@ -5,4 +5,5 @@
 from . import (
     portfolio,
     portfolio_component,
+    portfolio_cycle,
 )
