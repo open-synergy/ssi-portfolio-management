@@ -92,15 +92,18 @@ class PortfolioCriterion(models.Model):
         """
         for criterion in self.sudo():
             if not criterion._check_weight_positive_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update criterion
 Database ID: %s
 Problem: The weight of a criterion must be greater than zero.
 Solution: Enter a weight above zero or delete the criterion
-""" % (
-                    criterion.id,
+"""
+                    )
+                    % (criterion.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_weight_positive_condition(self):
         """Tell whether the weight is above zero.

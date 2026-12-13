@@ -99,15 +99,18 @@ class PortfolioCycleScore(models.Model):
         """
         for score in self.sudo():
             if not score._check_score_range_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update score
 Database ID: %s
 Problem: A score must be between 0 and 100.
 Solution: Enter a score from 0 to 100
-""" % (
-                    score.id,
+"""
+                    )
+                    % (score.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_score_range_condition(self):
         """Tell whether the score is inside the range from 0 to 100.
@@ -127,15 +130,18 @@ Solution: Enter a score from 0 to 100
         """
         for score in self.sudo():
             if not score._check_unique_criterion_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update score
 Database ID: %s
 Problem: A criterion can be scored only once for a line.
 Solution: Delete the duplicated score or select another criterion
-""" % (
-                    score.id,
+"""
+                    )
+                    % (score.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_unique_criterion_condition(self):
         """Tell whether the criterion is scored once for the line.

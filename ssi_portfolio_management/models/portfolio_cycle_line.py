@@ -136,28 +136,62 @@ class PortfolioCycleLine(models.Model):
                 result += score.score * score.weight / 100.0
             record.score_total = result
 
+    def _get_rank_key(self):
+        """Return the key that identifies this line in a ranking.
+
+        A line shown in an unsaved form of a saved cycle is a virtual
+        record that is not equal to the saved one, so lines are matched
+        by this key and never by comparing recordsets.
+
+        :return: database ID of the saved line, or the virtual ID of a
+            line that is not saved yet
+        """
+        self.ensure_one()
+        return self._origin.id or self.id
+
     def _get_ranked_lines(self):
         """Return the lines of the cycle in the order of their rank.
 
         The highest total score comes first, a tie goes to the smaller
-        requested amount, and a remaining tie to the older line.
+        requested amount, and a remaining tie to the older line. This
+        line replaces the line of the cycle that has the same key, so
+        the values being edited are the ones that are ranked.
 
-        :return: the sorted ``portfolio_cycle.line`` recordset
+        :return: the sorted list of ``portfolio_cycle.line`` records
         """
         self.ensure_one()
-        return self.cycle_id.line_ids.sorted(
-            key=lambda r: (-r.score_total, r.amount_requested, r._origin.id)
+        key = self._get_rank_key()
+        lines = []
+        for line in self.cycle_id.line_ids:
+            if line._get_rank_key() != key:
+                lines.append(line)
+        lines.append(self)
+        return sorted(
+            lines,
+            key=lambda r: (
+                -r.score_total,
+                r.amount_requested,
+                r._origin.id or 0,
+            ),
         )
 
-    def _get_amount_cumulative(self):
-        """Total the requested amounts down to this line in the ranking.
+    def _get_rank_position(self):
+        """Find the position of this line and its cumulative amount.
 
-        :return: sum of the requested amounts of this line and of the
-            lines that rank above it
+        :return: tuple of the position (starting at 1) of this line in
+            the ranking and the total of the requested amounts of this
+            line and of the lines that rank above it
         """
-        ranked = self._get_ranked_lines()
-        position = list(ranked).index(self)
-        return sum(ranked[: position + 1].mapped("amount_requested"))
+        self.ensure_one()
+        key = self._get_rank_key()
+        position = 0
+        cumulative = 0.0
+        for line in self._get_ranked_lines():
+            position += 1
+            cumulative += line.amount_requested
+            if line._get_rank_key() == key:
+                break
+        return position, cumulative
 
     @api.depends(
         "score_total",
@@ -168,10 +202,7 @@ class PortfolioCycleLine(models.Model):
     def _compute_rank(self):
         """Rank the line among the lines of its cycle."""
         for record in self:
-            result = 0
-            for position, line in enumerate(record._get_ranked_lines(), start=1):
-                if line == record:
-                    result = position
+            result = record._get_rank_position()[0]
             record.rank = result
 
     @api.depends(
@@ -183,7 +214,8 @@ class PortfolioCycleLine(models.Model):
     def _compute_amount_cumulative(self):
         """Accumulate the requested amounts down the ranking."""
         for record in self:
-            record.amount_cumulative = record._get_amount_cumulative()
+            result = record._get_rank_position()[1]
+            record.amount_cumulative = result
 
     @api.depends(
         "score_total",
@@ -195,7 +227,7 @@ class PortfolioCycleLine(models.Model):
     def _compute_envelope_position(self):
         """Place the line above or below the envelope line."""
         for record in self:
-            cumulative = record._get_amount_cumulative()
+            cumulative = record._get_rank_position()[1]
             envelope = record.cycle_id.portfolio_id.amount_envelope
             result = "below"
             if float_compare(cumulative, envelope, precision_digits=2) <= 0:
@@ -278,15 +310,18 @@ class PortfolioCycleLine(models.Model):
         """
         for line in self.sudo():
             if not line._check_unique_component_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update cycle line
 Database ID: %s
 Problem: A component can be listed only once in a cycle.
 Solution: Delete the duplicated line or select another component
-""" % (
-                    line.id,
+"""
+                    )
+                    % (line.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_unique_component_condition(self):
         """Tell whether the component is listed once in the cycle.

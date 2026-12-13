@@ -521,12 +521,14 @@ class Portfolio(models.Model):
         """
         branch = self.sudo().search([("id", "child_of", self.ids)])
         if parent_id in branch.ids:
-            error_message = """
+            error_message = _(
+                """
 Context: Set parent portfolio
 Problem: A portfolio cannot be its own ancestor.
 Solution: Choose a parent portfolio that is not a sub-portfolio of this one
 """
-            raise ValidationError(_(error_message))
+            )
+            raise ValidationError(error_message)
 
     @api.constrains("amount_envelope", "parent_id", "state")
     def _check_envelope_within_parent(self):
@@ -541,16 +543,19 @@ Solution: Choose a parent portfolio that is not a sub-portfolio of this one
         """
         for portfolio in (self | self.mapped("parent_id")).sudo():
             if not portfolio._check_envelope_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Set portfolio envelope
 Database ID: %s
 Problem: Sub-portfolio envelopes exceed the portfolio envelope.
 Solution: Lower the envelope of the sub-portfolios or raise the envelope
 of the parent portfolio
-""" % (
-                    portfolio.id,
+"""
+                    )
+                    % (portfolio.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_envelope_condition(self):
         """Tell whether the sub-portfolios fit in the envelope.
@@ -582,15 +587,18 @@ of the parent portfolio
         """
         for portfolio in (self | self.mapped("child_ids")).sudo():
             if not portfolio._check_period_within_parent_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Set portfolio period
 Database ID: %s
 Problem: Portfolio period must be within its parent portfolio period.
 Solution: Change the portfolio period to fit the parent portfolio period
-""" % (
-                    portfolio.id,
+"""
+                    )
+                    % (portfolio.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_period_within_parent_condition(self):
         """Tell whether the period fits in the period of the parent.
@@ -618,15 +626,18 @@ Solution: Change the portfolio period to fit the parent portfolio period
         """
         for portfolio in self.sudo():
             if not portfolio._check_health_thresholds_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update portfolio
 Database ID: %s
 Problem: The at-risk threshold must not exceed the off-track threshold.
 Solution: Lower the at-risk threshold or raise the off-track threshold
-""" % (
-                    portfolio.id,
+"""
+                    )
+                    % (portfolio.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_health_thresholds_condition(self):
         """Tell whether the health thresholds are consistent.
@@ -714,15 +725,18 @@ Solution: Change the targets so that they add up to 100%%, or leave both at 0
         """
         self.ensure_one()
         if self.state not in ("draft", "open") or not self.previous_portfolio_id:
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Copy Run components
 Database ID: %s
 Problem: The portfolio needs a previous portfolio and must be draft or open.
 Solution: Select the previous portfolio on a draft or open portfolio
-""" % (
-                self.id,
+"""
+                )
+                % (self.id,)
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     def _check_criteria_editable(self):
         """Reject changing the criteria of portfolios that are not drafts.
@@ -734,15 +748,18 @@ Solution: Select the previous portfolio on a draft or open portfolio
         """
         for record in self:
             if record.state != "draft":
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Change scoring criteria
 Database ID: %s
 Problem: The criteria of a portfolio that is not a draft cannot be changed.
 Solution: Restart the portfolio to draft before changing its criteria
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise UserError(_(error_message))
+                raise UserError(error_message)
 
     @ssi_decorator.pre_confirm_check()
     def _20_check_criterion_weight(self):
@@ -760,15 +777,18 @@ Solution: Restart the portfolio to draft before changing its criteria
             return
         total_weight = sum(self.criterion_ids.mapped("weight"))
         if float_compare(total_weight, 100.0, precision_digits=2) != 0:
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Confirm portfolio
 Database ID: %s
 Problem: Total criterion weight must be 100%%.
 Solution: Change the weights of the criteria so that they add up to 100%%
-""" % (
-                self.id,
+"""
+                )
+                % (self.id,)
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     @ssi_decorator.pre_open_check()
     def _10_check_children_open(self):
@@ -785,15 +805,18 @@ Solution: Change the weights of the criteria so that they add up to 100%%
             lambda r: r.state not in ("cancel", "open", "done")
         )
         if pending:
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Approve portfolio
 Database ID: %s
 Problem: Every sub-portfolio must be approved before its parent portfolio.
 Solution: Approve the sub-portfolios first or cancel them
-""" % (
-                self.id,
+"""
+                )
+                % (self.id,)
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     @ssi_decorator.insert_on_form_view()
     def _insert_form_element(self, view_arch):
