@@ -120,16 +120,42 @@ class PortfolioComponent(models.Model):
 
         A plan given in the values is kept as is, so that the constraint
         of the component can judge it. Otherwise the component takes the
-        plan of its portfolio.
+        plan of its portfolio. The logic lines of the values are written
+        after the component is created, so that the KPIs and outcomes
+        given in the same values are already saved when the scope of the
+        lines is checked.
 
         :param vals_list: list of dictionaries of values for ``create()``
         :return: the created components
         """
+        vals_list = [dict(vals) for vals in vals_list]
+        pending_lines = []
         for vals in vals_list:
             if vals.get("portfolio_id") and "plan_id" not in vals:
                 portfolio = self.env["portfolio"].browse(vals["portfolio_id"])
                 vals["plan_id"] = portfolio.sudo().plan_id.id
-        return super().create(vals_list)
+            pending_lines.append(vals.pop("logic_line_ids", None))
+        records = super().create(vals_list)
+        for record, lines in zip(records, pending_lines):
+            if lines:
+                record.write({"logic_line_ids": lines})
+        return records
+
+    def write(self, vals):
+        """Write the logic lines after the other values.
+
+        The scope of a logic line is checked when the line is created, so
+        the KPIs and outcomes of the same save have to be written first.
+        Odoo writes the fields in the order of the values.
+
+        :param vals: dictionary of values for ``write()``
+        :return: True
+        """
+        if "logic_line_ids" in vals and len(vals) > 1:
+            vals = dict(vals)
+            lines = vals.pop("logic_line_ids")
+            vals["logic_line_ids"] = lines
+        return super().write(vals)
 
     @api.onchange("portfolio_id")
     def onchange_plan_id(self):
@@ -144,15 +170,18 @@ class PortfolioComponent(models.Model):
         """
         for record in self.sudo():
             if not record._check_plan_portfolio_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Set portfolio component plan
 Database ID: %s
 Problem: The plan of the component must be the plan of its portfolio.
 Solution: Select the plan of the portfolio, or change the portfolio
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_plan_portfolio_condition(self):
         """Tell whether the plan is the plan of the portfolio.
@@ -164,6 +193,89 @@ Solution: Select the plan of the portfolio, or change the portfolio
         """
         self.ensure_one()
         return self.plan_id == self.portfolio_id.plan_id
+
+    @api.constrains("kpi_ids", "outcome_ids")
+    def _check_logic_line_scope(self):
+        """Reject removing a KPI or outcome that a logic line still uses.
+
+        :raises ValidationError: when a condition method returns False
+        """
+        for record in self.sudo():
+            if not record._check_logic_line_kpi_scope_condition():
+                line = record._get_logic_lines_out_of_kpi_scope()[:1]
+                error_message = (
+                    _(
+                        """
+Context: Set portfolio component KPIs
+Database ID: %s
+Problem: The logic line %s uses a KPI outside the KPIs of the component.
+Solution: Select another KPI or clear the KPI in the logic line first
+"""
+                    )
+                    % (
+                        record.id,
+                        line._get_logic_line_label(),
+                    )
+                )
+                raise ValidationError(error_message)
+            if not record._check_logic_line_outcome_scope_condition():
+                line = record._get_logic_lines_out_of_outcome_scope()[:1]
+                error_message = (
+                    _(
+                        """
+Context: Set portfolio component outcomes
+Database ID: %s
+Problem: The logic line %s uses an outcome outside the outcomes of the component.
+Solution: Select another outcome or clear the outcome in the logic line first
+"""
+                    )
+                    % (
+                        record.id,
+                        line._get_logic_line_label(),
+                    )
+                )
+                raise ValidationError(error_message)
+
+    def _get_logic_lines_out_of_kpi_scope(self):
+        """Get the logic lines whose KPI is not a KPI of the component.
+
+        :return: ``portfolio_component.logic_line`` recordset
+        """
+        self.ensure_one()
+        return self.logic_line_ids.filtered(
+            lambda line: not line._check_kpi_scope_condition()
+        )
+
+    def _get_logic_lines_out_of_outcome_scope(self):
+        """Get the logic lines whose outcome is not an outcome of the component.
+
+        :return: ``portfolio_component.logic_line`` recordset
+        """
+        self.ensure_one()
+        return self.logic_line_ids.filtered(
+            lambda line: not line._check_outcome_scope_condition()
+        )
+
+    def _check_logic_line_kpi_scope_condition(self):
+        """Tell whether every logic line uses a KPI of the component.
+
+        Extension point: override to relax or tighten the rule.
+
+        :return: True when no logic line uses a KPI outside the component
+        """
+        self.ensure_one()
+        return not self._get_logic_lines_out_of_kpi_scope()
+
+    def _check_logic_line_outcome_scope_condition(self):
+        """Tell whether every logic line uses an outcome of the component.
+
+        Extension point: override to relax or tighten the rule.
+
+        :return: True when no logic line uses an outcome outside the
+            component
+        """
+        self.ensure_one()
+        return not self._get_logic_lines_out_of_outcome_scope()
 
     def _prepare_copy_run_component(self, portfolio):
         """Prepare the copy of this component with the plan of a portfolio.
@@ -198,12 +310,15 @@ Solution: Select the plan of the portfolio, or change the portfolio
         self.ensure_one()
         plan = self.sudo().plan_id
         if plan and plan.state != "open":
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Start initiative
 Database ID: %s
 Problem: The plan must be in progress before starting initiatives.
 Solution: Start the plan before starting this initiative
-""" % (
-                self.id,
+"""
+                )
+                % (self.id,)
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
