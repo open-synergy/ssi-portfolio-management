@@ -278,15 +278,18 @@ Solution: Restart the cycle to draft before loading previous decisions
         """
         self.ensure_one()
         if self.state != "draft":
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Load scores
 Database ID: %s
 Problem: Scores can only be loaded into a draft cycle.
 Solution: Restart the cycle to draft before loading scores
-""" % (
-                self.id,
+"""
+                )
+                % (self.id,)
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     def _check_lines_editable(self):
         """Reject changing the lines of cycles that are not drafts.
@@ -298,15 +301,18 @@ Solution: Restart the cycle to draft before loading scores
         """
         for record in self:
             if record.state != "draft":
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Change cycle lines
 Database ID: %s
 Problem: The lines of a cycle that is not a draft cannot be changed.
 Solution: Restart the cycle to draft before changing its lines
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise UserError(_(error_message))
+                raise UserError(error_message)
 
     def _check_load_candidates_allowed(self):
         """Reject loading candidates into a cycle that is not a draft.
@@ -315,15 +321,18 @@ Solution: Restart the cycle to draft before changing its lines
         """
         self.ensure_one()
         if self.state != "draft":
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Load candidates
 Database ID: %s
 Problem: Candidates can only be loaded into a draft cycle.
 Solution: Restart the cycle to draft before loading candidates
-""" % (
-                self.id,
+"""
+                )
+                % (self.id,)
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     @ssi_decorator.pre_confirm_check()
     def _10_check_line_decision(self):
@@ -336,15 +345,18 @@ Solution: Restart the cycle to draft before loading candidates
         """
         self.ensure_one()
         if self.line_ids.filtered(lambda r: not r.decision):
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Confirm cycle
 Database ID: %s
 Problem: Every line of the cycle needs a decision.
 Solution: Select a decision on every line or delete the lines that are not decided
-""" % (
-                self.id,
+"""
+                )
+                % (self.id,)
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     @ssi_decorator.pre_confirm_check()
     def _20_check_allocation_within_envelope(self):
@@ -360,15 +372,18 @@ Solution: Select a decision on every line or delete the lines that are not decid
         total = sum(self.line_ids.mapped("amount_allocated"))
         envelope = self.portfolio_id.amount_envelope
         if self.currency_id.compare_amounts(total, envelope) > 0:
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Confirm cycle
 Database ID: %s
 Problem: The total allocation exceeds the envelope of the portfolio.
 Solution: Lower the allocated amounts so that they fit in the envelope
-""" % (
-                self.id,
+"""
+                )
+                % (self.id,)
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     @ssi_decorator.pre_confirm_check()
     def _20_check_score_complete(self):
@@ -387,15 +402,18 @@ Solution: Lower the allocated amounts so that they fit in the envelope
             lambda r: criteria - r.score_ids.mapped("criterion_id")
         )
         if incomplete:
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Confirm cycle
 Database ID: %s
 Problem: Every line needs a score for every criterion of the portfolio.
 Solution: Load the scores and enter a score on every line
-""" % (
-                self.id,
+"""
+                )
+                % (self.id,)
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     @ssi_decorator.insert_on_form_view()
     def _insert_form_element(self, view_arch):

@@ -471,16 +471,21 @@ class PortfolioComponent(models.Model):
                 safe_eval(record.python_code or "", localdict, mode="exec", nocopy=True)
                 result = float(localdict["result"] or 0.0)
             except Exception as error:  # pylint: disable=broad-except
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Compute component progress
 Database ID: %s
 Problem: Error evaluating progress code: %s
 Solution: Correct the progress code of the component
-""" % (
-                    record.id,
-                    error,
+"""
+                    )
+                    % (
+                        record.id,
+                        error,
+                    )
                 )
-                raise UserError(_(error_message))
+                raise UserError(error_message)
             record.python_progress = result
 
     @api.model
@@ -577,15 +582,18 @@ Solution: Correct the progress code of the component
         """
         self.ensure_one()
         if self.portfolio_decision not in ("keep", "improve"):
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Start component
 Database ID: %s
 Problem: The component needs a Keep or Improve decision in a completed cycle.
 Solution: Decide Keep or Improve in a cycle of the portfolio and complete it
-""" % (
-                self.id,
+"""
+                )
+                % (self.id,)
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     @ssi_decorator.pre_open_check()
     def _20_check_milestone_weight(self):
@@ -613,17 +621,22 @@ Solution: Decide Keep or Improve in a cycle of the portfolio and complete it
             return
         total_weight = sum(self.milestone_ids.mapped("weight"))
         if float_compare(total_weight, 100.0, precision_digits=2) != 0:
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: %s
 Database ID: %s
 Problem: Total milestone weight must be 100%%.
 Solution: Change the weights of the milestones so that they add up to 100%%%s
-""" % (
-                context_label,
-                self.id,
-                solution_suffix,
+"""
+                )
+                % (
+                    context_label,
+                    self.id,
+                    solution_suffix,
+                )
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     @ssi_decorator.insert_on_form_view()
     def _insert_form_element(self, view_arch):
