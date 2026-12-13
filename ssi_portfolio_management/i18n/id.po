@@ -8,11 +8,275 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Language: id\n"
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_component.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: %s\n"
+"Database ID: %s\n"
+"Problem: Total milestone weight must be 100%%.\n"
+"Solution: Change the weights of the milestones so that they add up to 100%%"
+"%s\n"
+msgstr ""
+"\n"
+"Konteks: %s\n"
+"ID Database: %s\n"
+"Masalah: Total bobot tonggak (milestone) harus 100%%.\n"
+"Solusi: Ubah bobot tonggak (milestone) agar berjumlah 100%%%s\n"
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Approve portfolio\n"
+"Database ID: %s\n"
+"Problem: Every sub-portfolio must be approved before its parent portfolio.\n"
+"Solution: Approve the sub-portfolios first or cancel them\n"
+msgstr ""
+"\n"
+"Konteks: Menyetujui portofolio\n"
+"ID Database: %s\n"
+"Masalah: Setiap sub-portofolio harus disetujui sebelum portofolio induknya.\n"
+"Solusi: Setujui sub-portofolio terlebih dahulu atau batalkan\n"
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_cycle.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change cycle lines\n"
+"Database ID: %s\n"
+"Problem: The lines of a cycle that is not a draft cannot be changed.\n"
+"Solution: Restart the cycle to draft before changing its lines\n"
+msgstr ""
+"\n"
+"Konteks: Mengubah baris siklus\n"
+"ID Database: %s\n"
+"Masalah: Baris siklus yang bukan berstatus draf tidak dapat diubah.\n"
+"Solusi: Mulai ulang siklus ke draf sebelum mengubah barisnya\n"
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change scoring criteria\n"
+"Database ID: %s\n"
+"Problem: The criteria of a portfolio that is not a draft cannot be changed.\n"
+"Solution: Restart the portfolio to draft before changing its criteria\n"
+msgstr ""
+"\n"
+"Konteks: Mengubah kriteria penilaian\n"
+"ID Database: %s\n"
+"Masalah: Kriteria portofolio yang bukan berstatus draf tidak dapat diubah.\n"
+"Solusi: Mulai ulang portofolio ke draf sebelum mengubah kriterianya\n"
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_component.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Compute component progress\n"
+"Database ID: %s\n"
+"Problem: Error evaluating progress code: %s\n"
+"Solution: Correct the progress code of the component\n"
+msgstr ""
+"\n"
+"Konteks: Menghitung progres komponen\n"
+"ID Database: %s\n"
+"Masalah: Terjadi galat saat mengevaluasi kode progres: %s\n"
+"Solusi: Perbaiki kode progres komponen\n"
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_cycle.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirm cycle\n"
+"Database ID: %s\n"
+"Problem: Every line needs a score for every criterion of the portfolio.\n"
+"Solution: Load the scores and enter a score on every line\n"
+msgstr ""
+"\n"
+"Konteks: Mengonfirmasi siklus\n"
+"ID Database: %s\n"
+"Masalah: Setiap baris memerlukan skor untuk setiap kriteria portofolio.\n"
+"Solusi: Muat skor dan isi skor pada setiap baris\n"
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_cycle.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirm cycle\n"
+"Database ID: %s\n"
+"Problem: Every line of the cycle needs a decision.\n"
+"Solution: Select a decision on every line or delete the lines that are not "
+"decided\n"
+msgstr ""
+"\n"
+"Konteks: Mengonfirmasi siklus\n"
+"ID Database: %s\n"
+"Masalah: Setiap baris siklus memerlukan keputusan.\n"
+"Solusi: Pilih keputusan pada setiap baris atau hapus baris yang belum "
+"diputuskan\n"
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_cycle.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirm cycle\n"
+"Database ID: %s\n"
+"Problem: The total allocation exceeds the envelope of the portfolio.\n"
+"Solution: Lower the allocated amounts so that they fit in the envelope\n"
+msgstr ""
+"\n"
+"Konteks: Mengonfirmasi siklus\n"
+"ID Database: %s\n"
+"Masalah: Total alokasi melebihi amplop portofolio.\n"
+"Solusi: Turunkan jumlah alokasi agar masuk dalam amplop\n"
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirm portfolio\n"
+"Database ID: %s\n"
+"Problem: Total criterion weight must be 100%%.\n"
+"Solution: Change the weights of the criteria so that they add up to 100%%\n"
+msgstr ""
+"\n"
+"Konteks: Mengonfirmasi portofolio\n"
+"ID Database: %s\n"
+"Masalah: Total bobot kriteria harus 100%%.\n"
+"Solusi: Ubah bobot kriteria agar berjumlah 100%%\n"
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Copy Run components\n"
+"Database ID: %s\n"
+"Problem: The portfolio needs a previous portfolio and must be draft or "
+"open.\n"
+"Solution: Select the previous portfolio on a draft or open portfolio\n"
+msgstr ""
+"\n"
+"Konteks: Menyalin komponen Jalan (Run)\n"
+"ID Database: %s\n"
+"Masalah: Portofolio memerlukan portofolio sebelumnya dan harus berstatus "
+"draf atau terbuka.\n"
+"Solusi: Pilih portofolio sebelumnya pada portofolio berstatus draf atau "
+"terbuka\n"
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_criterion.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update criterion\n"
+"Database ID: %s\n"
+"Problem: The weight of a criterion must be greater than zero.\n"
+"Solution: Enter a weight above zero or delete the criterion\n"
+msgstr ""
+"\n"
+"Konteks: Membuat atau memperbarui kriteria\n"
+"ID Database: %s\n"
+"Masalah: Bobot kriteria harus lebih besar dari nol.\n"
+"Solusi: Isi bobot di atas nol atau hapus kriteria\n"
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_cycle_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update cycle line\n"
+"Database ID: %s\n"
+"Problem: A component can be listed only once in a cycle.\n"
+"Solution: Delete the duplicated line or select another component\n"
+msgstr ""
+"\n"
+"Konteks: Membuat atau memperbarui baris siklus\n"
+"ID Database: %s\n"
+"Masalah: Sebuah komponen hanya dapat dicantumkan satu kali dalam siklus.\n"
+"Solusi: Hapus baris duplikat atau pilih komponen lain\n"
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update portfolio\n"
+"Database ID: %s\n"
+"Problem: The at-risk threshold must not exceed the off-track threshold.\n"
+"Solution: Lower the at-risk threshold or raise the off-track threshold\n"
+msgstr ""
+"\n"
+"Konteks: Membuat atau memperbarui portofolio\n"
+"ID Database: %s\n"
+"Masalah: Ambang berisiko tidak boleh melebihi ambang menyimpang dari "
+"jadwal.\n"
+"Solusi: Turunkan ambang berisiko atau naikkan ambang menyimpang dari jadwal\n"
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_cycle_score.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update score\n"
+"Database ID: %s\n"
+"Problem: A criterion can be scored only once for a line.\n"
+"Solution: Delete the duplicated score or select another criterion\n"
+msgstr ""
+"\n"
+"Konteks: Membuat atau memperbarui skor\n"
+"ID Database: %s\n"
+"Masalah: Sebuah kriteria hanya dapat diberi skor satu kali untuk satu "
+"baris.\n"
+"Solusi: Hapus skor duplikat atau pilih kriteria lain\n"
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_cycle_score.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update score\n"
+"Database ID: %s\n"
+"Problem: A score must be between 0 and 100.\n"
+"Solution: Enter a score from 0 to 100\n"
+msgstr ""
+"\n"
+"Konteks: Membuat atau memperbarui skor\n"
+"ID Database: %s\n"
+"Masalah: Skor harus antara 0 dan 100.\n"
+"Solusi: Isi skor dari 0 sampai 100\n"
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_cycle.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Load candidates\n"
+"Database ID: %s\n"
+"Problem: Candidates can only be loaded into a draft cycle.\n"
+"Solution: Restart the cycle to draft before loading candidates\n"
+msgstr ""
+"\n"
+"Konteks: Memuat kandidat\n"
+"ID Database: %s\n"
+"Masalah: Kandidat hanya dapat dimuat ke siklus berstatus draf.\n"
+"Solusi: Mulai ulang siklus ke draf sebelum memuat kandidat\n"
 
 #. module: ssi_portfolio_management
 #: code:addons/ssi_portfolio_management/models/portfolio_cycle.py:0
@@ -29,6 +293,22 @@ msgstr ""
 "ID Database: %s\n"
 "Masalah: Keputusan sebelumnya hanya dapat dimuat ke siklus berstatus draf.\n"
 "Solusi: Mulai ulang siklus ke draf sebelum memuat keputusan sebelumnya\n"
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_cycle.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Load scores\n"
+"Database ID: %s\n"
+"Problem: Scores can only be loaded into a draft cycle.\n"
+"Solution: Restart the cycle to draft before loading scores\n"
+msgstr ""
+"\n"
+"Konteks: Memuat skor\n"
+"ID Database: %s\n"
+"Masalah: Skor hanya dapat dimuat ke siklus berstatus draf.\n"
+"Solusi: Mulai ulang siklus ke draf sebelum memuat skor\n"
 
 #. module: ssi_portfolio_management
 #: code:addons/ssi_portfolio_management/models/portfolio.py:0
@@ -48,6 +328,74 @@ msgstr ""
 "Solusi: Ubah sasaran agar berjumlah 100%%, atau biarkan keduanya 0\n"
 
 #. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set parent portfolio\n"
+"Problem: A portfolio cannot be its own ancestor.\n"
+"Solution: Choose a parent portfolio that is not a sub-portfolio of this one\n"
+msgstr ""
+"\n"
+"Konteks: Menetapkan portofolio induk\n"
+"Masalah: Sebuah portofolio tidak dapat menjadi induknya sendiri.\n"
+"Solusi: Pilih portofolio induk yang bukan sub-portofolio dari portofolio "
+"ini\n"
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set portfolio envelope\n"
+"Database ID: %s\n"
+"Problem: Sub-portfolio envelopes exceed the portfolio envelope.\n"
+"Solution: Lower the envelope of the sub-portfolios or raise the envelope\n"
+"of the parent portfolio\n"
+msgstr ""
+"\n"
+"Konteks: Menetapkan amplop portofolio\n"
+"ID Database: %s\n"
+"Masalah: Amplop sub-portofolio melebihi amplop portofolio.\n"
+"Solusi: Turunkan amplop sub-portofolio atau naikkan amplop portofolio induk\n"
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set portfolio period\n"
+"Database ID: %s\n"
+"Problem: Portfolio period must be within its parent portfolio period.\n"
+"Solution: Change the portfolio period to fit the parent portfolio period\n"
+msgstr ""
+"\n"
+"Konteks: Menetapkan periode portofolio\n"
+"ID Database: %s\n"
+"Masalah: Periode portofolio harus berada dalam periode portofolio induknya.\n"
+"Solusi: Ubah periode portofolio agar sesuai dengan periode portofolio induk\n"
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_component.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Start component\n"
+"Database ID: %s\n"
+"Problem: The component needs a Keep or Improve decision in a completed "
+"cycle.\n"
+"Solution: Decide Keep or Improve in a cycle of the portfolio and complete "
+"it\n"
+msgstr ""
+"\n"
+"Konteks: Memulai komponen\n"
+"ID Database: %s\n"
+"Masalah: Komponen memerlukan keputusan Pertahankan (Keep) atau Perbaikan "
+"(Improve) dalam siklus yang telah selesai.\n"
+"Solusi: Putuskan Pertahankan (Keep) atau Perbaikan (Improve) dalam siklus "
+"portofolio lalu selesaikan\n"
+
+#. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__name
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__name
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__name
@@ -64,7 +412,9 @@ msgstr "Di Atas Garis Amplop"
 msgid ""
 "Above Envelope Line when the cumulative requested amount fits in the "
 "envelope of the portfolio, Below Envelope Line when it does not."
-msgstr "Di Atas Garis Amplop bila jumlah kumulatif yang diminta masih muat dalam amplop portofolio, Di Bawah Garis Amplop bila tidak."
+msgstr ""
+"Di Atas Garis Amplop bila jumlah kumulatif yang diminta masih muat dalam "
+"amplop portofolio, Di Bawah Garis Amplop bila tidak."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__message_needaction
@@ -167,7 +517,9 @@ msgstr "Templat Kebijakan yang Diizinkan"
 msgid ""
 "Amount that is allocated to the component. The total of the cycle cannot "
 "exceed the envelope of the portfolio."
-msgstr "Jumlah yang dialokasikan untuk komponen. Total siklus tidak boleh melebihi amplop portofolio."
+msgstr ""
+"Jumlah yang dialokasikan untuk komponen. Total siklus tidak boleh melebihi "
+"amplop portofolio."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__amount_requested
@@ -223,7 +575,8 @@ msgstr "Asumsi"
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_logic_line__assumption
 msgid "Assumption that has to hold for this stage to lead to the next one."
-msgstr "Asumsi yang harus berlaku agar tahapan ini mengarah ke tahapan berikutnya."
+msgstr ""
+"Asumsi yang harus berlaku agar tahapan ini mengarah ke tahapan berikutnya."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__health__yellow
@@ -391,14 +744,19 @@ msgid ""
 "Component of the previous portfolio that this component was copied from. A "
 "component that was already copied is skipped when the Run components are "
 "copied again."
-msgstr "Komponen portofolio sebelumnya yang menjadi sumber salinan komponen ini. Komponen yang sudah disalin dilewati ketika komponen Jalan (Run) disalin lagi."
+msgstr ""
+"Komponen portofolio sebelumnya yang menjadi sumber salinan komponen ini. "
+"Komponen yang sudah disalin dilewati ketika komponen Jalan (Run) disalin "
+"lagi."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__component_id
 msgid ""
 "Component that the decision is about. A component can be listed only once in "
 "a cycle."
-msgstr "Komponen yang menjadi pokok keputusan. Satu komponen hanya dapat tercantum satu kali dalam sebuah siklus."
+msgstr ""
+"Komponen yang menjadi pokok keputusan. Satu komponen hanya dapat tercantum "
+"satu kali dalam sebuah siklus."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_logic_line__component_id
@@ -423,14 +781,18 @@ msgstr "Komponen"
 msgid ""
 "Components of this portfolio become At Risk when they are behind schedule by "
 "more than this number of percentage points."
-msgstr "Komponen portofolio ini menjadi Berisiko bila tertinggal dari jadwal lebih dari jumlah poin persentase ini."
+msgstr ""
+"Komponen portofolio ini menjadi Berisiko bila tertinggal dari jadwal lebih "
+"dari jumlah poin persentase ini."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__health_red_threshold
 msgid ""
 "Components of this portfolio become Off Track when they are behind schedule "
 "by more than this number of percentage points."
-msgstr "Komponen portofolio ini menjadi Menyimpang dari Jadwal bila tertinggal dari jadwal lebih dari jumlah poin persentase ini."
+msgstr ""
+"Komponen portofolio ini menjadi Menyimpang dari Jadwal bila tertinggal dari "
+"jadwal lebih dari jumlah poin persentase ini."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__component_ids
@@ -524,7 +886,9 @@ msgstr "Kriteria"
 msgid ""
 "Criterion that the component is scored against. A criterion can be scored "
 "only once for a line."
-msgstr "Kriteria yang menjadi acuan penilaian komponen. Satu kriteria hanya dapat dinilai satu kali untuk sebuah baris."
+msgstr ""
+"Kriteria yang menjadi acuan penilaian komponen. Satu kriteria hanya dapat "
+"dinilai satu kali untuk sebuah baris."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__amount_cumulative
@@ -609,14 +973,19 @@ msgid ""
 "Date on which the decisions of this cycle are taken. Among the completed "
 "cycles, the one with the latest decision date gives the current decision of "
 "a component."
-msgstr "Tanggal pengambilan keputusan siklus ini. Di antara siklus yang telah selesai, siklus dengan tanggal keputusan terbaru menentukan keputusan komponen saat ini."
+msgstr ""
+"Tanggal pengambilan keputusan siklus ini. Di antara siklus yang telah "
+"selesai, siklus dengan tanggal keputusan terbaru menentukan keputusan "
+"komponen saat ini."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_milestone__date_done
 msgid ""
 "Date on which the milestone was completed. It is filled when the milestone "
 "is ticked as done and can be adjusted."
-msgstr "Tanggal tonggak (milestone) diselesaikan. Terisi saat tonggak dicentang selesai dan dapat disesuaikan."
+msgstr ""
+"Tanggal tonggak (milestone) diselesaikan. Terisi saat tonggak dicentang "
+"selesai dan dapat disesuaikan."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__date_next_review
@@ -624,7 +993,10 @@ msgid ""
 "Date on which the next periodic review falls due: the last decision date "
 "plus the review interval. Empty when there is no review interval or no "
 "completed cycle."
-msgstr "Tanggal jatuh tempo tinjauan berkala berikutnya: tanggal keputusan terakhir ditambah interval tinjauan. Kosong bila tidak ada interval tinjauan atau belum ada siklus yang selesai."
+msgstr ""
+"Tanggal jatuh tempo tinjauan berkala berikutnya: tanggal keputusan terakhir "
+"ditambah interval tinjauan. Kosong bila tidak ada interval tinjauan atau "
+"belum ada siklus yang selesai."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__date_proposal
@@ -676,14 +1048,17 @@ msgstr "Siklus keputusan portofolio ini."
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__date_last_decision
 msgid "Decision date of the latest completed cycle of this portfolio."
-msgstr "Tanggal keputusan siklus terakhir yang telah selesai pada portofolio ini."
+msgstr ""
+"Tanggal keputusan siklus terakhir yang telah selesai pada portofolio ini."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__decision
 msgid ""
 "Decision taken on the component in this cycle. Every line needs a decision "
 "before the cycle can be confirmed."
-msgstr "Keputusan yang diambil atas komponen dalam siklus ini. Setiap baris memerlukan keputusan sebelum siklus dapat dikonfirmasi."
+msgstr ""
+"Keputusan yang diambil atas komponen dalam siklus ini. Setiap baris "
+"memerlukan keputusan sebelum siklus dapat dikonfirmasi."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__portfolio_decision
@@ -691,7 +1066,11 @@ msgid ""
 "Decision taken on this component in the portfolio review. It is the decision "
 "of the latest completed cycle, by decision date. The component can start "
 "only when it is Keep or Improve."
-msgstr "Keputusan yang diambil atas komponen ini dalam tinjauan portofolio. Ini adalah keputusan siklus terakhir yang telah selesai, berdasarkan tanggal keputusan. Komponen hanya dapat dimulai bila keputusannya Pertahankan (Keep) atau Perbaikan (Improve)."
+msgstr ""
+"Keputusan yang diambil atas komponen ini dalam tinjauan portofolio. Ini "
+"adalah keputusan siklus terakhir yang telah selesai, berdasarkan tanggal "
+"keputusan. Komponen hanya dapat dimulai bila keputusannya Pertahankan (Keep) "
+"atau Perbaikan (Improve)."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle__line_ids
@@ -702,14 +1081,17 @@ msgstr "Keputusan"
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle__line_ids
 msgid "Decisions taken in this cycle, one line for each component."
-msgstr "Keputusan yang diambil dalam siklus ini, satu baris untuk setiap komponen."
+msgstr ""
+"Keputusan yang diambil dalam siklus ini, satu baris untuk setiap komponen."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__cycle_line_ids
 msgid ""
 "Decisions taken on this component in the cycles of its portfolio. They are "
 "the history of the decisions."
-msgstr "Keputusan yang diambil atas komponen ini dalam siklus portofolionya. Ini adalah riwayat keputusan."
+msgstr ""
+"Keputusan yang diambil atas komponen ini dalam siklus portofolionya. Ini "
+"adalah riwayat keputusan."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component__portfolio_decision__defer
@@ -845,14 +1227,18 @@ msgstr "Ikon Font Awesome mis. fa-tasks"
 msgid ""
 "Free-form note attached to the document, used for any additional remarks or "
 "information related to the transaction."
-msgstr "Catatan bebas yang dilampirkan pada dokumen, dipakai untuk keterangan atau informasi tambahan terkait transaksi."
+msgstr ""
+"Catatan bebas yang dilampirkan pada dokumen, dipakai untuk keterangan atau "
+"informasi tambahan terkait transaksi."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__amount_envelope
 msgid ""
 "Funding envelope of this portfolio. The total envelope of its non-cancelled "
 "sub-portfolios cannot exceed it."
-msgstr "Amplop pendanaan portofolio ini. Total amplop sub-portofolionya yang tidak dibatalkan tidak boleh melebihi nilai ini."
+msgstr ""
+"Amplop pendanaan portofolio ini. Total amplop sub-portofolionya yang tidak "
+"dibatalkan tidak boleh melebihi nilai ini."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__health
@@ -871,7 +1257,9 @@ msgid ""
 "Health of the component while it is in progress: the gap between the elapsed "
 "share of the period and the progress is compared with the thresholds of the "
 "portfolio."
-msgstr "Kesehatan komponen selama berjalan: selisih antara porsi waktu yang sudah berlalu dan kemajuan dibandingkan dengan ambang portofolio."
+msgstr ""
+"Kesehatan komponen selama berjalan: selisih antara porsi waktu yang sudah "
+"berlalu dan kemajuan dibandingkan dengan ambang portofolio."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_criterion__description
@@ -883,7 +1271,9 @@ msgstr "Cara komponen dinilai terhadap kriteria ini."
 msgid ""
 "How the progress is determined: Manual = entered by hand, Milestones = "
 "weight of the completed milestones, Python Code = computed by the code below."
-msgstr "Cara kemajuan ditentukan: Manual = diisi sendiri, Tonggak = bobot tonggak yang telah selesai, Kode Python = dihitung oleh kode di bawah."
+msgstr ""
+"Cara kemajuan ditentukan: Manual = diisi sendiri, Tonggak = bobot tonggak "
+"yang telah selesai, Kode Python = dihitung oleh kode di bawah."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__id
@@ -963,14 +1353,18 @@ msgstr "Pertahankan (Keep)"
 msgid ""
 "Kind of work that this component represents. Services and processes run in "
 "the Run mode, all other kinds in the Improve mode."
-msgstr "Jenis pekerjaan yang diwakili komponen ini. Layanan dan proses berjalan dalam mode Jalan (Run), semua jenis lainnya dalam mode Perbaikan (Improve)."
+msgstr ""
+"Jenis pekerjaan yang diwakili komponen ini. Layanan dan proses berjalan "
+"dalam mode Jalan (Run), semua jenis lainnya dalam mode Perbaikan (Improve)."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__composition_deviation
 msgid ""
 "Largest absolute difference, in percentage points, between the target and "
 "the actual composition. It is 0 when there is no target."
-msgstr "Selisih absolut terbesar, dalam poin persentase, antara komposisi sasaran dan komposisi aktual. Bernilai 0 bila tidak ada sasaran."
+msgstr ""
+"Selisih absolut terbesar, dalam poin persentase, antara komposisi sasaran "
+"dan komposisi aktual. Bernilai 0 bila tidak ada sasaran."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio__date_last_decision
@@ -1019,7 +1413,10 @@ msgid ""
 "Last day on which proposals are accepted into this portfolio. A proposal "
 "submitted after this date is a late proposal. Leave empty when the intake "
 "window has no end."
-msgstr "Hari terakhir usulan diterima ke dalam portofolio ini. Usulan yang diajukan setelah tanggal ini adalah usulan terlambat. Biarkan kosong bila masa penerimaan tidak berakhir."
+msgstr ""
+"Hari terakhir usulan diterima ke dalam portofolio ini. Usulan yang diajukan "
+"setelah tanggal ini adalah usulan terlambat. Biarkan kosong bila masa "
+"penerimaan tidak berakhir."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_component__is_late_proposal
@@ -1227,14 +1624,18 @@ msgstr "Jumlah pesan dengan kesalahan pengiriman"
 msgid ""
 "Number of months between two periodic reviews of the decisions. 0 means the "
 "portfolio has no review schedule."
-msgstr "Jumlah bulan antara dua tinjauan berkala atas keputusan. Nilai 0 berarti portofolio tidak memiliki jadwal tinjauan."
+msgstr ""
+"Jumlah bulan antara dua tinjauan berkala atas keputusan. Nilai 0 berarti "
+"portofolio tidak memiliki jadwal tinjauan."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__composition_tolerance
 msgid ""
 "Number of percentage points that the actual composition may differ from the "
 "target before the portfolio is flagged as off its composition target."
-msgstr "Jumlah poin persentase selisih yang diperbolehkan antara komposisi aktual dan sasaran sebelum portofolio ditandai menyimpang dari sasaran komposisi."
+msgstr ""
+"Jumlah poin persentase selisih yang diperbolehkan antara komposisi aktual "
+"dan sasaran sebelum portofolio ditandai menyimpang dari sasaran komposisi."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__message_unread_counter
@@ -1325,7 +1726,8 @@ msgstr ""
 "Mitra (res.partner) yang terhubung dengan perusahaan pemilik dokumen\n"
 "\n"
 "* Otomatis mengikuti 'company_id.partner_id'.\n"
-"* Dipakai untuk pelaporan/pencetakan dokumen yang memerlukan mitra tingkat perusahaan\n"
+"* Dipakai untuk pelaporan/pencetakan dokumen yang memerlukan mitra tingkat "
+"perusahaan\n"
 "  alih-alih mitra milik pengguna penanggung jawab."
 
 #. module: ssi_portfolio_management
@@ -1441,7 +1843,9 @@ msgstr "Mode Portofolio"
 msgid ""
 "Portfolio of the previous period. The components in the Run mode of that "
 "portfolio can be copied into this portfolio."
-msgstr "Portofolio periode sebelumnya. Komponen mode Jalan (Run) pada portofolio tersebut dapat disalin ke portofolio ini."
+msgstr ""
+"Portofolio periode sebelumnya. Komponen mode Jalan (Run) pada portofolio "
+"tersebut dapat disalin ke portofolio ini."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__parent_id
@@ -1449,7 +1853,10 @@ msgid ""
 "Portfolio that contains this portfolio. Its period must stay within the "
 "period of the parent portfolio and its envelope counts toward the envelope "
 "of the parent portfolio."
-msgstr "Portofolio yang memuat portofolio ini. Periodenya harus tetap berada dalam periode portofolio induk dan amplopnya dihitung ke dalam amplop portofolio induk."
+msgstr ""
+"Portofolio yang memuat portofolio ini. Periodenya harus tetap berada dalam "
+"periode portofolio induk dan amplopnya dihitung ke dalam amplop portofolio "
+"induk."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__portfolio_id
@@ -1477,7 +1884,9 @@ msgstr "Portofolio yang termuat dalam portofolio ini."
 msgid ""
 "Position of the component in the cycle, from the highest total score. A tie "
 "goes to the smaller requested amount."
-msgstr "Posisi komponen dalam siklus, dari total skor tertinggi. Bila seri, yang jumlah permintaannya lebih kecil didahulukan."
+msgstr ""
+"Posisi komponen dalam siklus, dari total skor tertinggi. Bila seri, yang "
+"jumlah permintaannya lebih kecil didahulukan."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component_logic_line__stage__practice_change
@@ -1528,7 +1937,8 @@ msgstr "Kemajuan yang dihitung oleh tombol Hitung Kemajuan dari kode kemajuan."
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__manual_progress
 msgid "Progress entered by hand. Used when the progress method is Manual."
-msgstr "Kemajuan yang diisi sendiri. Dipakai bila metode kemajuan adalah Manual."
+msgstr ""
+"Kemajuan yang diisi sendiri. Dipakai bila metode kemajuan adalah Manual."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__progress
@@ -1557,7 +1967,10 @@ msgid ""
 "Python code that assigns the progress to ``result``. Used when the progress "
 "method is Python Code. Available variables: ``document`` (this component), "
 "``env``, ``time``, ``datetime`` and ``dateutil``."
-msgstr "Kode Python yang menetapkan kemajuan ke ``result``. Dipakai bila metode kemajuan adalah Kode Python. Variabel yang tersedia: ``document`` (komponen ini), ``env``, ``time``, ``datetime`` dan ``dateutil``."
+msgstr ""
+"Kode Python yang menetapkan kemajuan ke ``result``. Dipakai bila metode "
+"kemajuan adalah Kode Python. Variabel yang tersedia: ``document`` (komponen "
+"ini), ``env``, ``time``, ``datetime`` dan ``dateutil``."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_line__rank
@@ -1590,7 +2003,10 @@ msgid ""
 "Regular = the normal decision round of the portfolio, Periodic Review / "
 "Rebalancing = a review of the decisions taken earlier, in which the "
 "allocation is rebalanced."
-msgstr "Reguler = putaran keputusan normal portofolio, Tinjauan Berkala / Penyeimbangan Ulang = tinjauan atas keputusan yang diambil sebelumnya, yang disertai penyeimbangan ulang alokasi."
+msgstr ""
+"Reguler = putaran keputusan normal portofolio, Tinjauan Berkala / "
+"Penyeimbangan Ulang = tinjauan atas keputusan yang diambil sebelumnya, yang "
+"disertai penyeimbangan ulang alokasi."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__reject_ok
@@ -1642,7 +2058,8 @@ msgid ""
 msgstr ""
 "Kebijakan mulai ulang persetujuan\n"
 "\n"
-"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang Persetujuan'"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang "
+"Persetujuan'"
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__restart_ok
@@ -1685,7 +2102,10 @@ msgid ""
 "Run = keep the work going, Improve = change or build something. It is filled "
 "from the work type and can be overridden; it is filled again when the work "
 "type changes."
-msgstr "Jalan (Run) = menjaga pekerjaan tetap berjalan, Perbaikan (Improve) = mengubah atau membangun sesuatu. Terisi dari jenis pekerjaan dan dapat diganti; terisi ulang saat jenis pekerjaan berubah."
+msgstr ""
+"Jalan (Run) = menjaga pekerjaan tetap berjalan, Perbaikan (Improve) = "
+"mengubah atau membangun sesuatu. Terisi dari jenis pekerjaan dan dapat "
+"diganti; terisi ulang saat jenis pekerjaan berubah."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,field_description:ssi_portfolio_management.field_portfolio_cycle_score__score
@@ -1737,7 +2157,11 @@ msgid ""
 "Share of the allocation of the latest completed cycle that goes to Improve "
 "components. Only the lines decided Keep or Improve count. It is 0 when "
 "nothing is allocated."
-msgstr "Porsi alokasi siklus terakhir yang telah selesai yang menuju komponen Perbaikan (Improve). Hanya baris berkeputusan Pertahankan (Keep) atau Perbaikan (Improve) yang dihitung. Bernilai 0 bila tidak ada yang dialokasikan."
+msgstr ""
+"Porsi alokasi siklus terakhir yang telah selesai yang menuju komponen "
+"Perbaikan (Improve). Hanya baris berkeputusan Pertahankan (Keep) atau "
+"Perbaikan (Improve) yang dihitung. Bernilai 0 bila tidak ada yang "
+"dialokasikan."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__actual_run_percent
@@ -1745,7 +2169,10 @@ msgid ""
 "Share of the allocation of the latest completed cycle that goes to Run "
 "components. Only the lines decided Keep or Improve count. It is 0 when "
 "nothing is allocated."
-msgstr "Porsi alokasi siklus terakhir yang telah selesai yang menuju komponen Jalan (Run). Hanya baris berkeputusan Pertahankan (Keep) atau Perbaikan (Improve) yang dihitung. Bernilai 0 bila tidak ada yang dialokasikan."
+msgstr ""
+"Porsi alokasi siklus terakhir yang telah selesai yang menuju komponen Jalan "
+"(Run). Hanya baris berkeputusan Pertahankan (Keep) atau Perbaikan (Improve) "
+"yang dihitung. Bernilai 0 bila tidak ada yang dialokasikan."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__target_improve_percent
@@ -1753,7 +2180,10 @@ msgid ""
 "Share of the allocation that the portfolio aims to spend on the Improve "
 "mode. When a target is set, the Run and Improve targets must add up to 100%. "
 "Leave both at 0 for no target."
-msgstr "Porsi alokasi yang ditargetkan portofolio untuk mode Perbaikan (Improve). Bila sasaran ditetapkan, sasaran Jalan (Run) dan Perbaikan (Improve) harus berjumlah 100%. Biarkan keduanya 0 bila tidak ada sasaran."
+msgstr ""
+"Porsi alokasi yang ditargetkan portofolio untuk mode Perbaikan (Improve). "
+"Bila sasaran ditetapkan, sasaran Jalan (Run) dan Perbaikan (Improve) harus "
+"berjumlah 100%. Biarkan keduanya 0 bila tidak ada sasaran."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__target_run_percent
@@ -1761,21 +2191,28 @@ msgid ""
 "Share of the allocation that the portfolio aims to spend on the Run mode. "
 "When a target is set, the Run and Improve targets must add up to 100%. Leave "
 "both at 0 for no target."
-msgstr "Porsi alokasi yang ditargetkan portofolio untuk mode Jalan (Run). Bila sasaran ditetapkan, sasaran Jalan (Run) dan Perbaikan (Improve) harus berjumlah 100%. Biarkan keduanya 0 bila tidak ada sasaran."
+msgstr ""
+"Porsi alokasi yang ditargetkan portofolio untuk mode Jalan (Run). Bila "
+"sasaran ditetapkan, sasaran Jalan (Run) dan Perbaikan (Improve) harus "
+"berjumlah 100%. Biarkan keduanya 0 bila tidak ada sasaran."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_milestone__weight
 msgid ""
 "Share of the component that this milestone carries. The weights of the "
 "milestones must add up to 100% before the component starts."
-msgstr "Porsi komponen yang diemban tonggak (milestone) ini. Bobot semua tonggak harus berjumlah 100% sebelum komponen dimulai."
+msgstr ""
+"Porsi komponen yang diemban tonggak (milestone) ini. Bobot semua tonggak "
+"harus berjumlah 100% sebelum komponen dimulai."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_criterion__weight
 msgid ""
 "Share of the total score that this criterion carries. The weights of the "
 "criteria must add up to 100% before the portfolio can be confirmed."
-msgstr "Porsi total skor yang diemban kriteria ini. Bobot semua kriteria harus berjumlah 100% sebelum portofolio dapat dikonfirmasi."
+msgstr ""
+"Porsi total skor yang diemban kriteria ini. Bobot semua kriteria harus "
+"berjumlah 100% sebelum portofolio dapat dikonfirmasi."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_milestone__name
@@ -1794,7 +2231,9 @@ msgstr "Nama singkat kriteria."
 msgid ""
 "Short title that identifies this document. It is shown next to the document "
 "number in the document name."
-msgstr "Judul singkat yang mengidentifikasi dokumen ini. Ditampilkan di samping nomor dokumen pada nama dokumen."
+msgstr ""
+"Judul singkat yang mengidentifikasi dokumen ini. Ditampilkan di samping "
+"nomor dokumen pada nama dokumen."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields.selection,name:ssi_portfolio_management.selection__portfolio_component_logic_line__stage__short_outcome
@@ -1811,14 +2250,17 @@ msgstr "Tahapan"
 msgid ""
 "Stage of the logic model that this line describes, from the input of the "
 "work to its contribution to the North Star."
-msgstr "Tahapan model logika yang diuraikan baris ini, dari masukan pekerjaan sampai kontribusinya ke North Star."
+msgstr ""
+"Tahapan model logika yang diuraikan baris ini, dari masukan pekerjaan sampai "
+"kontribusinya ke North Star."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component__logic_line_ids
 msgid ""
 "Stages of the logic model of the component, from input to North Star "
 "contribution."
-msgstr "Tahapan model logika komponen, dari masukan sampai kontribusi North Star."
+msgstr ""
+"Tahapan model logika komponen, dari masukan sampai kontribusi North Star."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__open_ok
@@ -1918,7 +2360,10 @@ msgid ""
 "The same lines as the decisions, shown in the order of their rank with the "
 "total score and the position against the envelope line. The score of each "
 "criterion is entered on the line."
-msgstr "Baris yang sama dengan keputusan, ditampilkan menurut urutan peringkat beserta total skor dan posisinya terhadap garis amplop. Skor setiap kriteria diisi pada baris."
+msgstr ""
+"Baris yang sama dengan keputusan, ditampilkan menurut urutan peringkat "
+"beserta total skor dan posisinya terhadap garis amplop. Skor setiap kriteria "
+"diisi pada baris."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_milestone__is_done
@@ -1931,7 +2376,9 @@ msgstr "Centang bila tonggak (milestone) telah diselesaikan."
 msgid ""
 "Ticked when the component was proposed after the intake deadline of its "
 "portfolio."
-msgstr "Dicentang bila komponen diusulkan setelah batas waktu penerimaan portofolionya."
+msgstr ""
+"Dicentang bila komponen diusulkan setelah batas waktu penerimaan "
+"portofolionya."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__is_composition_off
@@ -1959,7 +2406,9 @@ msgstr "Total Skor"
 msgid ""
 "Total amount allocated to the components in this cycle. It cannot exceed the "
 "envelope of the portfolio."
-msgstr "Total jumlah yang dialokasikan ke komponen dalam siklus ini. Tidak boleh melebihi amplop portofolio."
+msgstr ""
+"Total jumlah yang dialokasikan ke komponen dalam siklus ini. Tidak boleh "
+"melebihi amplop portofolio."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__amount_child_envelope
@@ -1971,7 +2420,9 @@ msgstr "Total amplop sub-portofolio yang tidak dibatalkan."
 msgid ""
 "Total of the requested amounts of this component and of the components that "
 "rank above it."
-msgstr "Total jumlah yang diminta komponen ini dan komponen yang peringkatnya di atasnya."
+msgstr ""
+"Total jumlah yang diminta komponen ini dan komponen yang peringkatnya di "
+"atasnya."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__name
@@ -1992,9 +2443,11 @@ msgstr ""
 "\n"
 "* Pengenal unik transaksi\n"
 "* Biarkan '/' untuk menghasilkan nomor secara otomatis\n"
-"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara "
+"manual.\n"
 "  Penetapan nomor manual dapat dilakukan dalam status 'Draf'\n"
-"  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Manual' yang dapat menetapkan nomor secara manual.\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Manual' "
+"yang dapat menetapkan nomor secara manual.\n"
 "* Transaksi dengan nomor selain '/' tidak dapat dihapus."
 
 #. module: ssi_portfolio_management
@@ -2053,7 +2506,8 @@ msgid ""
 msgstr ""
 "Pengguna yang bertanggung jawab memeriksa dokumen\n"
 "\n"
-"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan penyetuju"
+"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan "
+"penyetuju"
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio__active_approver_user_ids
@@ -2109,14 +2563,18 @@ msgid ""
 "cycles. They can be changed only while the portfolio is a draft, and when "
 "there are any their weights must add up to 100% before the portfolio is "
 "confirmed."
-msgstr "Kriteria berbobot yang menjadi acuan penilaian komponen dalam siklus keputusan. Hanya dapat diubah selama portofolio berstatus draf, dan bila ada, bobotnya harus berjumlah 100% sebelum portofolio dikonfirmasi."
+msgstr ""
+"Kriteria berbobot yang menjadi acuan penilaian komponen dalam siklus "
+"keputusan. Hanya dapat diubah selama portofolio berstatus draf, dan bila "
+"ada, bobotnya harus berjumlah 100% sebelum portofolio dikonfirmasi."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_cycle_line__score_total
 msgid ""
 "Weighted score of the component: the total of every score multiplied by the "
 "weight of its criterion."
-msgstr "Skor tertimbang komponen: jumlah setiap skor dikalikan bobot kriterianya."
+msgstr ""
+"Skor tertimbang komponen: jumlah setiap skor dikalikan bobot kriterianya."
 
 #. module: ssi_portfolio_management
 #: model:ir.model.fields,help:ssi_portfolio_management.field_portfolio_component_logic_line__description
@@ -2143,5 +2601,6 @@ msgstr ""
 "Status alur kerja dokumen\n"
 "\n"
 "* 'draft' adalah satu-satunya status dasar yang disediakan mixin ini.\n"
-"* Status lain (mis. dikonfirmasi, selesai, batal) ditambahkan oleh modul mixin turunan\n"
+"* Status lain (mis. dikonfirmasi, selesai, batal) ditambahkan oleh modul "
+"mixin turunan\n"
 "  (seperti mixin konfirmasi/selesai/batal) melalui 'selection_add'."
