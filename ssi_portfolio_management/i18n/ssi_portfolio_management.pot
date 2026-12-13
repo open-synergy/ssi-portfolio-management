@@ -14,6 +14,182 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_component.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: %s\n"
+"Database ID: %s\n"
+"Problem: Total milestone weight must be 100%%.\n"
+"Solution: Change the weights of the milestones so that they add up to 100%%%s\n"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Approve portfolio\n"
+"Database ID: %s\n"
+"Problem: Every sub-portfolio must be approved before its parent portfolio.\n"
+"Solution: Approve the sub-portfolios first or cancel them\n"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_cycle.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change cycle lines\n"
+"Database ID: %s\n"
+"Problem: The lines of a cycle that is not a draft cannot be changed.\n"
+"Solution: Restart the cycle to draft before changing its lines\n"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change scoring criteria\n"
+"Database ID: %s\n"
+"Problem: The criteria of a portfolio that is not a draft cannot be changed.\n"
+"Solution: Restart the portfolio to draft before changing its criteria\n"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_component.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Compute component progress\n"
+"Database ID: %s\n"
+"Problem: Error evaluating progress code: %s\n"
+"Solution: Correct the progress code of the component\n"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_cycle.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirm cycle\n"
+"Database ID: %s\n"
+"Problem: Every line needs a score for every criterion of the portfolio.\n"
+"Solution: Load the scores and enter a score on every line\n"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_cycle.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirm cycle\n"
+"Database ID: %s\n"
+"Problem: Every line of the cycle needs a decision.\n"
+"Solution: Select a decision on every line or delete the lines that are not decided\n"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_cycle.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirm cycle\n"
+"Database ID: %s\n"
+"Problem: The total allocation exceeds the envelope of the portfolio.\n"
+"Solution: Lower the allocated amounts so that they fit in the envelope\n"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirm portfolio\n"
+"Database ID: %s\n"
+"Problem: Total criterion weight must be 100%%.\n"
+"Solution: Change the weights of the criteria so that they add up to 100%%\n"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Copy Run components\n"
+"Database ID: %s\n"
+"Problem: The portfolio needs a previous portfolio and must be draft or open.\n"
+"Solution: Select the previous portfolio on a draft or open portfolio\n"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_criterion.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update criterion\n"
+"Database ID: %s\n"
+"Problem: The weight of a criterion must be greater than zero.\n"
+"Solution: Enter a weight above zero or delete the criterion\n"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_cycle_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update cycle line\n"
+"Database ID: %s\n"
+"Problem: A component can be listed only once in a cycle.\n"
+"Solution: Delete the duplicated line or select another component\n"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update portfolio\n"
+"Database ID: %s\n"
+"Problem: The at-risk threshold must not exceed the off-track threshold.\n"
+"Solution: Lower the at-risk threshold or raise the off-track threshold\n"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_cycle_score.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update score\n"
+"Database ID: %s\n"
+"Problem: A criterion can be scored only once for a line.\n"
+"Solution: Delete the duplicated score or select another criterion\n"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_cycle_score.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update score\n"
+"Database ID: %s\n"
+"Problem: A score must be between 0 and 100.\n"
+"Solution: Enter a score from 0 to 100\n"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_cycle.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Load candidates\n"
+"Database ID: %s\n"
+"Problem: Candidates can only be loaded into a draft cycle.\n"
+"Solution: Restart the cycle to draft before loading candidates\n"
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: code:addons/ssi_portfolio_management/models/portfolio_cycle.py:0
 #, python-format
 msgid ""
@@ -25,6 +201,17 @@ msgid ""
 msgstr ""
 
 #. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_cycle.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Load scores\n"
+"Database ID: %s\n"
+"Problem: Scores can only be loaded into a draft cycle.\n"
+"Solution: Restart the cycle to draft before loading scores\n"
+msgstr ""
+
+#. module: ssi_portfolio_management
 #: code:addons/ssi_portfolio_management/models/portfolio.py:0
 #, python-format
 msgid ""
@@ -33,6 +220,50 @@ msgid ""
 "Database ID: %s\n"
 "Problem: The Run and Improve targets must add up to 100%%.\n"
 "Solution: Change the targets so that they add up to 100%%, or leave both at 0\n"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set parent portfolio\n"
+"Problem: A portfolio cannot be its own ancestor.\n"
+"Solution: Choose a parent portfolio that is not a sub-portfolio of this one\n"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set portfolio envelope\n"
+"Database ID: %s\n"
+"Problem: Sub-portfolio envelopes exceed the portfolio envelope.\n"
+"Solution: Lower the envelope of the sub-portfolios or raise the envelope\n"
+"of the parent portfolio\n"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set portfolio period\n"
+"Database ID: %s\n"
+"Problem: Portfolio period must be within its parent portfolio period.\n"
+"Solution: Change the portfolio period to fit the parent portfolio period\n"
+msgstr ""
+
+#. module: ssi_portfolio_management
+#: code:addons/ssi_portfolio_management/models/portfolio_component.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Start component\n"
+"Database ID: %s\n"
+"Problem: The component needs a Keep or Improve decision in a completed cycle.\n"
+"Solution: Decide Keep or Improve in a cycle of the portfolio and complete it\n"
 msgstr ""
 
 #. module: ssi_portfolio_management
