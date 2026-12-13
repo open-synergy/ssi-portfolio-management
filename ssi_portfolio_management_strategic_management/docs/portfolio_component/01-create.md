@@ -31,7 +31,11 @@ When this module is installed, the create form gains the field **Plan** next to 
     component has started.
   - **Contribution Evidence**: Describe the evidence that supports or refutes the
     contribution of the component.
-- **Logic Model** tab, every line gains **KPI** and **Outcome** columns.
+- **Logic Model** tab, every line gains **KPI** and **Outcome** columns. The **KPI**
+  list offers only the **KPIs** of the component, and the **Outcome** list offers only
+  the **Outcomes** of the component, both selected in the **Strategy** tab. Select the
+  KPIs and outcomes in the **Strategy** tab first, or in the same save: one save is
+  enough for new KPIs and outcomes together with the lines that use them.
 - **Progress** tab, every milestone gains an **Evidence Level** column.
 
 ## Modified Validation
@@ -39,8 +43,13 @@ When this module is installed, the create form gains the field **Plan** next to 
 - Saving the component fails **when** its **Plan** is not the plan of its **Portfolio**.
   Select the plan of the portfolio, or change the portfolio.
 - Saving a logic line fails **when** its **KPI** is not one of the **KPIs** of the
-  component, or **when** its **Outcome** does not belong to one of the **Objectives** of
-  the component.
+  component, or **when** its **Outcome** is not one of the **Outcomes** of the
+  component. An outcome of an objective of the component is not enough: it has to be
+  selected in the **Outcomes** field of the **Strategy** tab.
+- Saving the component fails **when** a **KPI** or **Outcome** is removed from the
+  **Strategy** tab while a logic line still uses it. The message names the line. Select
+  another KPI or outcome in that line, or clear it, and then remove the KPI or outcome
+  from the component.
 - Starting the component fails **when** its plan is not in progress, in addition to the
   decision of the portfolio cycle. Start the plan first. A component without a plan is
   not checked.

@@ -70,15 +70,15 @@
                     expr="//field[@name='logic_line_ids']/tree/field[@name='description']"
                     position="after"
                 >
-                <field name="kpi_id" />
-                <field name="outcome_id" />
+                <field name="kpi_id" domain="[('id', 'in', parent.kpi_ids)]" />
+                <field name="outcome_id" domain="[('id', 'in', parent.outcome_ids)]" />
             </xpath>
             <xpath
                     expr="//group[@name='logic_line_form_1']/field[@name='description']"
                     position="after"
                 >
-                <field name="kpi_id" />
-                <field name="outcome_id" />
+                <field name="kpi_id" domain="[('id', 'in', parent.kpi_ids)]" />
+                <field name="outcome_id" domain="[('id', 'in', parent.outcome_ids)]" />
             </xpath>
             <xpath
                     expr="//field[@name='milestone_ids']/tree/field[@name='evidence']"

@@ -417,6 +417,26 @@ scenarios:
         values:
           objective_id: "REC: objective_p.id"
           name: "Outcome P"
+      - step:
+          "Add a logic line with an outcome of the objective but not of the component"
+        action: "create"
+        model: "portfolio_component.logic_line"
+        as_user: "validator"
+        values:
+          component_id: "REC: comp.id"
+          stage: "short_outcome"
+          description: "Outcome of the objective only"
+          outcome_id: "REC: outcome_p.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "The outcome must be one of the outcomes of the component."
+      - step: "Select the outcome of the plan P in the component"
+        action: "write"
+        target: "comp"
+        as_user: "validator"
+        values:
+          outcome_ids:
+            - [6, 0, ["REC: outcome_p.id"]]
       - step: "Add a logic line with an outcome of the component"
         action: "create"
         model: "portfolio_component.logic_line"
@@ -425,7 +445,7 @@ scenarios:
         values:
           component_id: "REC: comp.id"
           stage: "short_outcome"
-          description: "Outcome of the objective of the component"
+          description: "Outcome of the component"
           outcome_id: "REC: outcome_p.id"
       - step: "The logic line keeps its outcome"
         action: "assert"
@@ -445,8 +465,188 @@ scenarios:
           outcome_id: "REC: outcome_q.id"
         expect_error:
           type: "ValidationError"
-          message_contains:
-            "The outcome must belong to one of the objectives of the component."
+          message_contains: "The outcome must be one of the outcomes of the component."
+
+  - name: "One save takes new KPIs, outcomes and the logic lines that use them"
+    steps:
+      - step: "Create measure of the second KPI"
+        action: "create"
+        model: "strategy_measure"
+        save_as: "measure_two"
+        as_user: "validator"
+        values:
+          name: "Strategy link measure two"
+          code: "EVAL: 'SN%s' % datetime.now().strftime('%H%M%S%f')"
+          polarity: "higher"
+          aggregation: "sum"
+      - step: "Create the second KPI of the objective P"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi_p2"
+        as_user: "validator"
+        values:
+          objective_id: "REC: objective_p.id"
+          measure_id: "REC: measure_two.id"
+          name: "KPI P2"
+          weight: 100.0
+      - step: "Create an outcome of the plan P"
+        action: "create"
+        model: "strategy_outcome"
+        save_as: "outcome_one"
+        as_user: "validator"
+        values:
+          objective_id: "REC: objective_p.id"
+          name: "Outcome one"
+      - step: "Create a component with logic lines written before its KPIs and outcomes"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "comp_one"
+        as_user: "validator"
+        values:
+          title: "One save component"
+          portfolio_id: "REC: portfolio_p.id"
+          department_id: "REC: dept_a.id"
+          work_type: "project"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          objective_ids:
+            - [6, 0, ["REC: objective_p.id"]]
+          logic_line_ids:
+            - - 0
+              - 0
+              - stage: "output"
+                description: "Output measured by the new KPI"
+                kpi_id: "REC: kpi_p.id"
+                outcome_id: "REC: outcome_one.id"
+          kpi_ids:
+            - [6, 0, ["REC: kpi_p.id"]]
+          outcome_ids:
+            - [6, 0, ["REC: outcome_one.id"]]
+      - step: "The component keeps its logic line"
+        action: "assert"
+        target: "comp_one"
+        refresh: true
+        asserts:
+          logic_line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "Write a second KPI and a line that uses it in one save"
+        action: "write"
+        target: "comp_one"
+        as_user: "validator"
+        values:
+          logic_line_ids:
+            - - 0
+              - 0
+              - stage: "activity"
+                description: "Activity measured by the second KPI"
+                kpi_id: "REC: kpi_p2.id"
+          kpi_ids:
+            - [6, 0, ["REC: kpi_p.id", "REC: kpi_p2.id"]]
+      - step: "The component keeps both lines"
+        action: "assert"
+        target: "comp_one"
+        refresh: true
+        asserts:
+          logic_line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+
+  - name: "A KPI or outcome used by a logic line cannot be removed"
+    steps:
+      - step: "Create measure of the free KPI"
+        action: "create"
+        model: "strategy_measure"
+        save_as: "measure_three"
+        as_user: "validator"
+        values:
+          name: "Strategy link measure three"
+          code: "EVAL: 'SO%s' % datetime.now().strftime('%H%M%S%f')"
+          polarity: "higher"
+          aggregation: "sum"
+      - step: "Create a KPI that no line uses"
+        action: "create"
+        model: "strategy_kpi"
+        save_as: "kpi_free"
+        as_user: "validator"
+        values:
+          objective_id: "REC: objective_p.id"
+          measure_id: "REC: measure_three.id"
+          name: "KPI free"
+          weight: 100.0
+      - step: "Create an outcome of the plan P"
+        action: "create"
+        model: "strategy_outcome"
+        save_as: "outcome_used"
+        as_user: "validator"
+        values:
+          objective_id: "REC: objective_p.id"
+          name: "Outcome used"
+      - step: "Create a component whose logic line uses a KPI and an outcome"
+        action: "create"
+        model: "portfolio_component"
+        save_as: "comp_use"
+        as_user: "validator"
+        values:
+          title: "Removal component"
+          portfolio_id: "REC: portfolio_p.id"
+          department_id: "REC: dept_a.id"
+          work_type: "project"
+          progress_method: "manual"
+          date_start: 2026-01-01
+          date_end: 2026-12-31
+          objective_ids:
+            - [6, 0, ["REC: objective_p.id"]]
+          kpi_ids:
+            - [6, 0, ["REC: kpi_p.id", "REC: kpi_free.id"]]
+          outcome_ids:
+            - [6, 0, ["REC: outcome_used.id"]]
+          logic_line_ids:
+            - - 0
+              - 0
+              - stage: "output"
+                description: "Output that uses the KPI and the outcome"
+                kpi_id: "REC: kpi_p.id"
+                outcome_id: "REC: outcome_used.id"
+      - step: "Remove the KPI that the line uses"
+        action: "write"
+        target: "comp_use"
+        as_user: "validator"
+        values:
+          kpi_ids:
+            - [3, "REC: kpi_p.id"]
+        expect_error:
+          type: "ValidationError"
+          message_contains: "uses a KPI outside the KPIs of the component"
+      - step: "Remove the outcome that the line uses"
+        action: "write"
+        target: "comp_use"
+        as_user: "validator"
+        values:
+          outcome_ids:
+            - [3, "REC: outcome_used.id"]
+        expect_error:
+          type: "ValidationError"
+          message_contains: "uses an outcome outside the outcomes of the component"
+      - step: "Remove the KPI that no line uses"
+        action: "write"
+        target: "comp_use"
+        as_user: "validator"
+        values:
+          kpi_ids:
+            - [3, "REC: kpi_free.id"]
+      - step: "The component keeps the KPI of the line"
+        action: "assert"
+        target: "comp_use"
+        refresh: true
+        asserts:
+          kpi_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 1
 
   - name: "Copying a Run component into the portfolio of another plan clears its scope"
     steps:

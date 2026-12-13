@@ -134,15 +134,18 @@ Solution: Restart the portfolio to draft before changing its targets
         """
         for record in self.sudo():
             if not record._check_period_within_plan_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Set portfolio period
 Database ID: %s
 Problem: Portfolio period must be within its plan period.
 Solution: Change the portfolio period to fit the plan period
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_period_within_plan_condition(self):
         """Tell whether the period is inside the period of the plan.
@@ -170,15 +173,18 @@ Solution: Change the portfolio period to fit the plan period
         """
         for record in (self | self.mapped("child_ids")).sudo():
             if not record._check_plan_parent_condition():
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Set portfolio plan
 Database ID: %s
 Problem: A sub-portfolio must serve the same plan as its parent portfolio.
 Solution: Select the plan of the parent portfolio
-""" % (
-                    record.id,
+"""
+                    )
+                    % (record.id,)
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_plan_parent_condition(self):
         """Tell whether the plan is the plan of the parent portfolio.
@@ -207,12 +213,15 @@ Solution: Select the plan of the parent portfolio
         self.ensure_one()
         if not self.company_id.portfolio_plan_required or self.plan_id:
             return
-        error_message = """
+        error_message = (
+            _(
+                """
 Context: Confirm portfolio
 Database ID: %s
 Problem: The company requires a strategy plan for every portfolio.
 Solution: Select the plan that the portfolio serves before confirming
-""" % (
-            self.id,
+"""
+            )
+            % (self.id,)
         )
-        raise UserError(_(error_message))
+        raise UserError(error_message)

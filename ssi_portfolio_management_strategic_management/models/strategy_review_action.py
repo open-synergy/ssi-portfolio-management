@@ -56,15 +56,22 @@ class StrategyReviewAction(models.Model):
                 record.action_type in ("revise_initiative", "stop_initiative")
                 and not record.component_id
             ):
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Create or update strategy review corrective action
 Database ID: %s
 Problem: The action type %s requires the %s field.
 Solution: Select the %s of the action
-""" % (
-                    record.id,
-                    dict(record._fields["action_type"].selection)[record.action_type],
-                    _("Component"),
-                    _("Component"),
+"""
+                    )
+                    % (
+                        record.id,
+                        dict(record._fields["action_type"].selection)[
+                            record.action_type
+                        ],
+                        _("Component"),
+                        _("Component"),
+                    )
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
