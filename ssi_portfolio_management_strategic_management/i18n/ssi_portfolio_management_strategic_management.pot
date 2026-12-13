@@ -25,6 +25,50 @@ msgid ""
 msgstr ""
 
 #. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirm portfolio\n"
+"Database ID: %s\n"
+"Problem: The company requires a strategy plan for every portfolio.\n"
+"Solution: Select the plan that the portfolio serves before confirming\n"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/portfolio_component_logic_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update component logic line\n"
+"Database ID: %s\n"
+"Problem: The KPI must be one of the KPIs of the component.\n"
+"Solution: Select a KPI of the component or clear the KPI\n"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/portfolio_component_logic_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update component logic line\n"
+"Database ID: %s\n"
+"Problem: The outcome must be one of the outcomes of the component.\n"
+"Solution: Select an outcome of the component or clear the outcome\n"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/strategy_review_action.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create or update strategy review corrective action\n"
+"Database ID: %s\n"
+"Problem: The action type %s requires the %s field.\n"
+"Solution: Select the %s of the action\n"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
 #: code:addons/ssi_portfolio_management_strategic_management/models/portfolio_cycle.py:0
 #, python-format
 msgid ""
@@ -77,6 +121,72 @@ msgid ""
 "Database ID: %s\n"
 "Problem: The targets of the objectives cannot add up to more than 100.\n"
 "Solution: Lower the target of an objective so that the total fits in 100\n"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/portfolio_component.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set portfolio component KPIs\n"
+"Database ID: %s\n"
+"Problem: The logic line %s uses a KPI outside the KPIs of the component.\n"
+"Solution: Select another KPI or clear the KPI in the logic line first\n"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/portfolio_component.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set portfolio component outcomes\n"
+"Database ID: %s\n"
+"Problem: The logic line %s uses an outcome outside the outcomes of the component.\n"
+"Solution: Select another outcome or clear the outcome in the logic line first\n"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/portfolio_component.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set portfolio component plan\n"
+"Database ID: %s\n"
+"Problem: The plan of the component must be the plan of its portfolio.\n"
+"Solution: Select the plan of the portfolio, or change the portfolio\n"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set portfolio period\n"
+"Database ID: %s\n"
+"Problem: Portfolio period must be within its plan period.\n"
+"Solution: Change the portfolio period to fit the plan period\n"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/portfolio.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Set portfolio plan\n"
+"Database ID: %s\n"
+"Problem: A sub-portfolio must serve the same plan as its parent portfolio.\n"
+"Solution: Select the plan of the parent portfolio\n"
+msgstr ""
+
+#. module: ssi_portfolio_management_strategic_management
+#: code:addons/ssi_portfolio_management_strategic_management/models/portfolio_component.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Start initiative\n"
+"Database ID: %s\n"
+"Problem: The plan must be in progress before starting initiatives.\n"
+"Solution: Start the plan before starting this initiative\n"
 msgstr ""
 
 #. module: ssi_portfolio_management_strategic_management
@@ -360,8 +470,8 @@ msgstr ""
 #. module: ssi_portfolio_management_strategic_management
 #: model:ir.model.fields,help:ssi_portfolio_management_strategic_management.field_portfolio_component_logic_line__outcome_id
 msgid ""
-"Outcome that this stage leads to. It must belong to one of the objectives of"
-" the component."
+"Outcome that this stage leads to. It must be one of the outcomes of the "
+"component."
 msgstr ""
 
 #. module: ssi_portfolio_management_strategic_management
