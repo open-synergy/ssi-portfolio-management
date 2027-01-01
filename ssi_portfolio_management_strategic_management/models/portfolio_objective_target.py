@@ -4,6 +4,7 @@
 
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.osv import expression
 from odoo.tools import float_compare
 
 
@@ -62,6 +63,51 @@ class PortfolioObjectiveTarget(models.Model):
         help="Absolute difference, in percentage points, between the "
         "target and the actual share.",
     )
+
+    def name_get(self):
+        """Return ``portfolio - objective`` for each target.
+
+        An empty part is shown as ``/``.
+
+        :return: list of ``(id, display name)`` tuples
+        :rtype: list
+        """
+        result = []
+        for record in self:
+            name = "%s - %s" % (
+                record.portfolio_id.display_name or "/",
+                record.objective_id.display_name or "/",
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name="", args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search by portfolio or by objective.
+
+        :param name: text typed by the user
+        :param args: extra domain
+        :param operator: comparison operator requested by the caller
+        :param limit: maximum number of records
+        :param name_get_uid: user used to resolve the names
+        :return: ids of the matching records
+        """
+        args = list(args or [])
+        domain = []
+        if name:
+            connector = "&" if operator in expression.NEGATIVE_TERM_OPERATORS else "|"
+            domain = [
+                connector,
+                ("portfolio_id", operator, name),
+                ("objective_id", operator, name),
+            ]
+        return self._search(
+            expression.AND([domain, args]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
 
     @api.depends(
         "objective_id",
