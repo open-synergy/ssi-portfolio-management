@@ -8,6 +8,7 @@ from . import (  # noqa: F401
     test_portfolio_component,
     test_portfolio_cycle,
     test_portfolio_cycle_line_edit,
+    test_portfolio_line_name,
     test_portfolio_scoring,
     test_ui_portfolio,
     test_ui_portfolio_cycle,

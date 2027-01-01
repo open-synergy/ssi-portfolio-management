@@ -4,6 +4,7 @@
 
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.osv import expression
 from odoo.tools import float_compare
 
 #: Decisions that can be taken on a component in a cycle.
@@ -126,6 +127,51 @@ class PortfolioCycleLine(models.Model):
         "fits in the envelope of the portfolio, Below Envelope Line "
         "when it does not.",
     )
+
+    def name_get(self):
+        """Return ``cycle - component``.
+
+        A missing part is replaced by ``/``.
+
+        :return: list of ``(id, display name)`` tuples
+        :rtype: list
+        """
+        result = []
+        for record in self:
+            name = "%s - %s" % (
+                record.cycle_id.display_name or "/",
+                record.component_id.display_name or "/",
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name="", args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search by cycle or by component.
+
+        :param name: text typed by the user
+        :param args: extra domain
+        :param operator: comparison operator requested by the caller
+        :param limit: maximum number of records
+        :param name_get_uid: user used to resolve the names
+        :return: ids of the matching records
+        """
+        args = list(args or [])
+        domain = []
+        if name:
+            connector = "&" if operator in expression.NEGATIVE_TERM_OPERATORS else "|"
+            domain = [
+                connector,
+                ("cycle_id", operator, name),
+                ("component_id", operator, name),
+            ]
+        return self._search(
+            expression.AND([domain, args]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
 
     @api.depends("score_ids.score", "score_ids.weight")
     def _compute_score_total(self):
