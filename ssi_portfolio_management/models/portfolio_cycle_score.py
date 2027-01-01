@@ -4,6 +4,7 @@
 
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.osv import expression
 
 
 class PortfolioCycleScore(models.Model):
@@ -55,6 +56,51 @@ class PortfolioCycleScore(models.Model):
         default=0.0,
         help="Score of the component for the criterion, from 0 to 100.",
     )
+
+    def name_get(self):
+        """Return ``decision line - criterion``.
+
+        A missing part is replaced by ``/``.
+
+        :return: list of ``(id, display name)`` tuples
+        :rtype: list
+        """
+        result = []
+        for record in self:
+            name = "%s - %s" % (
+                record.line_id.display_name or "/",
+                record.criterion_id.display_name or "/",
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name="", args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search by decision line or by criterion.
+
+        :param name: text typed by the user
+        :param args: extra domain
+        :param operator: comparison operator requested by the caller
+        :param limit: maximum number of records
+        :param name_get_uid: user used to resolve the names
+        :return: ids of the matching records
+        """
+        args = list(args or [])
+        domain = []
+        if name:
+            connector = "&" if operator in expression.NEGATIVE_TERM_OPERATORS else "|"
+            domain = [
+                connector,
+                ("line_id", operator, name),
+                ("criterion_id", operator, name),
+            ]
+        return self._search(
+            expression.AND([domain, args]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
 
     @api.model_create_multi
     def create(self, vals_list):
